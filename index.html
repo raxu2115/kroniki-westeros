@@ -293,6 +293,9 @@
     .text-red-400 { color: #f87171; }
     .text-red-900 { color: #7f1d1d; }
     .text-red-950 { color: #450a0a; }
+    .bg-red-900 { background-color: #7f1d1d; }
+    .border-red-900 { border-color: #7f1d1d; }
+    .rule-chip { transition: background-color .15s, color .15s, border-color .15s; }
     .text-right { text-align: right; }
     .text-sm { font-size: 0.875rem; }
     .text-stone-200 { color: #e7e5e4; }
@@ -1706,87 +1709,26 @@
           </h1>
         </div>
         <p class="font-serif text-base italic text-stone-400">
-          Testy umiejętności, stopnie trudności, walka i intrygi.
+          System PLIO: GOTRPG — testy k6, trudności, walka, intryga, wojna.
         </p>
       </div>
 
-      <div class="mx-auto max-w-5xl">
-        <div class="space-y-6">
-          <article class="parchment-card rounded-lg p-6 sm:p-8">
-            <div class="mb-3 flex items-center justify-between border-b border-amber-900/20 pb-2">
-              <h2 class="font-display text-xl font-bold text-stone-900">
-                1. Testy Umiejętności i Kości
-              </h2>
-              <span class="rounded border border-amber-900/35 bg-amber-950/10 px-2.5 py-0.5 font-display text-xs font-bold text-red-900">
-                1k20 + ATRYBUT
-              </span>
-            </div>
-            <p class="mb-4 text-base leading-relaxed text-stone-800 sm:text-lg">
-              Gdy wynik działania postaci nie jest przesądzony i wiąże się z ryzykiem lub presją czasu, wykonuje ona test: rzuca kością dwudziestościenną (<strong class="text-stone-950">1k20</strong>) i dodaje modyfikator odpowiedniego atrybutu lub biegłości. Uzyskany wynik porównuje ze <strong class="text-stone-950">Stopniem Trudności (ST)</strong> ustalonym przez Mistrza Gry.
-            </p>
-            <ul class="mb-5 list-disc space-y-1.5 pl-5 text-base text-stone-800">
-              <li><strong class="text-stone-950">Naturalne 20 na kości:</strong> Triumf — test udaje się niezależnie od trudności, a bohater zyskuje dodatkowy atut lub efekt uboczny na swoją korzyść.</li>
-              <li><strong class="text-stone-950">Naturalne 1 na kości:</strong> Porażka — próba kończy się niepowodzeniem, często z komplikacją w fabule lub utratą przewagi.</li>
-              <li><strong class="text-stone-950">Przewaga / Utrudnienie:</strong> Rzucasz dwiema kośćmi k20 i wybierasz wyższy (przewaga) lub niższy (utrudnienie) wynik.</li>
-            </ul>
-
-            <div class="overflow-x-auto rounded border border-amber-900/25 bg-amber-50/50">
-              <table class="w-full text-left font-body text-base text-stone-900" style="min-width:560px">
-                <thead class="border-b border-amber-900/25 bg-amber-950/10 font-display text-xs uppercase tracking-wider text-red-950">
-                  <tr>
-                    <th class="px-4 py-2.5">Stopień Trudności</th>
-                    <th class="px-4 py-2.5">ST</th>
-                    <th class="px-4 py-2.5">Przykład w grze</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-amber-900/15">
-                  <tr>
-                    <td class="px-4 py-2 font-semibold">Łatwy</td>
-                    <td class="px-4 py-2 font-display font-bold">10</td>
-                    <td class="px-4 py-2">Wspinaczka po wilgotnym murze lub rozpoznanie herbu z bliska</td>
-                  </tr>
-                  <tr>
-                    <td class="px-4 py-2 font-semibold">Średni</td>
-                    <td class="px-4 py-2 font-display font-bold">15</td>
-                    <td class="px-4 py-2">Przekonanie strażnika bramy albo odczytanie zaszyfrowanego listu</td>
-                  </tr>
-                  <tr>
-                    <td class="px-4 py-2 font-semibold">Trudny</td>
-                    <td class="px-4 py-2 font-display font-bold">20</td>
-                    <td class="px-4 py-2">Pojedynek w deszczu z doświadczonym szermierzem lub kłamstwo przed lordem</td>
-                  </tr>
-                  <tr>
-                    <td class="px-4 py-2 font-semibold">Heroiczny</td>
-                    <td class="px-4 py-2 font-display font-bold">25</td>
-                    <td class="px-4 py-2">Obrona wyłomu w pojedynkę lub wywarcie wpływu na wielką radę</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
-
-          <article class="parchment-card rounded-lg p-6 sm:p-8">
-            <h2 class="mb-3 border-b border-amber-900/20 pb-2 font-display text-xl font-bold text-stone-900">
-              2. Walka, Rany i Pancerz
-            </h2>
-            <p class="mb-3 text-base leading-relaxed text-stone-800 sm:text-lg">
-              Starcia toczą się w turach. Na początku potyczki uczestnicy ustalają kolejność działania (<strong class="text-stone-950">Inicjatywa</strong>). W swojej turze postać może wykonać ruch oraz akcję (np. atak wręcz, strzał, manewr obronny lub użycie przedmiotu).
-            </p>
-            <p class="text-base leading-relaxed text-stone-800 sm:text-lg">
-              Trafienie wymaga osiągnięcia lub przekroczenia <strong class="text-stone-950">Obrony</strong> celu. Pancerz (skórzany, kolczy lub płytowy) pochłania część obrażeń i chroni przed lekkimi cięciami, lecz cięższe ciosy mogą wywołać rany wymagające opatrzenia lub odpoczynku w bezpiecznym miejscu.
-            </p>
-          </article>
-
-          <article class="parchment-card rounded-lg p-6 sm:p-8">
-            <h2 class="mb-3 border-b border-amber-900/20 pb-2 font-display text-xl font-bold text-stone-900">
-              3. Intryga, Status i Wpływy
-            </h2>
-            <p class="text-base leading-relaxed text-stone-800 sm:text-lg">
-              W Westeros rozmowa przy stole bywa równie niebezpieczna jak stal na dziedzińcu. Status rodu, znajomość etykiety, sekrety rozmówcy oraz długi wdzięczności mogą obniżać Stopień Trudności testów społecznych lub otwierać drzwi niedostępne dla zwykłych najemników.
-            </p>
-          </article>
+      <div class="mx-auto max-w-5xl space-y-5">
+        <div class="parchment-card sticky top-2 z-10 space-y-3 rounded-lg p-4 sm:p-5">
+          <div class="relative">
+            <input
+              id="rules-search"
+              type="search"
+              placeholder="Szukaj w zasadach (np. „inicjatywa”, „pancerz”, „nastawienie”)…"
+              oninput="filterRules()"
+              class="w-full rounded border border-amber-900/35 bg-amber-50/70 px-4 py-2.5 font-body text-base text-stone-900 placeholder:text-stone-500 focus:outline-none"
+            />
+          </div>
+          <div id="rules-category-chips" class="flex flex-wrap gap-1.5"></div>
+          <p id="rules-empty" class="hidden font-serif text-sm italic text-stone-600">Brak wyników — spróbuj innego słowa kluczowego lub wyczyść filtr kategorii.</p>
         </div>
 
+        <div id="rules-container" class="space-y-5"></div>
       </div>
     </section>
   </main>
@@ -4912,6 +4854,2608 @@
       modal.classList.remove('flex');
     }
 
+
+    // ---- Dane referencyjne wyciągnięte z oficjalnego podręcznika PLIO: GOTRPG ----
+    const ABILITIES_DATA = [
+  {
+    "name": "Język",
+    "spec": [],
+    "desc": "Zdolność odpowiadająca za komunikację, zazwyczaj ustną, choć u najlepiej wykształconych osób także pisemną. Początkowy poziom odpowiada za znajomość wspólnej mowy używanej w Westeros. Podczas podnoszenia poziomu Języka gracz decyduje, czy rozwija wspólną mowę, czy inny język."
+  },
+  {
+    "name": "Kondycja",
+    "spec": [
+      "Bieg",
+      "Pływanie",
+      "Rzucanie",
+      "Siła",
+      "Skakanie",
+      "Wspinaczka"
+    ],
+    "desc": "Opisuje stopień wytrenowania, tężyzny fizycznej, koordynacji i siły mięśni. Określa, jak daleko bohater może skoczyć, jak szybko biega oraz jak bardzo jest silny."
+  },
+  {
+    "name": "Leczenie",
+    "spec": [
+      "Diagnozowanie",
+      "Leczenie chorób",
+      "Leczenie ran"
+    ],
+    "desc": "Znajomość, zrozumienie i umiejętność zastosowania wiedzy medycznej. Odzwierciedla wiedzę o zachowywaniu i odzyskiwaniu zdrowia — najwyższe poziomy odpowiadają umiejętnościom największych maesterów."
+  },
+  {
+    "name": "Opieka nad zwierzętami",
+    "spec": [
+      "Jeździectwo",
+      "Oswajanie",
+      "Powożenie",
+      "Tresura"
+    ],
+    "desc": "Umiejętności potrzebne do tresury i pracy ze zwierzętami oraz dbania o nie. Testuje się ją zawsze, gdy bohater uspokaja przestraszonego wierzchowca, tresuje psa strażniczego czy szkoli kruki do przenoszenia wiadomości."
+  },
+  {
+    "name": "Perswazja",
+    "spec": [
+      "Negocjacje",
+      "Oczarowanie",
+      "Podjudzanie",
+      "Prowokacja",
+      "Przekonywanie",
+      "Uwodzenie",
+      "Zastraszanie"
+    ],
+    "desc": "Umiejętność wpływania na emocje i opinie innych — kształtowania tego, jak bohater jest postrzegany, i przekonywania innych do rzeczy, na które normalnie by się nie zgodzili. Kluczowa zdolność w intrydze."
+  },
+  {
+    "name": "Prowadzenie wojny",
+    "spec": [
+      "Dowodzenie",
+      "Strategia",
+      "Taktyka"
+    ],
+    "desc": "Umiejętność panowania nad polem bitwy — od wydawania rozkazów, przez znajomość strategii i manewrów, po wiedzę taktyczną przy małych potyczkach. Jej poziom określa też liczbę rozkazów, które bohater może wydać w rundzie bitwy."
+  },
+  {
+    "name": "Przebiegłość",
+    "spec": [
+      "Blefowanie",
+      "Oszukiwanie",
+      "Przebranie",
+      "Udawanie"
+    ],
+    "desc": "Dwulicowość, umiejętność kłamania i oszukiwania — ukrywanie prawdziwych intencji, podszywanie się pod inne osoby, udawanie akcentów, przygotowywanie przebrań. Kluczowa zdolność w intrydze."
+  },
+  {
+    "name": "Przetrwanie",
+    "spec": [
+      "Łowiectwo",
+      "Tropienie",
+      "Wyczucie kierunku",
+      "Zbieractwo"
+    ],
+    "desc": "Radzenie sobie w dziczy: polowanie, zbieranie pożywienia, znajdowanie drogi, tropienie. Ma duże znaczenie w odosobnionych zakątkach Westeros."
+  },
+  {
+    "name": "Spostrzegawczość",
+    "spec": [
+      "Empatia",
+      "Przeszukiwanie"
+    ],
+    "desc": "Sprawność zmysłów, zauważanie zmian w otoczeniu oraz wychwytywanie dwuznaczności i sugestii w rozmowie. Używana zawsze, gdy bohater ocenia otoczenie lub inną osobę. Wchodzi do wzoru Obrony w intrydze i Obrony w walce."
+  },
+  {
+    "name": "Spryt",
+    "spec": [
+      "Logika",
+      "Pamięć",
+      "Rozszyfrowywanie"
+    ],
+    "desc": "Inteligencja, bystrość i umiejętność zastosowania wiedzy w praktyce — przypominanie sobie ważnych informacji, rozwiązywanie zagadek, łamanie szyfrów. Wchodzi do wzoru Obrony w intrydze."
+  },
+  {
+    "name": "Status",
+    "spec": [
+      "Reputacja",
+      "Turnieje",
+      "Wychowanie",
+      "Zarządzanie"
+    ],
+    "desc": "Jedyna zdolność niewykupywana normalnie — wyznacza ją pozycja w rodzie szlacheckim. Określa znajomość heraldyki, reputację oraz umiejętność zarządzania ziemią i poddanymi. Wchodzi do wzoru Obrony w intrydze.",
+    "statusLevels": [
+      [
+        "0",
+        "Niewolnik"
+      ],
+      [
+        "1",
+        "Pospólstwo, nowicjusze Wiary, większość giermków, nisko urodzeni obcokrajowcy, przeciętni członkowie Nocnej Straży"
+      ],
+      [
+        "2",
+        "Służba dworska, pomniejsi kupcy, akolici maesterów, błędni rycerze, zagraniczni wielcy kupcy, doświadczeni członkowie Nocnej Straży"
+      ],
+      [
+        "3",
+        "Rycerze na włościach, kupcy, zaprzysiężone miecze, członkowie pomniejszych rodów, weterani Nocnej Straży"
+      ],
+      [
+        "4",
+        "Lordowie pomniejszych rodów i ich dziedzice, maesterzy pomniejszych rodów, młodzi septoni, członkowie rodów szlacheckich, ważni zagraniczni dygnitarze, oficerowie Nocnej Straży"
+      ],
+      [
+        "5",
+        "Lordowie potężnych pomniejszych rodów, dziedzice, wielcy kupcy, maesterzy wielkich rodów, członkowie wielkich rodów, zagraniczni szlachcice, Dowódcy zamków i Pierwsi Nocnej Straży"
+      ],
+      [
+        "6",
+        "Lordowie potężnych rodów, przywódcy Wiary, arcymaesterzy, dziedzice wielkich rodów, Lord Dowódca Nocnej Straży"
+      ],
+      [
+        "7",
+        "Lordowie wielkich rodów, członkowie Małej Rady, Lord Dowódca Gwardii Królewskiej, Wielki Maester, Wielki Septon"
+      ],
+      [
+        "8",
+        "Członkowie rodziny królewskiej, Namiestnicy Północy, Południa, Wschodu i Zachodu"
+      ],
+      [
+        "9",
+        "Królowa, książę koronny, Namiestnik"
+      ],
+      [
+        "10",
+        "Król Siedmiu Królestw"
+      ]
+    ]
+  },
+  {
+    "name": "Strzelectwo",
+    "spec": [
+      "Broń miotana",
+      "Broń oblężnicza",
+      "Kusze",
+      "Łuki"
+    ],
+    "desc": "Celność oraz ogólne obycie z bronią strzelecką — łukami, kuszami, procami, bronią miotaną i oblężniczą. Testowana za każdym razem, gdy bohater atakuje bronią zasięgową."
+  },
+  {
+    "name": "Ukrycie",
+    "spec": [
+      "Skradanie się",
+      "Znikanie w tłumie"
+    ],
+    "desc": "Umiejętność przemieszczania się bez bycia zauważonym czy usłyszanym. Testowana, gdy bohater chce, by jego akcje nie zwróciły niczyjej uwagi."
+  },
+  {
+    "name": "Walka",
+    "spec": [
+      "Broń drzewcowa",
+      "Broń obuchowa",
+      "Miecze",
+      "Szermierka",
+      "Sztylety",
+      "Tarcza",
+      "Topory",
+      "Walka wręcz",
+      "Włócznie"
+    ],
+    "desc": "Umiejętność posługiwania się bronią białą i skutecznego jej użycia w starciu. Testowana zawsze, gdy bohater atakuje kogoś bronią białą lub w walce wręcz."
+  },
+  {
+    "name": "Wiedza",
+    "spec": [
+      "Wykształcenie",
+      "Wypytywanie",
+      "Wyszukiwanie informacji"
+    ],
+    "desc": "Ogólne zrozumienie świata — historia, rolnictwo, ekonomia, polityka i wiele innych dziedzin."
+  },
+  {
+    "name": "Wola",
+    "spec": [
+      "Oddanie",
+      "Odwaga",
+      "Współpraca"
+    ],
+    "desc": "Siła charakteru i zdolność opierania się strachowi oraz presji. Testowana np. w obliczu przerażającego wydarzenia (Odwaga) lub przy wspieraniu sojusznika w jego teście (Współpraca). Od poziomu Woli zależą punkty opanowania (3 × Wola) i wchodzi ona do wzoru Obrony w intrydze."
+  },
+  {
+    "name": "Złodziejstwo",
+    "spec": [
+      "Kradzież",
+      "Kuglarstwo",
+      "Otwieranie zamków"
+    ],
+    "desc": "Wszystkie umiejętności związane z kradzieżą — otwieranie zamków, kradzież kieszonkowa, ukrywanie przedmiotów w dłoniach i inne sztuczki."
+  },
+  {
+    "name": "Zręczność",
+    "spec": [
+      "Akrobatyka",
+      "Człowiek-wąż",
+      "Refleks",
+      "Unik",
+      "Zmysł równowagi"
+    ],
+    "desc": "Miara zwinności, gibkości i refleksu — jak dobrze bohater kontroluje ruch ciała i jak szybko reaguje na zmiany w otoczeniu. Używana do określania inicjatywy w walce i wchodzi do wzoru Obrony w walce."
+  },
+  {
+    "name": "Żywotność",
+    "spec": [
+      "Odporność",
+      "Wytrzymałość"
+    ],
+    "desc": "Fizyczne samopoczucie, stan zdrowia i wytrzymałość. Od niej zależy liczba Ran, które bohater może przeżyć (punkty życia = 3 × Żywotność), czas powrotu do zdrowia oraz odporność na truciznę i choroby."
+  }
+];
+    const BENEFITS_DATA = {
+  "Cechy zdolności": [
+    [
+      "Artysta",
+      "—",
+      "Tworzenie dzieł sztuki"
+    ],
+    [
+      "Biegłość*",
+      "—",
+      "+1K do jednej specjalizacji"
+    ],
+    [
+      "Cudotwórca",
+      "Leczenie 4",
+      "Diagnozowanie pacjentów zapewnia znaczne premie"
+    ],
+    [
+      "Czułe zmysły",
+      "Spostrzegawczość 4",
+      "Przerzucanie jedynek w testach Spostrzegawczości; do biernego wyniku Spostrzegawczości dodaje się poziom Sprytu"
+    ],
+    [
+      "Kontakty*",
+      "Wypytywanie 1S",
+      "+1K do Wiedzy w wybranej lokalizacji"
+    ],
+    [
+      "Kuglarz",
+      "Perswazja 3",
+      "Umiejętność zabawiania publiczności"
+    ],
+    [
+      "Niezauważalny",
+      "Ukrycie 4 (Skradanie się 1S)",
+      "Przerzucanie jedynek w testach Skradania się; do wyniku testów dodaje się poziom Zręczności"
+    ],
+    [
+      "Niezrównany atleta*",
+      "Kondycja 4",
+      "Połowa kości specjalnych staje się kośćmi testowymi"
+    ],
+    [
+      "Niezrównany łowca",
+      "Przetrwanie 4",
+      "Premia do walki, polowania i tropienia zwierząt"
+    ],
+    [
+      "Niezrównany nauczyciel",
+      "Perswazja 3, Wiedza 4",
+      "Zapewnianie kości specjalnych uczniom"
+    ],
+    [
+      "Pamięć obrazowa",
+      "Spryt 2 (Pamięć 1S)",
+      "Kości specjalne Pamięci stają się kośćmi testowymi"
+    ],
+    [
+      "Poliglota",
+      "Spryt 4 (Rozszyfrowywanie 1S)",
+      "Łatwość nauki języków"
+    ],
+    [
+      "Przewodnik*",
+      "Przetrwanie 4",
+      "Do wyniku testów Przetrwania na danym terenie dodaje się poziom Wykształcenia"
+    ],
+    [
+      "Rachmistrz",
+      "Status 3 (Zarządzanie 1S)",
+      "Przerzucanie jedynek w testach Statusu przy generowaniu przychodów; do wyniku testów Statusu podczas wydarzeń turowych dodaje się poziom Sprytu"
+    ],
+    [
+      "Rzemieślnik",
+      "—",
+      "Znajomość rzemiosła"
+    ],
+    [
+      "Rzezimieszek",
+      "—",
+      "Przerzucanie jedynek w testach Złodziejstwa"
+    ],
+    [
+      "Specjalista*",
+      "Wiedza 4",
+      "Niezrównana biegłość w konkretnej dziedzinie nauki"
+    ],
+    [
+      "Szacowanie",
+      "Wiedza 3",
+      "Testy Sprytu odkrywają informacje o przedmiotach"
+    ],
+    [
+      "Twarz w tłumie",
+      "Ukrycie 3 (Znikanie w tłumie 1S)",
+      "Znikanie w tłumie staje się darmową akcją; do wyniku testów dodaje się poziom Sprytu"
+    ],
+    [
+      "Utalentowany*",
+      "—",
+      "+1 do wyniku wybranych testów"
+    ],
+    [
+      "Zahartowany",
+      "Żywotność 3 (Wytrzymałość 1S)",
+      "Ignorowanie −1 lub −1K w testach Żywotności podczas leczenia ran"
+    ],
+    [
+      "Złowrogi",
+      "—",
+      "Groźna aura"
+    ],
+    [
+      "Zwierzęca więź",
+      "—",
+      "+1K do Opieki nad zwierzętami w testach Oswajania i Tresury"
+    ],
+    [
+      "Zwinny",
+      "—",
+      "Przerzucanie jedynek w testach Zręczności"
+    ]
+  ],
+  "Cechy Losu": [
+    [
+      "Bogaty",
+      "—",
+      "Comiesięczne uzupełnienie skarbca"
+    ],
+    [
+      "Brat Nocnej Straży",
+      "—",
+      "Przynależność do Nocnej Straży"
+    ],
+    [
+      "Członek Gwardii Królewskiej",
+      "Patron",
+      "Przynależność do obrońców rodziny królewskiej"
+    ],
+    [
+      "Dziedzic",
+      "—",
+      "Dziedziczenie ziem i włości własnego rodu"
+    ],
+    [
+      "Dziedzictwo",
+      "Dziedzic lub Głowa rodu",
+      "Uzyskanie broni ze stali valyriańskiej"
+    ],
+    [
+      "Głowa rodu",
+      "—",
+      "Najwyższa pozycja we własnym rodzie szlacheckim"
+    ],
+    [
+      "Maester",
+      "Spryt 3, Specjalista (×2)",
+      "Przynależność do maesterów z Cytadeli"
+    ],
+    [
+      "Mistrz kruków",
+      "Opieka nad zwierzętami 3",
+      "Zdolność wysyłania kruków z wiadomościami"
+    ],
+    [
+      "Patron",
+      "—",
+      "Uzyskanie potężnego sprzymierzeńca"
+    ],
+    [
+      "Pobożny",
+      "Wola 3 (Oddanie 1S)",
+      "Uzyskanie +1S raz dziennie"
+    ],
+    [
+      "Przyboczni",
+      "Perswazja 5",
+      "Uzyskanie oddziału weteranów"
+    ],
+    [
+      "Sławny",
+      "—",
+      "Sława zapewniająca premie w intrydze"
+    ],
+    [
+      "Sny wargów",
+      "Wola 4 (Oddanie 1S), Zwierzęcy towarzysz",
+      "Szansa na śnienie oczami zwierzęcego towarzysza"
+    ],
+    [
+      "Szczęściarz",
+      "—",
+      "Powtórzenie jednego testu dziennie i wybranie lepszego wyniku"
+    ],
+    [
+      "Towarzysz",
+      "Status 3",
+      "Uzyskanie służby oddanego towarzysza"
+    ],
+    [
+      "Warg",
+      "Wola 5 (Oddanie 2S), Sny wargów",
+      "Zdolność przywdziewania skóry zwierzęcego towarzysza"
+    ],
+    [
+      "Widzenie w ciemności",
+      "—",
+      "Zdolność do widzenia w ciemności"
+    ],
+    [
+      "Właściciel ziemski",
+      "Patron",
+      "Uzyskanie ziem i włości"
+    ],
+    [
+      "Zielony wzrok",
+      "Wola 5",
+      "Doświadczanie prawdy w snach"
+    ],
+    [
+      "Zmiennoskóry",
+      "Wola 5 (Oddanie 3S), Warg",
+      "Zdolność przywdziewania skóry zwierząt poza zwierzęcym towarzyszem"
+    ],
+    [
+      "Zwierzęcy towarzysz",
+      "Opieka nad zwierzętami 3 (Tresura 1S)",
+      "Uzyskanie zwierzęcego towarzysza"
+    ]
+  ],
+  "Cechy dziedzictwa": [
+    [
+      "Ogromny",
+      "Żywotność 5",
+      "Niespotykana postura"
+    ],
+    [
+      "Z krwi Andalów",
+      "—",
+      "Niespotykane szczęście"
+    ],
+    [
+      "Z krwi dzikich",
+      "—",
+      "Wolność od tyranii Westeros"
+    ],
+    [
+      "Z krwi herosów",
+      "—",
+      "Przewyższenie 7 poziomu w jednej zdolności"
+    ],
+    [
+      "Z krwi Pierwszych Ludzi",
+      "—",
+      "Siła i wytrzymałość"
+    ],
+    [
+      "Z krwi Rhoynarów",
+      "—",
+      "Zwinność i lekkość"
+    ],
+    [
+      "Z krwi Valyrii",
+      "—",
+      "Posłuch i stanowczość"
+    ],
+    [
+      "Z krwi żelaznych ludzi",
+      "—",
+      "Płynąca w żyłach woda morska"
+    ]
+  ],
+  "Cechy walki": [
+    [
+      "Akrobatyczna obrona",
+      "Zręczność 4 (Akrobatyka 1S)",
+      "Mniejsza akcja pozwala dodać do Obrony w walce dwukrotność Akrobatyki"
+    ],
+    [
+      "Berserk",
+      "—",
+      "Darmowy atak po odniesieniu rany lub poważnej rany; walka w obliczu śmierci"
+    ],
+    [
+      "Braavoski szermierz I",
+      "Walka 4 (Szermierka 1S)",
+      "+1 do premii do obrony"
+    ],
+    [
+      "Braavoski szermierz II",
+      "Walka 5 (Szermierka 2S), Braavoski szermierz I",
+      "Premia do Obrony w walce"
+    ],
+    [
+      "Braavoski szermierz III",
+      "Walka 6 (Szermierka 3S), Braavoski szermierz II",
+      "Dodatkowy atak po chybieniu przez przeciwnika"
+    ],
+    [
+      "Buławnik I",
+      "Walka 4 (Broń obuchowa 2S)",
+      "Broń zyskuje +1 do cechy druzgocący"
+    ],
+    [
+      "Buławnik II",
+      "Walka 5 (Broń obuchowa 3S), Buławnik I",
+      "Po trafieniu przeciwnik traci 1 mniejszą akcję i otrzymuje −1 do testów"
+    ],
+    [
+      "Buławnik III",
+      "Walka 6 (Broń obuchowa 4S), Buławnik II",
+      "Po trafieniu przeciwnik otrzymuje ranę, zostaje przewrócony i traci akcję"
+    ],
+    [
+      "Ekspert oręża*",
+      "—",
+      "+1 pkt obrażeń broni"
+    ],
+    [
+      "Ekspert pancerza",
+      "—",
+      "PP +1, obciążenie −1"
+    ],
+    [
+      "Furia",
+      "Kondycja 4 (Siła 2S)",
+      "+4 pkt obrażeń za −2K"
+    ],
+    [
+      "Grad ostrzy",
+      "Strzelectwo 4 (Broń miotana 2S)",
+      "Broń miotana zyskuje cechę szybki"
+    ],
+    [
+      "Halabardnik I",
+      "Walka 4 (Broń drzewcowa 2S)",
+      "Ciosy przewracają wrogów"
+    ],
+    [
+      "Halabardnik II",
+      "Kondycja 4 lub Walka 4, Halabardnik I",
+      "Podczas wysadzania z siodła kości specjalne stają się kośćmi testowymi"
+    ],
+    [
+      "Halabardnik III",
+      "Walka 5, Halabardnik II",
+      "Przyszpilenie wroga"
+    ],
+    [
+      "Inspirujący",
+      "Prowadzenie wojny 4",
+      "Wydawanie dodatkowego rozkazu; poświęcenie rozkazu pozwala powtórzyć test"
+    ],
+    [
+      "Obycie z tarczą",
+      "Walka 3 (Tarcze 1S)",
+      "+1 do premii do obrony tarczy"
+    ],
+    [
+      "Podwójny strzał",
+      "Strzelectwo 5 (Łuki 3S)",
+      "Wystrzelenie dwóch strzał równocześnie"
+    ],
+    [
+      "Potrójny strzał",
+      "Strzelectwo 7 (Łuki 5S), Podwójny strzał",
+      "Wystrzelenie trzech strzał równocześnie"
+    ],
+    [
+      "Rycerz turniejowy",
+      "Status 3 (Turnieje 1S), Walka 3 (Włócznie 1S)",
+      "Dodanie kości specjalnych Turniejów do testów Walki i Opieki nad zwierzętami w szrankach"
+    ],
+    [
+      "Strzelec wyborowy",
+      "Strzelectwo 4",
+      "+1K przeciwko osłoniętym wrogom"
+    ],
+    [
+      "Szybki",
+      "—",
+      "Ruch +1 m; bieg równy ruch × 5"
+    ],
+    [
+      "Topornik I",
+      "Walka 4 (Topory 2S)",
+      "Poświęcenie kości specjalnych: dodatkowe obrażenia"
+    ],
+    [
+      "Topornik II",
+      "Walka 5 (Topory 3S), Topornik I",
+      "Poświęcenie kości specjalnych: zadanie poważnej rany"
+    ],
+    [
+      "Topornik III",
+      "Walka 6 (Topory 4S), Topornik II",
+      "Poświęcenie kości specjalnych: zadanie poważnej rany i Okaleczenie"
+    ],
+    [
+      "Twardy",
+      "Odporność 1S",
+      "Dodanie Odporności do punktów życia"
+    ],
+    [
+      "Urodzony przywódca",
+      "Prowadzenie wojny 4 (Dowodzenie 1S)",
+      "Automatyczna mobilizacja lub zbiórka jednego oddziału"
+    ],
+    [
+      "Urodzony wojownik",
+      "Spryt 4, Walka 5, Zręczność 4",
+      "Ignorowanie wymaganego szkolenia i kar broni"
+    ],
+    [
+      "Włócznik I",
+      "Walka 3 (Włócznie 1S)",
+      "Powtórzenie ataku po chybieniu"
+    ],
+    [
+      "Włócznik II",
+      "Włócznik I",
+      "+1K podczas przewracania; zwiększenie zasięgu o 1 m"
+    ],
+    [
+      "Włócznik III",
+      "Kondycja 5, Włócznik II",
+      "Włócznie zyskują przebicie 2"
+    ],
+    [
+      "Wodny tancerz I",
+      "Walka 3 (Szermierka 1S)",
+      "Dodanie poziomu Walki do wyniku testów Spostrzegawczości"
+    ],
+    [
+      "Wodny tancerz II",
+      "Wodny tancerz I",
+      "Dodanie poziomu Walki do wyniku testów Zręczności"
+    ],
+    [
+      "Wodny tancerz III",
+      "Wodny tancerz II",
+      "Dodanie Szermierki do Obrony w walce"
+    ],
+    [
+      "Wyczucie zagrożenia",
+      "Spostrzegawczość 4",
+      "Przerzucanie jedynek w testach inicjatywy; przeciwnik nie zyskuje +1K za zaskoczenie"
+    ],
+    [
+      "Zabójczy strzał",
+      "Strzelectwo 5",
+      "Łuki i kusze zyskują cechę zabójczy i +1 do przebicia"
+    ],
+    [
+      "Zapaśnik I",
+      "Walka 4 (Walka wręcz 1S)",
+      "Pięści zyskują cechę szybkie i zadają dodatkowe obrażenia"
+    ],
+    [
+      "Zapaśnik II",
+      "Walka 5 (Walka wręcz 3S), Zapaśnik I",
+      "Pięści zyskują cechę potężne; do wyniku testu Walki dodaje się poziom Kondycji"
+    ],
+    [
+      "Zapaśnik III",
+      "Walka 6 (Walka wręcz 5S), Zapaśnik II",
+      "Ataki pięściami ogłuszają przeciwników"
+    ],
+    [
+      "Zręczne dłonie",
+      "Zręczność 4",
+      "Skrócenie czasu przeładowania broni"
+    ]
+  ],
+  "Cechy społeczne": [
+    [
+      "Atrakcyjny",
+      "—",
+      "Przerzucanie jedynek w testach Perswazji"
+    ],
+    [
+      "Autorytet",
+      "—",
+      "Zmniejszenie kar do Perswazji za nastawienie o 2"
+    ],
+    [
+      "Bywały",
+      "—",
+      "+1S do Perswazji przeciw osobom spoza Westeros"
+    ],
+    [
+      "Charyzmatyczny*",
+      "Perswazja 3",
+      "Premia +2 do wyniku testów Perswazji"
+    ],
+    [
+      "Dystyngowany",
+      "Perswazja 3",
+      "Nieskazitelne maniery"
+    ],
+    [
+      "Elokwentny",
+      "Język 4, Perswazja 4",
+      "Automatyczne wygranie inicjatywy w intrydze"
+    ],
+    [
+      "Niezrównany negocjator",
+      "Przebiegłość 3",
+      "Brak kar za własne nastawienie"
+    ],
+    [
+      "Przyciągający",
+      "Charyzmatyczny",
+      "Oczarowanie przynosi silniejsze efekty"
+    ],
+    [
+      "Rozważny dyplomata",
+      "Spostrzegawczość 4 (Empatia 2S)",
+      "Zachowanie kości specjalnych za przemyślenie podczas intrygi"
+    ],
+    [
+      "Stanowczy*",
+      "Charyzmatyczny",
+      "Zwiększenie wpływu ze specjalizacji o 1"
+    ],
+    [
+      "Sumienny",
+      "Wola 4",
+      "Niezawodna lojalność"
+    ],
+    [
+      "Szanowany",
+      "Reputacja 2S",
+      "Dokonania i reputacja budzące szacunek"
+    ],
+    [
+      "Ulubieniec ludu",
+      "—",
+      "+1S do Perswazji przeciw osobom o Statusie 3 lub niższym"
+    ],
+    [
+      "Ulubieniec szlachty",
+      "—",
+      "+1S do Perswazji przeciw osobom o Statusie 4 lub wyższym"
+    ],
+    [
+      "Wytrwały",
+      "Wola 3 (Oddanie 1S)",
+      "Dodanie Oddania do punktów opanowania"
+    ],
+    [
+      "Zdradziecki",
+      "—",
+      "Dodanie poziomu Sprytu do wyniku testów Przebiegłości"
+    ]
+  ]
+};
+    const DRAWBACKS_DATA = [
+  [
+    "Bezczelny",
+    "—",
+    "Oślepienie własną pozycją"
+  ],
+  [
+    "Choroba z dzieciństwa",
+    "—",
+    "Obniżenie liczby punktów życia o −2"
+  ],
+  [
+    "Chorowity",
+    "—",
+    "−2K do testów Żywotności przy opieraniu się zagrożeniom i dolegliwościom"
+  ],
+  [
+    "Dług",
+    "—",
+    "Podwojenie wszystkich kosztów"
+  ],
+  [
+    "Do końca honorowy",
+    "—",
+    "Przymus mówienia prawdy"
+  ],
+  [
+    "Duchy przeszłości",
+    "—",
+    "Prześladowanie przez wspomnienia"
+  ],
+  [
+    "Eunuch",
+    "Płeć męska (dawniej)",
+    "Kastracja"
+  ],
+  [
+    "Gniewny",
+    "—",
+    "Przymus rozpoczynania testów Perswazji od Zastraszania; −2K do Uwodzenia"
+  ],
+  [
+    "Groźny",
+    "—",
+    "Wzbudzanie niepokoju"
+  ],
+  [
+    "Karzeł",
+    "—",
+    "−1 do ruchu; −1K do Perswazji przy Oczarowywaniu i Uwodzeniu"
+  ],
+  [
+    "Kulawy",
+    "—",
+    "Obniżenie ruchu o −2"
+  ],
+  [
+    "Lubieżny",
+    "—",
+    "Przymus rozpoczynania testów Perswazji od Uwodzenia; −1 do Oczarowywania"
+  ],
+  [
+    "Naiwny",
+    "—",
+    "Łatwowierność"
+  ],
+  [
+    "Niegodny",
+    "—",
+    "−1K w testach Perswazji i Statusu"
+  ],
+  [
+    "Niemy",
+    "—",
+    "Brak zdolności mówienia"
+  ],
+  [
+    "Niepokojący nawyk",
+    "—",
+    "Dziwny odruch"
+  ],
+  [
+    "Niezgrabny",
+    "—",
+    "Przerzucanie szóstek w testach Zręczności (na niekorzyść)"
+  ],
+  [
+    "Okaleczony",
+    "—",
+    "Utrata kończyny"
+  ],
+  [
+    "Osłabiony zmysł",
+    "—",
+    "Automatyczna porażka w testach Spostrzegawczości wybranego zmysłu; −1 do ruchu"
+  ],
+  [
+    "Pijak",
+    "—",
+    "Niezdrowe przywiązanie do alkoholu"
+  ],
+  [
+    "Pogardzany",
+    "—",
+    "Nastawienie przeciwnika w intrydze zawsze o stopień gorsze; −1K w testach Statusu"
+  ],
+  [
+    "Przeklęty",
+    "—",
+    "Ryzyko zmarnowania punktu Losu (rzut 1k6, na 1 punkt przepada)"
+  ],
+  [
+    "Roztargniony",
+    "—",
+    "Przerzucanie szóstek w testach Sprytu (na niekorzyść)"
+  ],
+  [
+    "Słabe zdrowie",
+    "—",
+    "Obniżenie wyników testów Żywotności −3"
+  ],
+  [
+    "Strach",
+    "—",
+    "Strach przed określonym źródłem"
+  ],
+  [
+    "Strachliwy",
+    "—",
+    "−1K do wszystkich testów w walce i intrydze"
+  ],
+  [
+    "Szaleńczo okrutny",
+    "—",
+    "Nieświadomość konsekwencji własnych akcji"
+  ],
+  [
+    "Śmiertelny wróg",
+    "—",
+    "Zdobycie wroga"
+  ],
+  [
+    "Wada",
+    "—",
+    "−1K do testów wybranej zdolności (może być zwielokrotniona, min. 1 kość testowa)"
+  ],
+  [
+    "Wątły",
+    "Stary lub starszy",
+    "Osłabienie przez podeszły wiek"
+  ],
+  [
+    "Wychowanek",
+    "—",
+    "−1K w testach Perswazji przeciwko członkom obu rodów"
+  ],
+  [
+    "Wyniosły",
+    "—",
+    "Przyzwoitość silniejsza od życzliwości"
+  ],
+  [
+    "Wyrzutek",
+    "—",
+    "Obniżenie statusu o −2"
+  ],
+  [
+    "Z nieprawego łoża",
+    "—",
+    "Utrata nazwiska rodowego; −1K w testach Perswazji przeciw osobom o wyższym Statusie"
+  ],
+  [
+    "Znamię",
+    "—",
+    "Przerzucanie szóstek w testach Perswazji (na niekorzyść)"
+  ]
+];
+    const ARMOR_DATA = {
+  "head": [
+    "Zbroja",
+    "PP",
+    "Kara za pancerz",
+    "Obciążenie"
+  ],
+  "rows": [
+    [
+      "Ubrania",
+      0,
+      0,
+      0
+    ],
+    [
+      "Szaty",
+      1,
+      0,
+      1
+    ],
+    [
+      "Przeszywanica",
+      1,
+      0,
+      0
+    ],
+    [
+      "Miękka zbroja skórzana",
+      2,
+      -1,
+      0
+    ],
+    [
+      "Utwardzana zbroja skórzana",
+      3,
+      -2,
+      0
+    ],
+    [
+      "Zbroja z kości lub drewna",
+      4,
+      -3,
+      1
+    ],
+    [
+      "Zbroja pierścieniowa",
+      4,
+      -2,
+      1
+    ],
+    [
+      "Skóry",
+      5,
+      -3,
+      3
+    ],
+    [
+      "Kolczuga",
+      5,
+      -3,
+      2
+    ],
+    [
+      "Kirys",
+      5,
+      -2,
+      3
+    ],
+    [
+      "Zbroja łuskowa",
+      6,
+      -3,
+      2
+    ],
+    [
+      "Zbroja segmentowa",
+      7,
+      -3,
+      3
+    ],
+    [
+      "Brygantyna",
+      8,
+      -4,
+      3
+    ],
+    [
+      "Lekka zbroja płytowa",
+      9,
+      -5,
+      3
+    ],
+    [
+      "Pełna zbroja płytowa",
+      10,
+      -6,
+      3
+    ]
+  ]
+};
+    const WEAPONS_MELEE = {
+  "head": [
+    "Broń",
+    "Specjalizacja",
+    "Szkolenie",
+    "Obrażenia",
+    "Cechy"
+  ],
+  "rows": [
+    [
+      "Berdysz",
+      "Broń drzewcowa",
+      "1S",
+      "Kondycja +3",
+      "długi, dwuręczny, nieporęczny, obciążenie 1, potężny"
+    ],
+    [
+      "Halabarda",
+      "Broń drzewcowa",
+      "1S",
+      "Kondycja +3",
+      "dwuręczna, obciążenie 1, potężna"
+    ],
+    [
+      "Narzędzia rolnicze",
+      "Broń drzewcowa",
+      "—",
+      "Kondycja +2",
+      "dwuręczne, kruche, nieporęczne"
+    ],
+    [
+      "Buława",
+      "Broń obuchowa",
+      "—",
+      "Kondycja",
+      "—"
+    ],
+    [
+      "Cep bojowy",
+      "Broń obuchowa",
+      "2S",
+      "Kondycja +3",
+      "druzgocący 1, dwuręczny, potężny"
+    ],
+    [
+      "Kiścień",
+      "Broń obuchowa",
+      "—",
+      "Kondycja",
+      "druzgocący 1, zabójczy"
+    ],
+    [
+      "Kostur",
+      "Broń obuchowa",
+      "—",
+      "Kondycja",
+      "dwuręczny, szybki"
+    ],
+    [
+      "Kula z łańcuchem",
+      "Broń obuchowa",
+      "1S",
+      "Kondycja",
+      "druzgocąca 1, potężna"
+    ],
+    [
+      "Młot",
+      "Broń obuchowa",
+      "—",
+      "Kondycja +1",
+      "druzgocący 1, dwuręczny, obciążenie 1, ogłuszający, powolny"
+    ],
+    [
+      "Młot bojowy",
+      "Broń obuchowa",
+      "—",
+      "Kondycja",
+      "druzgocący 2, dwuręczny, obciążenie 1, potężny, powolny"
+    ],
+    [
+      "Pałka",
+      "Broń obuchowa",
+      "—",
+      "Kondycja −1",
+      "druga ręka +1"
+    ],
+    [
+      "Krótki miecz",
+      "Broń szermiercza",
+      "—",
+      "Zręczność −1",
+      "szybki"
+    ],
+    [
+      "Lewak",
+      "Broń szermiercza",
+      "1S",
+      "Zręczność −1",
+      "druga ręka +1, obrona +2"
+    ],
+    [
+      "Miecz braavoski",
+      "Broń szermiercza",
+      "1S",
+      "Zręczność",
+      "obrona +1, szybki"
+    ],
+    [
+      "Arakh",
+      "Miecze",
+      "1S",
+      "Kondycja",
+      "półtoraręczny, szybki"
+    ],
+    [
+      "Długi miecz",
+      "Miecze",
+      "—",
+      "Kondycja +1",
+      "—"
+    ],
+    [
+      "Miecz dwuręczny",
+      "Miecze",
+      "—",
+      "Kondycja +3",
+      "dwuręczny, nieporęczny, potężny, powolny, zabójczy"
+    ],
+    [
+      "Miecz półtoraręczny",
+      "Miecze",
+      "1S",
+      "Kondycja +1",
+      "półtoraręczny"
+    ],
+    [
+      "Kord",
+      "Sztylety",
+      "—",
+      "Zręczność −2",
+      "druga ręka +2"
+    ],
+    [
+      "Puginał",
+      "Sztylety",
+      "1S",
+      "Zręczność",
+      "przebicie 2"
+    ],
+    [
+      "Sztylet",
+      "Sztylety",
+      "—",
+      "Zręczność −2",
+      "druga ręka +1, obrona +1"
+    ],
+    [
+      "Duża tarcza",
+      "Tarcze",
+      "1S",
+      "Kondycja −2",
+      "obciążenie 1, obrona +4"
+    ],
+    [
+      "Pawęż",
+      "Tarcze",
+      "2S",
+      "Kondycja −2",
+      "obciążenie 2, obrona +6"
+    ],
+    [
+      "Puklerz",
+      "Tarcze",
+      "—",
+      "Kondycja −2",
+      "druga ręka +1, obrona +1"
+    ],
+    [
+      "Tarcza",
+      "Tarcze",
+      "—",
+      "Kondycja −2",
+      "obrona +2"
+    ],
+    [
+      "Długi topór",
+      "Topory",
+      "1S",
+      "Kondycja +3",
+      "długi, dwuręczny, obciążenie 1, potężny, zabójczy"
+    ],
+    [
+      "Nadziak",
+      "Topory",
+      "—",
+      "Kondycja −1",
+      "druzgocący 1"
+    ],
+    [
+      "Oskard",
+      "Topory",
+      "—",
+      "Kondycja +1",
+      "dwuręczny, potężny, powolny"
+    ],
+    [
+      "Siekiera",
+      "Topory",
+      "—",
+      "Kondycja +1",
+      "dwuręczny"
+    ],
+    [
+      "Toporek",
+      "Topory",
+      "—",
+      "Kondycja −1",
+      "druga ręka +1, obrona +1"
+    ],
+    [
+      "Topór bojowy",
+      "Topory",
+      "—",
+      "Kondycja",
+      "półtoraręczny"
+    ],
+    [
+      "Bat",
+      "Walka wręcz",
+      "2S",
+      "Zręczność −1",
+      "długi, oplątanie"
+    ],
+    [
+      "Broń improwizowana",
+      "Walka wręcz",
+      "—",
+      "Kondycja −1",
+      "powolna"
+    ],
+    [
+      "Nóż",
+      "Walka wręcz",
+      "—",
+      "Kondycja −2",
+      "druga ręka +1, szybki"
+    ],
+    [
+      "Pięść",
+      "Walka wręcz",
+      "—",
+      "Kondycja −3",
+      "druga ręka +1, pochwycenie"
+    ],
+    [
+      "Rękawica",
+      "Walka wręcz",
+      "—",
+      "Kondycja −2",
+      "druga ręka +1, pochwycenie"
+    ],
+    [
+      "Ciężka włócznia",
+      "Włócznie",
+      "1S",
+      "Kondycja +1",
+      "dwuręczna, nabicie, potężna, powolna"
+    ],
+    [
+      "Kopia bitewna",
+      "Włócznie",
+      "1S",
+      "Opieka nad zwierzętami +4",
+      "kawaleryjska, nabicie, obciążenie 2, potężna, powolna, zabójcza"
+    ],
+    [
+      "Kopia turniejowa",
+      "Włócznie",
+      "1S",
+      "Opieka nad zwierzętami +3",
+      "długa, kawaleryjska, krucha, obciążenie 1, potężna, powolna"
+    ],
+    [
+      "Pika",
+      "Włócznie",
+      "—",
+      "Kondycja +2",
+      "dwuręczna, nabicie, nieporęczna, powolna, tylko do przyjęcia szarży"
+    ],
+    [
+      "Trójząb",
+      "Włócznie",
+      "—",
+      "Kondycja",
+      "powolny, półtoraręczny"
+    ],
+    [
+      "Włócznia",
+      "Włócznie",
+      "—",
+      "Kondycja",
+      "szybka"
+    ],
+    [
+      "Żabia włócznia",
+      "Włócznie",
+      "1S",
+      "Zręczność +1",
+      "półtoraręczna"
+    ]
+  ]
+};
+    const WEAPONS_RANGED = {
+  "head": [
+    "Broń",
+    "Specjalizacja",
+    "Szkolenie",
+    "Obrażenia",
+    "Cechy"
+  ],
+  "rows": [
+    [
+      "Nóż",
+      "Broń miotana",
+      "—",
+      "Zręczność −1",
+      "bliski zasięg, szybki"
+    ],
+    [
+      "Oszczep",
+      "Broń miotana",
+      "—",
+      "Kondycja",
+      "bliski zasięg"
+    ],
+    [
+      "Proca",
+      "Broń miotana",
+      "—",
+      "Kondycja −1",
+      "bliski zasięg"
+    ],
+    [
+      "Sieć",
+      "Broń miotana",
+      "1S",
+      "brak",
+      "bliski zasięg, oplątanie"
+    ],
+    [
+      "Toporek",
+      "Broń miotana",
+      "—",
+      "Kondycja",
+      "bliski zasięg"
+    ],
+    [
+      "Trójząb",
+      "Broń miotana",
+      "—",
+      "Kondycja",
+      "bliski zasięg"
+    ],
+    [
+      "Włócznia",
+      "Broń miotana",
+      "—",
+      "Kondycja",
+      "bliski zasięg"
+    ],
+    [
+      "Żabia włócznia",
+      "Broń miotana",
+      "1S",
+      "Zręczność +1",
+      "bliski zasięg"
+    ],
+    [
+      "Ciężka kusza",
+      "Kusze",
+      "—",
+      "Zręczność +2",
+      "daleki zasięg, dwuręczna, powolna, przebicie 2, przeładowanie (większe), zabójcza"
+    ],
+    [
+      "Kusza",
+      "Kusze",
+      "—",
+      "Zręczność +1",
+      "daleki zasięg, dwuręczna, powolna, przebicie 1, przeładowanie (mniejsze)"
+    ],
+    [
+      "Lekka kusza",
+      "Kusze",
+      "—",
+      "Zręczność +1",
+      "daleki zasięg, powolna, przeładowanie (mniejsze)"
+    ],
+    [
+      "Myryjska kusza",
+      "Kusze",
+      "1S",
+      "Zręczność +1",
+      "daleki zasięg, dwuręczna, przebicie 1, przeładowanie (mniejsze), szybka"
+    ],
+    [
+      "Długi łuk",
+      "Łuki",
+      "1S",
+      "Zręczność +2",
+      "daleki zasięg, dwuręczny, nieporęczny, przebicie 1"
+    ],
+    [
+      "Łuk myśliwski",
+      "Łuki",
+      "—",
+      "Zręczność",
+      "daleki zasięg, dwuręczny"
+    ],
+    [
+      "Łuk refleksyjny",
+      "Łuki",
+      "1S",
+      "Zręczność +1",
+      "daleki zasięg, dwuręczny, potężny"
+    ]
+  ]
+};
+    const WEAPON_QUALITY = {
+  "head": [
+    "Jakość",
+    "Modyfikatory"
+  ],
+  "rows": [
+    [
+      "Słaba",
+      "−1K w testach Walki lub Strzelectwa"
+    ],
+    [
+      "Przeciętna",
+      "—"
+    ],
+    [
+      "Wysoka",
+      "Premia +1 do wyniku wszystkich testów Walki lub Strzelectwa"
+    ],
+    [
+      "Wyjątkowa (valyriańska stal)",
+      "Jak wysoka oraz zwiększenie podstawowych obrażeń broni o +1"
+    ]
+  ]
+};
+    const RULES_SECTIONS_STATIC = [
+  {
+    "category": "Testy i kości",
+    "title": "Jak działa test zdolności",
+    "keywords": "k6 kości testowe kości specjalne poziom zdolności rzut suma",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "PLIO: GOTRPG (oficjalny system AGE) nie używa k20. Zamiast tego rzuca się <strong class=\"text-stone-950\">pulą kości sześciościennych (k6)</strong> — liczba kości testowych równa jest poziomowi testowanej zdolności (domyślnie 2, zakres 0–8)."
+      },
+      {
+        "type": "formula",
+        "items": [
+          "Wynik testu = suma oczek na kościach testowych (+ modyfikatory)",
+          "Liczba kości testowych = poziom zdolności"
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "Jeśli bohater ma np. <strong class=\"text-stone-950\">Kondycję 3</strong>, rzuca trzema kośćmi k6 i sumuje wszystkie wyniki.",
+          "Wynik testu porównuje się z <strong class=\"text-stone-950\">Trudnością</strong> ustaloną przez Narratora. Wynik równy lub wyższy od trudności oznacza sukces."
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Domyślny poziom każdej zdolności to 2. Zakres poziomów to 0 (Bezradny) – 8 i więcej (Heroiczny). Pełny opis poziomów 0–8 znajdziesz w zakładce „Zdolności” w Tworzeniu Postaci."
+      }
+    ]
+  },
+  {
+    "category": "Testy i kości",
+    "title": "Kości specjalne (specjalizacje)",
+    "keywords": "kości specjalne S specjalizacja dodatkowe kości odrzucanie",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Jeśli bohater posiada <strong class=\"text-stone-950\">specjalizację</strong> pasującą do testowanej sytuacji, dorzuca dodatkowo tyle <strong class=\"text-stone-950\">kości specjalnych</strong> (zapis: #S), ile wynosi poziom tej specjalizacji."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Kości specjalne <strong class=\"text-stone-950\">nie są sumowane wprost</strong> — rzuca się wszystkimi kośćmi naraz (testowymi + specjalnymi), a następnie <strong class=\"text-stone-950\">odrzuca się tyle najniższych wyników, ile było kości specjalnych</strong>, i sumuje się resztę.",
+          "Liczba kości specjalnych nigdy nie może przekroczyć liczby kości testowych (czyli poziomu zdolności)."
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "Przykład: Spostrzegawczość 3 (Empatia 2S) → rzut 5 kośćmi (3 testowe + 2 specjalne), ale sumujemy tylko 3 najlepsze wyniki."
+      },
+      {
+        "type": "p",
+        "text": "<strong class=\"text-stone-950\">Kości karne</strong> (zapis: −#K) działają odwrotnie — to rany lub Wady, które każą odrzucić dodatkowe, tym razem najniższe kości testowe przed zsumowaniem wyniku."
+      }
+    ]
+  },
+  {
+    "category": "Testy i kości",
+    "title": "Tabela trudności",
+    "keywords": "trudność ST stopień trudności automatyczna prosta codzienna wymagająca skomplikowana wysoka heroiczna",
+    "blocks": [
+      {
+        "type": "table",
+        "caption": "Tabela 2-1: Trudności",
+        "head": [
+          "Opis",
+          "Wartość",
+          "Wymagany poziom zdolności"
+        ],
+        "rows": [
+          [
+            "Automatyczna",
+            "0",
+            "1"
+          ],
+          [
+            "Prosta",
+            "3",
+            "1"
+          ],
+          [
+            "Codzienna",
+            "6",
+            "1"
+          ],
+          [
+            "Wymagająca",
+            "9",
+            "2"
+          ],
+          [
+            "Skomplikowana",
+            "12",
+            "2"
+          ],
+          [
+            "Wysoka",
+            "15",
+            "3"
+          ],
+          [
+            "Bardzo wysoka",
+            "18",
+            "3"
+          ],
+          [
+            "Heroiczna",
+            "21+",
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "subhead",
+        "text": "Stopnie sukcesu"
+      },
+      {
+        "type": "table",
+        "caption": null,
+        "head": [
+          "Przewyższenie trudności o",
+          "Stopień sukcesu"
+        ],
+        "rows": [
+          [
+            "0–4",
+            "Jeden — Minimalny sukces"
+          ],
+          [
+            "5–9",
+            "Dwa — Znaczny sukces"
+          ],
+          [
+            "10–14",
+            "Trzy — Wyjątkowy sukces"
+          ],
+          [
+            "15+",
+            "Cztery — Zadziwiający sukces"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Wyższy stopień sukcesu ma znaczenie mechaniczne: np. w walce mnoży zadane obrażenia, a przy teście Przetrwania skraca potrzebny czas."
+      }
+    ]
+  },
+  {
+    "category": "Testy i kości",
+    "title": "Modyfikatory i wsparcie",
+    "keywords": "modyfikator wsparcie brak pośpiechu pomoc sojusznika premia kara",
+    "blocks": [
+      {
+        "type": "list",
+        "items": [
+          "<strong class=\"text-stone-950\">Modyfikator</strong> (+# lub −#) to stała liczba dodawana lub odejmowana od wyniku testu — odzwierciedla okoliczności (mgła, rana, dobre narzędzia itd.).",
+          "<strong class=\"text-stone-950\">Wsparcie:</strong> obecny sojusznik może pomóc, dając modyfikator równy połowie (w dół, min. 1) swojego poziomu testowanej zdolności. Zwykle pomóc mogą maksymalnie dwie osoby.",
+          "<strong class=\"text-stone-950\">Brak pośpiechu:</strong> dodatkowy czas (np. godzina zamiast chwili) daje dodatkową kość testową — maksymalnie tyle, ile wynosi podstawowa liczba kości testowych."
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Testy i kości",
+    "title": "Rodzaje testów",
+    "keywords": "test prosty rywalizacyjny sporny wielokrotny kto wykonuje test",
+    "blocks": [
+      {
+        "type": "topics",
+        "items": [
+          {
+            "name": "Test prosty",
+            "paragraphs": [
+              "Domyślny rodzaj testu dla niemal każdej akcji — rzut kośćmi porównany z ustaloną przez Narratora trudnością."
+            ]
+          },
+          {
+            "name": "Test rywalizacyjny",
+            "paragraphs": [
+              "Gdy dwoje bohaterów rywalizuje o to samo (np. wyścig) — obaj testują tę samą zdolność przeciw tej samej trudności, wygrywa wyższy wynik."
+            ]
+          },
+          {
+            "name": "Test sporny",
+            "paragraphs": [
+              "Używany w walce, wojnie i intrydze — każda akcja wymierzona przeciw innej osobie. Trudność testu równa jest obronie przeciwnika (najczęściej 4 × poziom odpowiedniej zdolności, lub suma kilku zdolności jak w walce)."
+            ]
+          },
+          {
+            "name": "Test wielokrotny",
+            "paragraphs": [
+              "Dla skomplikowanych zadań wymagających kilku testów pod rząd (np. wspinaczka na wysoką ścianę) — każdy test odpowiada pewnemu okresowi czasu, zadanie kończy się po osiągnięciu wymaganej liczby sukcesów."
+            ]
+          },
+          {
+            "name": "Kto wykonuje test?",
+            "paragraphs": [
+              "Testuje strona aktywna. Jeśli obie strony działają aktywnie naraz (np. ukrywający się kontra aktywnie szukający strażnik), obie wykonują test i wygrywa wyższy wynik — to tzw. równoczesny test sporny."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Walka",
+    "title": "Struktura walki — 6 kroków",
+    "keywords": "runda walki kroki pole walki wykrycie inicjatywa akcja powtórzenie wynik",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Każda runda walki składa się z tej samej sekwencji kroków, powtarzanej aż do zakończenia starcia:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "<strong class=\"text-stone-950\">Krok 1 — Pole walki:</strong> Narrator opisuje teren, przeszkody i warunki (dym, deszcz, oświetlenie).",
+          "<strong class=\"text-stone-950\">Krok 2 — Wykrycie</strong> (opcjonalny): jeśli ktoś się ukrywa, test Ukrycia vs bierny wynik Spostrzegawczości decyduje o zaskoczeniu.",
+          "<strong class=\"text-stone-950\">Krok 3 — Inicjatywa:</strong> każdy wykonuje test Zręczności (z kośćmi specjalnymi Refleksu); kolejność od najwyższego wyniku.",
+          "<strong class=\"text-stone-950\">Krok 4 — Akcja:</strong> każdy bohater w swojej turze wykonuje jedną większą lub dwie mniejsze akcje.",
+          "<strong class=\"text-stone-950\">Krok 5 — Powtórzenie:</strong> cała sekwencja powtarza się w kolejnych rundach.",
+          "<strong class=\"text-stone-950\">Krok 6 — Wynik:</strong> walka kończy się ucieczką lub pokonaniem jednej ze stron; zwycięzca decyduje o losie pokonanych."
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "Zaskoczenie: atak na zaskoczonego przeciwnika daje +1K do testów Walki/Strzelectwa w pierwszej rundzie."
+      }
+    ]
+  },
+  {
+    "category": "Walka",
+    "title": "Akcje: większe, mniejsze i darmowe",
+    "keywords": "większa akcja mniejsza akcja darmowa akcja atak ruch bieg unik szarża",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "W swojej turze bohater dysponuje <strong class=\"text-stone-950\">dwiema mniejszymi akcjami</strong>, które może połączyć w <strong class=\"text-stone-950\">jedną większą akcję</strong>. Mniejsza akcja trwa około 3 sekund, większa — 6 sekund."
+      },
+      {
+        "type": "list",
+        "items": [
+          "<strong class=\"text-stone-950\">Mniejsza akcja</strong> — np. Ruch, Atak (bronią o zmiennym koszcie), powstanie, schowanie się za przeszkodą, użycie przedmiotu.",
+          "<strong class=\"text-stone-950\">Większa akcja</strong> — np. Unik, Szarża, Bieg, Przewrócenie przeciwnika, Wysadzenie z siodła, Atak dwiema broniami, Dzielony atak.",
+          "<strong class=\"text-stone-950\">Darmowa akcja</strong> — np. użycie punktu Losu — nie zużywa akcji w turze."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<strong class=\"text-stone-950\">Atak:</strong> test Walki lub Strzelectwa przeciw Obronie w walce przeciwnika. Sukces zadaje podstawowe obrażenia broni pomnożone przez stopień sukcesu, pomniejszone o punkty pancerza (PP) ofiary."
+      }
+    ]
+  },
+  {
+    "category": "Walka",
+    "title": "Obrażenia, Rany i Poważne Rany",
+    "keywords": "punkty życia rana poważna rana śmierć leczenie kara test",
+    "blocks": [
+      {
+        "type": "formula",
+        "items": [
+          "Punkty życia = 3 × Żywotność"
+        ]
+      },
+      {
+        "type": "topics",
+        "items": [
+          {
+            "name": "Rany",
+            "paragraphs": [
+              "Gdy bohater otrzymuje obrażenia, może przyjąć Ranę, by zmniejszyć je o swój poziom Żywotności. Każda Rana daje −1 do wszystkich testów. Liczba Ran nie może przekroczyć poziomu Żywotności."
+            ]
+          },
+          {
+            "name": "Poważne Rany",
+            "paragraphs": [
+              "Gdy obrażenia są zbyt duże, by przyjąć je jako zwykłą Ranę, bohater może przyjąć Poważną Ranę — pochłania ona wszystkie obrażenia z jednego ciosu, ale daje −1K do wszystkich testów. Jeśli liczba Poważnych Ran zrówna się z poziomem Żywotności, bohater umiera."
+            ]
+          },
+          {
+            "name": "Pokonanie i śmierć",
+            "paragraphs": [
+              "Gdy punkty życia spadną do zera lub niżej, bohater zostaje pokonany i usunięty z walki — zwycięzca decyduje o jego losie (okup, nieprzytomność, poddanie się...), chyba że pokonano go bronią o cesze „zabójczy” — wtedy konsekwencją zawsze jest śmierć. Gracz może spalić punkt Losu, by wybrać dla siebie inny koniec."
+            ]
+          },
+          {
+            "name": "Powrót do zdrowia",
+            "paragraphs": [
+              "Zwykłe obrażenia znikają po walce. Rany leczą się przez test Żywotności następnego dnia (czasem tydzień i dłużej). Poważne Rany mogą prześladować bohatera miesiącami."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Walka",
+    "title": "Pancerz i obciążenie",
+    "keywords": "zbroja punkty pancerza PP kara za pancerz obciążenie ruch bieg",
+    "blocks": [
+      {
+        "type": "list",
+        "items": [
+          "<strong class=\"text-stone-950\">Punkty pancerza (PP)</strong> redukują obrażenia odniesione w walce (do zera, nie niżej).",
+          "<strong class=\"text-stone-950\">Kara za pancerz</strong> odejmowana jest od testów Zręczności i Obrony w walce.",
+          "<strong class=\"text-stone-950\">Obciążenie</strong> zmniejsza ruch o połowę jego wartości, a bieg o pełną wartość (każde 2 punkty obciążenia = −1 metr ruchu)."
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "Tabela 9-2: Pancerz",
+        "head": [
+          "Zbroja",
+          "Punkty pancerza",
+          "Kara za pancerz",
+          "Obciążenie"
+        ],
+        "rows": [
+          [
+            "Ubrania",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "Szaty",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "Przeszywanica",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "Miękka zbroja skórzana",
+            "2",
+            "−1",
+            "0"
+          ],
+          [
+            "Utwardzana zbroja skórzana",
+            "3",
+            "−2",
+            "0"
+          ],
+          [
+            "Zbroja z kości lub drewna",
+            "4",
+            "−3",
+            "1"
+          ],
+          [
+            "Zbroja pierścieniowa",
+            "4",
+            "−2",
+            "1"
+          ],
+          [
+            "Skóry",
+            "5",
+            "−3",
+            "3"
+          ],
+          [
+            "Kolczuga",
+            "5",
+            "−3",
+            "2"
+          ],
+          [
+            "Kirys",
+            "5",
+            "−2",
+            "3"
+          ],
+          [
+            "Zbroja łuskowa",
+            "6",
+            "−3",
+            "2"
+          ],
+          [
+            "Zbroja segmentowa",
+            "7",
+            "−3",
+            "3"
+          ],
+          [
+            "Brygantyna",
+            "8",
+            "−4",
+            "3"
+          ],
+          [
+            "Lekka zbroja płytowa",
+            "9",
+            "−5",
+            "3"
+          ],
+          [
+            "Pełna zbroja płytowa",
+            "10",
+            "−6",
+            "3"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Walka",
+    "title": "Broń biała — tabela",
+    "keywords": "miecz topór sztylet włócznia tarcza obrażenia specjalizacja szkolenie",
+    "blocks": [
+      {
+        "type": "table",
+        "caption": "Tabela 9-3: Broń biała",
+        "head": [
+          "Broń",
+          "Specjalizacja",
+          "Szkolenie",
+          "Obrażenia",
+          "Cechy"
+        ],
+        "rows": [
+          [
+            "Berdysz",
+            "Broń drzewcowa",
+            "1S",
+            "Kondycja +3",
+            "długi, dwuręczny, nieporęczny, obciążenie 1, potężny"
+          ],
+          [
+            "Halabarda",
+            "Broń drzewcowa",
+            "1S",
+            "Kondycja +3",
+            "dwuręczna, obciążenie 1, potężna"
+          ],
+          [
+            "Narzędzia rolnicze",
+            "Broń drzewcowa",
+            "—",
+            "Kondycja +2",
+            "dwuręczne, kruche, nieporęczne"
+          ],
+          [
+            "Buława",
+            "Broń obuchowa",
+            "—",
+            "Kondycja",
+            "—"
+          ],
+          [
+            "Cep bojowy",
+            "Broń obuchowa",
+            "2S",
+            "Kondycja +3",
+            "druzgocący 1, dwuręczny, potężny"
+          ],
+          [
+            "Kiścień",
+            "Broń obuchowa",
+            "—",
+            "Kondycja",
+            "druzgocący 1, zabójczy"
+          ],
+          [
+            "Kostur",
+            "Broń obuchowa",
+            "—",
+            "Kondycja",
+            "dwuręczny, szybki"
+          ],
+          [
+            "Kula z łańcuchem",
+            "Broń obuchowa",
+            "1S",
+            "Kondycja",
+            "druzgocąca 1, potężna"
+          ],
+          [
+            "Młot",
+            "Broń obuchowa",
+            "—",
+            "Kondycja +1",
+            "druzgocący 1, dwuręczny, obciążenie 1, ogłuszający, powolny"
+          ],
+          [
+            "Młot bojowy",
+            "Broń obuchowa",
+            "—",
+            "Kondycja",
+            "druzgocący 2, dwuręczny, obciążenie 1, potężny, powolny"
+          ],
+          [
+            "Pałka",
+            "Broń obuchowa",
+            "—",
+            "Kondycja −1",
+            "druga ręka +1"
+          ],
+          [
+            "Krótki miecz",
+            "Broń szermiercza",
+            "—",
+            "Zręczność −1",
+            "szybki"
+          ],
+          [
+            "Lewak",
+            "Broń szermiercza",
+            "1S",
+            "Zręczność −1",
+            "druga ręka +1, obrona +2"
+          ],
+          [
+            "Miecz braavoski",
+            "Broń szermiercza",
+            "1S",
+            "Zręczność",
+            "obrona +1, szybki"
+          ],
+          [
+            "Arakh",
+            "Miecze",
+            "1S",
+            "Kondycja",
+            "półtoraręczny, szybki"
+          ],
+          [
+            "Długi miecz",
+            "Miecze",
+            "—",
+            "Kondycja +1",
+            "—"
+          ],
+          [
+            "Miecz dwuręczny",
+            "Miecze",
+            "—",
+            "Kondycja +3",
+            "dwuręczny, nieporęczny, potężny, powolny, zabójczy"
+          ],
+          [
+            "Miecz półtoraręczny",
+            "Miecze",
+            "1S",
+            "Kondycja +1",
+            "półtoraręczny"
+          ],
+          [
+            "Kord",
+            "Sztylety",
+            "—",
+            "Zręczność −2",
+            "druga ręka +2"
+          ],
+          [
+            "Puginał",
+            "Sztylety",
+            "1S",
+            "Zręczność",
+            "przebicie 2"
+          ],
+          [
+            "Sztylet",
+            "Sztylety",
+            "—",
+            "Zręczność −2",
+            "druga ręka +1, obrona +1"
+          ],
+          [
+            "Duża tarcza",
+            "Tarcze",
+            "1S",
+            "Kondycja −2",
+            "obciążenie 1, obrona +4"
+          ],
+          [
+            "Pawęż",
+            "Tarcze",
+            "2S",
+            "Kondycja −2",
+            "obciążenie 2, obrona +6"
+          ],
+          [
+            "Puklerz",
+            "Tarcze",
+            "—",
+            "Kondycja −2",
+            "druga ręka +1, obrona +1"
+          ],
+          [
+            "Tarcza",
+            "Tarcze",
+            "—",
+            "Kondycja −2",
+            "obrona +2"
+          ],
+          [
+            "Długi topór",
+            "Topory",
+            "1S",
+            "Kondycja +3",
+            "długi, dwuręczny, obciążenie 1, potężny, zabójczy"
+          ],
+          [
+            "Nadziak",
+            "Topory",
+            "—",
+            "Kondycja −1",
+            "druzgocący 1"
+          ],
+          [
+            "Oskard",
+            "Topory",
+            "—",
+            "Kondycja +1",
+            "dwuręczny, potężny, powolny"
+          ],
+          [
+            "Siekiera",
+            "Topory",
+            "—",
+            "Kondycja +1",
+            "dwuręczny"
+          ],
+          [
+            "Toporek",
+            "Topory",
+            "—",
+            "Kondycja −1",
+            "druga ręka +1, obrona +1"
+          ],
+          [
+            "Topór bojowy",
+            "Topory",
+            "—",
+            "Kondycja",
+            "półtoraręczny"
+          ],
+          [
+            "Bat",
+            "Walka wręcz",
+            "2S",
+            "Zręczność −1",
+            "długi, oplątanie"
+          ],
+          [
+            "Broń improwizowana",
+            "Walka wręcz",
+            "—",
+            "Kondycja −1",
+            "powolna"
+          ],
+          [
+            "Nóż",
+            "Walka wręcz",
+            "—",
+            "Kondycja −2",
+            "druga ręka +1, szybki"
+          ],
+          [
+            "Pięść",
+            "Walka wręcz",
+            "—",
+            "Kondycja −3",
+            "druga ręka +1, pochwycenie"
+          ],
+          [
+            "Rękawica",
+            "Walka wręcz",
+            "—",
+            "Kondycja −2",
+            "druga ręka +1, pochwycenie"
+          ],
+          [
+            "Ciężka włócznia",
+            "Włócznie",
+            "1S",
+            "Kondycja +1",
+            "dwuręczna, nabicie, potężna, powolna"
+          ],
+          [
+            "Kopia bitewna",
+            "Włócznie",
+            "1S",
+            "Opieka nad zwierzętami +4",
+            "kawaleryjska, nabicie, obciążenie 2, potężna, powolna, zabójcza"
+          ],
+          [
+            "Kopia turniejowa",
+            "Włócznie",
+            "1S",
+            "Opieka nad zwierzętami +3",
+            "długa, kawaleryjska, krucha, obciążenie 1, potężna, powolna"
+          ],
+          [
+            "Pika",
+            "Włócznie",
+            "—",
+            "Kondycja +2",
+            "dwuręczna, nabicie, nieporęczna, powolna, tylko do przyjęcia szarży"
+          ],
+          [
+            "Trójząb",
+            "Włócznie",
+            "—",
+            "Kondycja",
+            "powolny, półtoraręczny"
+          ],
+          [
+            "Włócznia",
+            "Włócznie",
+            "—",
+            "Kondycja",
+            "szybka"
+          ],
+          [
+            "Żabia włócznia",
+            "Włócznie",
+            "1S",
+            "Zręczność +1",
+            "półtoraręczna"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Walka",
+    "title": "Broń strzelecka — tabela",
+    "keywords": "łuk kusza proca strzelectwo zasięg daleki bliski",
+    "blocks": [
+      {
+        "type": "table",
+        "caption": "Tabela 9-3: Broń strzelecka",
+        "head": [
+          "Broń",
+          "Specjalizacja",
+          "Szkolenie",
+          "Obrażenia",
+          "Cechy"
+        ],
+        "rows": [
+          [
+            "Nóż",
+            "Broń miotana",
+            "—",
+            "Zręczność −1",
+            "bliski zasięg, szybki"
+          ],
+          [
+            "Oszczep",
+            "Broń miotana",
+            "—",
+            "Kondycja",
+            "bliski zasięg"
+          ],
+          [
+            "Proca",
+            "Broń miotana",
+            "—",
+            "Kondycja −1",
+            "bliski zasięg"
+          ],
+          [
+            "Sieć",
+            "Broń miotana",
+            "1S",
+            "brak",
+            "bliski zasięg, oplątanie"
+          ],
+          [
+            "Toporek",
+            "Broń miotana",
+            "—",
+            "Kondycja",
+            "bliski zasięg"
+          ],
+          [
+            "Trójząb",
+            "Broń miotana",
+            "—",
+            "Kondycja",
+            "bliski zasięg"
+          ],
+          [
+            "Włócznia",
+            "Broń miotana",
+            "—",
+            "Kondycja",
+            "bliski zasięg"
+          ],
+          [
+            "Żabia włócznia",
+            "Broń miotana",
+            "1S",
+            "Zręczność +1",
+            "bliski zasięg"
+          ],
+          [
+            "Ciężka kusza",
+            "Kusze",
+            "—",
+            "Zręczność +2",
+            "daleki zasięg, dwuręczna, powolna, przebicie 2, przeładowanie (większe), zabójcza"
+          ],
+          [
+            "Kusza",
+            "Kusze",
+            "—",
+            "Zręczność +1",
+            "daleki zasięg, dwuręczna, powolna, przebicie 1, przeładowanie (mniejsze)"
+          ],
+          [
+            "Lekka kusza",
+            "Kusze",
+            "—",
+            "Zręczność +1",
+            "daleki zasięg, powolna, przeładowanie (mniejsze)"
+          ],
+          [
+            "Myryjska kusza",
+            "Kusze",
+            "1S",
+            "Zręczność +1",
+            "daleki zasięg, dwuręczna, przebicie 1, przeładowanie (mniejsze), szybka"
+          ],
+          [
+            "Długi łuk",
+            "Łuki",
+            "1S",
+            "Zręczność +2",
+            "daleki zasięg, dwuręczny, nieporęczny, przebicie 1"
+          ],
+          [
+            "Łuk myśliwski",
+            "Łuki",
+            "—",
+            "Zręczność",
+            "daleki zasięg, dwuręczny"
+          ],
+          [
+            "Łuk refleksyjny",
+            "Łuki",
+            "1S",
+            "Zręczność +1",
+            "daleki zasięg, dwuręczny, potężny"
+          ]
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          "<strong class=\"text-stone-950\">Bliski zasięg:</strong> bez kar do 10 metrów, dalej −1K za każde 10 metrów.",
+          "<strong class=\"text-stone-950\">Daleki zasięg:</strong> bez kar do 100 metrów, dalej −1K za każde 100 metrów."
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "Tabela 7-3: Jakość broni",
+        "head": [
+          "Jakość",
+          "Modyfikatory"
+        ],
+        "rows": [
+          [
+            "Słaba",
+            "−1K w testach Walki lub Strzelectwa"
+          ],
+          [
+            "Przeciętna",
+            "—"
+          ],
+          [
+            "Wysoka",
+            "Premia +1 do wyniku wszystkich testów Walki lub Strzelectwa"
+          ],
+          [
+            "Wyjątkowa (valyriańska stal)",
+            "Jak wysoka oraz zwiększenie podstawowych obrażeń broni o +1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Intryga",
+    "title": "Przebieg intrygi — 7 kroków",
+    "keywords": "intryga kroki rodzaj scena cel nastawienie inicjatywa technika odegranie",
+    "blocks": [
+      {
+        "type": "list",
+        "items": [
+          "<strong class=\"text-stone-950\">Krok 1 — Rodzaj:</strong> Narrator ustala, czy to w ogóle intryga (kilka wymian, testy sporne, długotrwałe konsekwencje) czy zwykła rozmowa bez mechaniki.",
+          "<strong class=\"text-stone-950\">Krok 2 — Scena:</strong> ustalenie miejsca i uczestników — niewłaściwa lokalizacja może dać premię do Obrony w intrydze (+3 do +12).",
+          "<strong class=\"text-stone-950\">Krok 3 — Cel:</strong> co bohater naprawdę chce osiągnąć (informacja, oszustwo, przyjaźń, przysługa...).",
+          "<strong class=\"text-stone-950\">Krok 4 — Nastawienie:</strong> określenie stosunku przeciwnika do bohatera (zobacz tabelę niżej).",
+          "<strong class=\"text-stone-950\">Krok 5 — Inicjatywa:</strong> test Statusu (ze specjalizacją Reputacja) — kolejność od najwyższego wyniku.",
+          "<strong class=\"text-stone-950\">Krok 6 — Technika:</strong> wybór narzędzia wpływu — Negocjacje, Oczarowanie, Podjudzanie, Prowokacja, Przekonywanie, Uwodzenie lub Zastraszanie (Perswazja), albo odpowiednik w Przebiegłości, jeśli celem jest oszustwo.",
+          "<strong class=\"text-stone-950\">Krok 7 — Odegranie:</strong> test sporny przeciw Obronie w intrydze przeciwnika; sukces zmniejsza jego punkty opanowania o wpływ techniki × stopień sukcesu."
+        ]
+      },
+      {
+        "type": "formula",
+        "items": [
+          "Obrona w intrydze = Spostrzegawczość + Spryt + Status",
+          "Punkty opanowania = 3 × Wola"
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Gdy punkty opanowania przeciwnika spadną do zera, ulega on wpływowi — technika określa dokładny skutek."
+      }
+    ]
+  },
+  {
+    "category": "Intryga",
+    "title": "Nastawienie (tabela)",
+    "keywords": "nastawienie czułe przyjazne przychylne obojętne chłodne nieprzyjazne wrogie PN",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Nastawienie to stosunek przeciwnika do bohatera — działa jak „pancerz” przeciw wpływowi i modyfikuje testy Przebiegłości/Perswazji. Nowo poznane postacie zaczynają zwykle jako Obojętne."
+      },
+      {
+        "type": "table",
+        "caption": "Tabela 8-1: Nastawienie",
+        "head": [
+          "Nastawienie",
+          "PN",
+          "Mod. Przebiegłość",
+          "Mod. Perswazja"
+        ],
+        "rows": [
+          [
+            "Czułe",
+            "1",
+            "−2",
+            "+5"
+          ],
+          [
+            "Przyjazne",
+            "2",
+            "−1",
+            "+3"
+          ],
+          [
+            "Przychylne",
+            "3",
+            "0",
+            "+1"
+          ],
+          [
+            "Obojętne",
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "Chłodne",
+            "5",
+            "+1",
+            "−2"
+          ],
+          [
+            "Nieprzyjazne",
+            "6",
+            "+2",
+            "−4"
+          ],
+          [
+            "Wrogie",
+            "7",
+            "+3",
+            "−6"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Na początku każdej wymiany nastawienie może zmienić się o jeden stopień w dowolną stronę (z wyjątkiem ofiary udanego wpływu w poprzedniej rundzie — ta nie może go pogorszyć)."
+      }
+    ]
+  },
+  {
+    "category": "Intryga",
+    "title": "Techniki wpływu (tabela)",
+    "keywords": "negocjacje oczarowanie podjudzanie prowokacja przekonywanie uwodzenie zastraszanie technika",
+    "blocks": [
+      {
+        "type": "table",
+        "caption": "Tabela 8-3: Techniki",
+        "head": [
+          "Technika",
+          "Wpływ",
+          "Spec. Perswazji",
+          "Spec. Przebiegłości"
+        ],
+        "rows": [
+          [
+            "Negocjacje",
+            "Poziom Sprytu",
+            "Negocjacje",
+            "Blefowanie"
+          ],
+          [
+            "Oczarowanie",
+            "Poziom Perswazji",
+            "Oczarowanie",
+            "Udawanie"
+          ],
+          [
+            "Podjudzanie",
+            "Poziom Sprytu",
+            "Podjudzanie",
+            "Blefowanie"
+          ],
+          [
+            "Prowokacja",
+            "Poziom Spostrzegawczości",
+            "Prowokacja",
+            "Blefowanie"
+          ],
+          [
+            "Przekonywanie",
+            "Poziom Woli",
+            "Przekonywanie",
+            "Udawanie"
+          ],
+          [
+            "Uwodzenie",
+            "Poziom Perswazji",
+            "Uwodzenie",
+            "Blefowanie"
+          ],
+          [
+            "Zastraszanie",
+            "Poziom Woli",
+            "Zastraszanie",
+            "Blefowanie lub Udawanie"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Każda technika ma własne konsekwencje porażki — np. nieudane Podjudzanie i Prowokacja wciąż zmuszają przeciwnika do działania, ale pogarszają jego nastawienie. Pełne opisy technik znajdują się w Rozdziale 8 podręcznika."
+      }
+    ]
+  },
+  {
+    "category": "Prowadzenie wojny",
+    "title": "Podstawy potyczek i bitew",
+    "keywords": "wojna bitwa jednostka rozkazy dowodzenie strategia taktyka",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "Zdolność <strong class=\"text-stone-950\">Prowadzenie wojny</strong> (specjalizacje: Dowodzenie, Strategia, Taktyka) opisuje umiejętność panowania nad polem bitwy — od wydawania rozkazów jednostce, przez strategię, po taktykę w małych potyczkach."
+      },
+      {
+        "type": "list",
+        "items": [
+          "<strong class=\"text-stone-950\">Dowodzenie:</strong> test prosty, wykonywany podczas potyczek i bitew, by wydawać rozkazy swojej jednostce.",
+          "<strong class=\"text-stone-950\">Strategia:</strong> test prosty wykonywany przez dowódców obu stron na początku starcia, by określić inicjatywę jednostek.",
+          "<strong class=\"text-stone-950\">Taktyka:</strong> test sporny — bohater może zrezygnować z własnej inicjatywy w walce (testu Zręczności) w zamian za kości specjalne dla testów Zręczności całego oddziału sojuszników."
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Poziom Prowadzenia wojny określa też liczbę rozkazów, które bohater może wydać w każdej rundzie potyczki lub bitwy. Pełne zasady prowadzenia wojen i oblężeń znajdują się w Rozdziale 10 podręcznika — to dobry kandydat na kolejny etap rozbudowy tej zakładki."
+      }
+    ]
+  }
+];
+
+
     const CREATION_STEPS = [
   {
     "num": "Krok pierwszy",
@@ -5501,6 +8045,203 @@
       {
         "type": "tip",
         "text": "Rozdzielanie doświadczenia może być trudne, szczególnie z powodu liczby możliwości. Najlepiej zacząć od zdolności wyszczególnionych w opisie wybranej roli. Następnie wybierzcie kilka kolejnych, które mają związek z koncepcją bohatera — w ten sposób otrzymacie ich wstępną listę. W pierwszej kolejności rozwijajcie zdolności z tej listy, na koniec wydajcie pozostałe punkty doświadczenia do dopełnienia postaci. Starajcie się unikać wykupywania maksymalnych wartości zdolności — dla dorosłego bohatera wykupienie 6 poziomu oznacza utratę niemal połowy początkowych punktów doświadczenia. Tak niezrównoważone postaci sprawdzają się zwykle tylko w pojedynczych sytuacjach i brakuje im wytrzymałości ich bardziej wszechstronnych towarzyszy."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Zanim zaczniesz wydawać punkty doświadczenia, zajrzyj do ściągi poniżej — każda zdolność ma tu krótki opis i listę specjalizacji, które możesz do niej dokupić w kroku czwartym."
+        ]
+      },
+      {
+        "type": "topics",
+        "items": [
+          {
+            "name": "Język",
+            "paragraphs": [
+              "Zdolność odpowiadająca za komunikację, zazwyczaj ustną, choć u najlepiej wykształconych osób także pisemną. Początkowy poziom odpowiada za znajomość wspólnej mowy używanej w Westeros. Podczas podnoszenia poziomu Języka gracz decyduje, czy rozwija wspólną mowę, czy inny język.",
+              "Ta zdolność nie posiada specjalizacji."
+            ]
+          },
+          {
+            "name": "Kondycja",
+            "paragraphs": [
+              "Opisuje stopień wytrenowania, tężyzny fizycznej, koordynacji i siły mięśni. Określa, jak daleko bohater może skoczyć, jak szybko biega oraz jak bardzo jest silny.",
+              "Specjalizacje: Bieg, Pływanie, Rzucanie, Siła, Skakanie, Wspinaczka."
+            ]
+          },
+          {
+            "name": "Leczenie",
+            "paragraphs": [
+              "Znajomość, zrozumienie i umiejętność zastosowania wiedzy medycznej. Odzwierciedla wiedzę o zachowywaniu i odzyskiwaniu zdrowia — najwyższe poziomy odpowiadają umiejętnościom największych maesterów.",
+              "Specjalizacje: Diagnozowanie, Leczenie chorób, Leczenie ran."
+            ]
+          },
+          {
+            "name": "Opieka nad zwierzętami",
+            "paragraphs": [
+              "Umiejętności potrzebne do tresury i pracy ze zwierzętami oraz dbania o nie. Testuje się ją zawsze, gdy bohater uspokaja przestraszonego wierzchowca, tresuje psa strażniczego czy szkoli kruki do przenoszenia wiadomości.",
+              "Specjalizacje: Jeździectwo, Oswajanie, Powożenie, Tresura."
+            ]
+          },
+          {
+            "name": "Perswazja",
+            "paragraphs": [
+              "Umiejętność wpływania na emocje i opinie innych — kształtowania tego, jak bohater jest postrzegany, i przekonywania innych do rzeczy, na które normalnie by się nie zgodzili. Kluczowa zdolność w intrydze.",
+              "Specjalizacje: Negocjacje, Oczarowanie, Podjudzanie, Prowokacja, Przekonywanie, Uwodzenie, Zastraszanie."
+            ]
+          },
+          {
+            "name": "Prowadzenie wojny",
+            "paragraphs": [
+              "Umiejętność panowania nad polem bitwy — od wydawania rozkazów, przez znajomość strategii i manewrów, po wiedzę taktyczną przy małych potyczkach. Jej poziom określa też liczbę rozkazów, które bohater może wydać w rundzie bitwy.",
+              "Specjalizacje: Dowodzenie, Strategia, Taktyka."
+            ]
+          },
+          {
+            "name": "Przebiegłość",
+            "paragraphs": [
+              "Dwulicowość, umiejętność kłamania i oszukiwania — ukrywanie prawdziwych intencji, podszywanie się pod inne osoby, udawanie akcentów, przygotowywanie przebrań. Kluczowa zdolność w intrydze.",
+              "Specjalizacje: Blefowanie, Oszukiwanie, Przebranie, Udawanie."
+            ]
+          },
+          {
+            "name": "Przetrwanie",
+            "paragraphs": [
+              "Radzenie sobie w dziczy: polowanie, zbieranie pożywienia, znajdowanie drogi, tropienie. Ma duże znaczenie w odosobnionych zakątkach Westeros.",
+              "Specjalizacje: Łowiectwo, Tropienie, Wyczucie kierunku, Zbieractwo."
+            ]
+          },
+          {
+            "name": "Spostrzegawczość",
+            "paragraphs": [
+              "Sprawność zmysłów, zauważanie zmian w otoczeniu oraz wychwytywanie dwuznaczności i sugestii w rozmowie. Używana zawsze, gdy bohater ocenia otoczenie lub inną osobę. Wchodzi do wzoru Obrony w intrydze i Obrony w walce.",
+              "Specjalizacje: Empatia, Przeszukiwanie."
+            ]
+          },
+          {
+            "name": "Spryt",
+            "paragraphs": [
+              "Inteligencja, bystrość i umiejętność zastosowania wiedzy w praktyce — przypominanie sobie ważnych informacji, rozwiązywanie zagadek, łamanie szyfrów. Wchodzi do wzoru Obrony w intrydze.",
+              "Specjalizacje: Logika, Pamięć, Rozszyfrowywanie."
+            ]
+          },
+          {
+            "name": "Status",
+            "paragraphs": [
+              "Jedyna zdolność niewykupywana normalnie — wyznacza ją pozycja w rodzie szlacheckim. Określa znajomość heraldyki, reputację oraz umiejętność zarządzania ziemią i poddanymi. Wchodzi do wzoru Obrony w intrydze.",
+              "Specjalizacje: Reputacja, Turnieje, Wychowanie, Zarządzanie."
+            ],
+            "table": {
+              "caption": "Poziomy Statusu",
+              "head": [
+                "Poziom",
+                "Przykładowe pozycje"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "Niewolnik"
+                ],
+                [
+                  "1",
+                  "Pospólstwo, nowicjusze Wiary, większość giermków, nisko urodzeni obcokrajowcy, przeciętni członkowie Nocnej Straży"
+                ],
+                [
+                  "2",
+                  "Służba dworska, pomniejsi kupcy, akolici maesterów, błędni rycerze, zagraniczni wielcy kupcy, doświadczeni członkowie Nocnej Straży"
+                ],
+                [
+                  "3",
+                  "Rycerze na włościach, kupcy, zaprzysiężone miecze, członkowie pomniejszych rodów, weterani Nocnej Straży"
+                ],
+                [
+                  "4",
+                  "Lordowie pomniejszych rodów i ich dziedzice, maesterzy pomniejszych rodów, młodzi septoni, członkowie rodów szlacheckich, ważni zagraniczni dygnitarze, oficerowie Nocnej Straży"
+                ],
+                [
+                  "5",
+                  "Lordowie potężnych pomniejszych rodów, dziedzice, wielcy kupcy, maesterzy wielkich rodów, członkowie wielkich rodów, zagraniczni szlachcice, Dowódcy zamków i Pierwsi Nocnej Straży"
+                ],
+                [
+                  "6",
+                  "Lordowie potężnych rodów, przywódcy Wiary, arcymaesterzy, dziedzice wielkich rodów, Lord Dowódca Nocnej Straży"
+                ],
+                [
+                  "7",
+                  "Lordowie wielkich rodów, członkowie Małej Rady, Lord Dowódca Gwardii Królewskiej, Wielki Maester, Wielki Septon"
+                ],
+                [
+                  "8",
+                  "Członkowie rodziny królewskiej, Namiestnicy Północy, Południa, Wschodu i Zachodu"
+                ],
+                [
+                  "9",
+                  "Królowa, książę koronny, Namiestnik"
+                ],
+                [
+                  "10",
+                  "Król Siedmiu Królestw"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Strzelectwo",
+            "paragraphs": [
+              "Celność oraz ogólne obycie z bronią strzelecką — łukami, kuszami, procami, bronią miotaną i oblężniczą. Testowana za każdym razem, gdy bohater atakuje bronią zasięgową.",
+              "Specjalizacje: Broń miotana, Broń oblężnicza, Kusze, Łuki."
+            ]
+          },
+          {
+            "name": "Ukrycie",
+            "paragraphs": [
+              "Umiejętność przemieszczania się bez bycia zauważonym czy usłyszanym. Testowana, gdy bohater chce, by jego akcje nie zwróciły niczyjej uwagi.",
+              "Specjalizacje: Skradanie się, Znikanie w tłumie."
+            ]
+          },
+          {
+            "name": "Walka",
+            "paragraphs": [
+              "Umiejętność posługiwania się bronią białą i skutecznego jej użycia w starciu. Testowana zawsze, gdy bohater atakuje kogoś bronią białą lub w walce wręcz.",
+              "Specjalizacje: Broń drzewcowa, Broń obuchowa, Miecze, Szermierka, Sztylety, Tarcza, Topory, Walka wręcz, Włócznie."
+            ]
+          },
+          {
+            "name": "Wiedza",
+            "paragraphs": [
+              "Ogólne zrozumienie świata — historia, rolnictwo, ekonomia, polityka i wiele innych dziedzin.",
+              "Specjalizacje: Wykształcenie, Wypytywanie, Wyszukiwanie informacji."
+            ]
+          },
+          {
+            "name": "Wola",
+            "paragraphs": [
+              "Siła charakteru i zdolność opierania się strachowi oraz presji. Testowana np. w obliczu przerażającego wydarzenia (Odwaga) lub przy wspieraniu sojusznika w jego teście (Współpraca). Od poziomu Woli zależą punkty opanowania (3 × Wola) i wchodzi ona do wzoru Obrony w intrydze.",
+              "Specjalizacje: Oddanie, Odwaga, Współpraca."
+            ]
+          },
+          {
+            "name": "Złodziejstwo",
+            "paragraphs": [
+              "Wszystkie umiejętności związane z kradzieżą — otwieranie zamków, kradzież kieszonkowa, ukrywanie przedmiotów w dłoniach i inne sztuczki.",
+              "Specjalizacje: Kradzież, Kuglarstwo, Otwieranie zamków."
+            ]
+          },
+          {
+            "name": "Zręczność",
+            "paragraphs": [
+              "Miara zwinności, gibkości i refleksu — jak dobrze bohater kontroluje ruch ciała i jak szybko reaguje na zmiany w otoczeniu. Używana do określania inicjatywy w walce i wchodzi do wzoru Obrony w walce.",
+              "Specjalizacje: Akrobatyka, Człowiek-wąż, Refleks, Unik, Zmysł równowagi."
+            ]
+          },
+          {
+            "name": "Żywotność",
+            "paragraphs": [
+              "Fizyczne samopoczucie, stan zdrowia i wytrzymałość. Od niej zależy liczba Ran, które bohater może przeżyć (punkty życia = 3 × Żywotność), czas powrotu do zdrowia oraz odporność na truciznę i choroby.",
+              "Specjalizacje: Odporność, Wytrzymałość."
+            ]
+          }
+        ]
       }
     ]
   },
@@ -5664,6 +8405,632 @@
       {
         "type": "tip",
         "text": "Przeznaczenie wszystkich punktów losu na korzyści może wydawać się kuszące, lepiej jednak tego nie robić. Punkty losu są ważnym elementem rozgrywki, który znacznie zwiększa szanse na przeżycie. Z drugiej strony, wybierzcie choć jedną korzyść — one również mogą bowiem okazać się bardzo pomocne."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Poniżej pełna lista korzyści z podręcznika, podzielona na 5 kategorii — rozwiń kategorię, by zobaczyć dostępne cechy, ich wymagania i efekty. Gwiazdka (*) przy nazwie oznacza, że korzyść można wykupić wielokrotnie."
+        ]
+      },
+      {
+        "type": "topics",
+        "items": [
+          {
+            "name": "Cechy zdolności",
+            "paragraphs": [],
+            "table": {
+              "caption": "Tabela 5-1: Korzyści — Cechy zdolności",
+              "head": [
+                "Cecha",
+                "Wymagania",
+                "Efekt"
+              ],
+              "rows": [
+                [
+                  "Artysta",
+                  "—",
+                  "Tworzenie dzieł sztuki"
+                ],
+                [
+                  "Biegłość*",
+                  "—",
+                  "+1K do jednej specjalizacji"
+                ],
+                [
+                  "Cudotwórca",
+                  "Leczenie 4",
+                  "Diagnozowanie pacjentów zapewnia znaczne premie"
+                ],
+                [
+                  "Czułe zmysły",
+                  "Spostrzegawczość 4",
+                  "Przerzucanie jedynek w testach Spostrzegawczości; do biernego wyniku Spostrzegawczości dodaje się poziom Sprytu"
+                ],
+                [
+                  "Kontakty*",
+                  "Wypytywanie 1S",
+                  "+1K do Wiedzy w wybranej lokalizacji"
+                ],
+                [
+                  "Kuglarz",
+                  "Perswazja 3",
+                  "Umiejętność zabawiania publiczności"
+                ],
+                [
+                  "Niezauważalny",
+                  "Ukrycie 4 (Skradanie się 1S)",
+                  "Przerzucanie jedynek w testach Skradania się; do wyniku testów dodaje się poziom Zręczności"
+                ],
+                [
+                  "Niezrównany atleta*",
+                  "Kondycja 4",
+                  "Połowa kości specjalnych staje się kośćmi testowymi"
+                ],
+                [
+                  "Niezrównany łowca",
+                  "Przetrwanie 4",
+                  "Premia do walki, polowania i tropienia zwierząt"
+                ],
+                [
+                  "Niezrównany nauczyciel",
+                  "Perswazja 3, Wiedza 4",
+                  "Zapewnianie kości specjalnych uczniom"
+                ],
+                [
+                  "Pamięć obrazowa",
+                  "Spryt 2 (Pamięć 1S)",
+                  "Kości specjalne Pamięci stają się kośćmi testowymi"
+                ],
+                [
+                  "Poliglota",
+                  "Spryt 4 (Rozszyfrowywanie 1S)",
+                  "Łatwość nauki języków"
+                ],
+                [
+                  "Przewodnik*",
+                  "Przetrwanie 4",
+                  "Do wyniku testów Przetrwania na danym terenie dodaje się poziom Wykształcenia"
+                ],
+                [
+                  "Rachmistrz",
+                  "Status 3 (Zarządzanie 1S)",
+                  "Przerzucanie jedynek w testach Statusu przy generowaniu przychodów; do wyniku testów Statusu podczas wydarzeń turowych dodaje się poziom Sprytu"
+                ],
+                [
+                  "Rzemieślnik",
+                  "—",
+                  "Znajomość rzemiosła"
+                ],
+                [
+                  "Rzezimieszek",
+                  "—",
+                  "Przerzucanie jedynek w testach Złodziejstwa"
+                ],
+                [
+                  "Specjalista*",
+                  "Wiedza 4",
+                  "Niezrównana biegłość w konkretnej dziedzinie nauki"
+                ],
+                [
+                  "Szacowanie",
+                  "Wiedza 3",
+                  "Testy Sprytu odkrywają informacje o przedmiotach"
+                ],
+                [
+                  "Twarz w tłumie",
+                  "Ukrycie 3 (Znikanie w tłumie 1S)",
+                  "Znikanie w tłumie staje się darmową akcją; do wyniku testów dodaje się poziom Sprytu"
+                ],
+                [
+                  "Utalentowany*",
+                  "—",
+                  "+1 do wyniku wybranych testów"
+                ],
+                [
+                  "Zahartowany",
+                  "Żywotność 3 (Wytrzymałość 1S)",
+                  "Ignorowanie −1 lub −1K w testach Żywotności podczas leczenia ran"
+                ],
+                [
+                  "Złowrogi",
+                  "—",
+                  "Groźna aura"
+                ],
+                [
+                  "Zwierzęca więź",
+                  "—",
+                  "+1K do Opieki nad zwierzętami w testach Oswajania i Tresury"
+                ],
+                [
+                  "Zwinny",
+                  "—",
+                  "Przerzucanie jedynek w testach Zręczności"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Cechy Losu",
+            "paragraphs": [],
+            "table": {
+              "caption": "Tabela 5-1: Korzyści — Cechy Losu",
+              "head": [
+                "Cecha",
+                "Wymagania",
+                "Efekt"
+              ],
+              "rows": [
+                [
+                  "Bogaty",
+                  "—",
+                  "Comiesięczne uzupełnienie skarbca"
+                ],
+                [
+                  "Brat Nocnej Straży",
+                  "—",
+                  "Przynależność do Nocnej Straży"
+                ],
+                [
+                  "Członek Gwardii Królewskiej",
+                  "Patron",
+                  "Przynależność do obrońców rodziny królewskiej"
+                ],
+                [
+                  "Dziedzic",
+                  "—",
+                  "Dziedziczenie ziem i włości własnego rodu"
+                ],
+                [
+                  "Dziedzictwo",
+                  "Dziedzic lub Głowa rodu",
+                  "Uzyskanie broni ze stali valyriańskiej"
+                ],
+                [
+                  "Głowa rodu",
+                  "—",
+                  "Najwyższa pozycja we własnym rodzie szlacheckim"
+                ],
+                [
+                  "Maester",
+                  "Spryt 3, Specjalista (×2)",
+                  "Przynależność do maesterów z Cytadeli"
+                ],
+                [
+                  "Mistrz kruków",
+                  "Opieka nad zwierzętami 3",
+                  "Zdolność wysyłania kruków z wiadomościami"
+                ],
+                [
+                  "Patron",
+                  "—",
+                  "Uzyskanie potężnego sprzymierzeńca"
+                ],
+                [
+                  "Pobożny",
+                  "Wola 3 (Oddanie 1S)",
+                  "Uzyskanie +1S raz dziennie"
+                ],
+                [
+                  "Przyboczni",
+                  "Perswazja 5",
+                  "Uzyskanie oddziału weteranów"
+                ],
+                [
+                  "Sławny",
+                  "—",
+                  "Sława zapewniająca premie w intrydze"
+                ],
+                [
+                  "Sny wargów",
+                  "Wola 4 (Oddanie 1S), Zwierzęcy towarzysz",
+                  "Szansa na śnienie oczami zwierzęcego towarzysza"
+                ],
+                [
+                  "Szczęściarz",
+                  "—",
+                  "Powtórzenie jednego testu dziennie i wybranie lepszego wyniku"
+                ],
+                [
+                  "Towarzysz",
+                  "Status 3",
+                  "Uzyskanie służby oddanego towarzysza"
+                ],
+                [
+                  "Warg",
+                  "Wola 5 (Oddanie 2S), Sny wargów",
+                  "Zdolność przywdziewania skóry zwierzęcego towarzysza"
+                ],
+                [
+                  "Widzenie w ciemności",
+                  "—",
+                  "Zdolność do widzenia w ciemności"
+                ],
+                [
+                  "Właściciel ziemski",
+                  "Patron",
+                  "Uzyskanie ziem i włości"
+                ],
+                [
+                  "Zielony wzrok",
+                  "Wola 5",
+                  "Doświadczanie prawdy w snach"
+                ],
+                [
+                  "Zmiennoskóry",
+                  "Wola 5 (Oddanie 3S), Warg",
+                  "Zdolność przywdziewania skóry zwierząt poza zwierzęcym towarzyszem"
+                ],
+                [
+                  "Zwierzęcy towarzysz",
+                  "Opieka nad zwierzętami 3 (Tresura 1S)",
+                  "Uzyskanie zwierzęcego towarzysza"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Cechy dziedzictwa",
+            "paragraphs": [],
+            "table": {
+              "caption": "Tabela 5-1: Korzyści — Cechy dziedzictwa",
+              "head": [
+                "Cecha",
+                "Wymagania",
+                "Efekt"
+              ],
+              "rows": [
+                [
+                  "Ogromny",
+                  "Żywotność 5",
+                  "Niespotykana postura"
+                ],
+                [
+                  "Z krwi Andalów",
+                  "—",
+                  "Niespotykane szczęście"
+                ],
+                [
+                  "Z krwi dzikich",
+                  "—",
+                  "Wolność od tyranii Westeros"
+                ],
+                [
+                  "Z krwi herosów",
+                  "—",
+                  "Przewyższenie 7 poziomu w jednej zdolności"
+                ],
+                [
+                  "Z krwi Pierwszych Ludzi",
+                  "—",
+                  "Siła i wytrzymałość"
+                ],
+                [
+                  "Z krwi Rhoynarów",
+                  "—",
+                  "Zwinność i lekkość"
+                ],
+                [
+                  "Z krwi Valyrii",
+                  "—",
+                  "Posłuch i stanowczość"
+                ],
+                [
+                  "Z krwi żelaznych ludzi",
+                  "—",
+                  "Płynąca w żyłach woda morska"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Cechy walki",
+            "paragraphs": [],
+            "table": {
+              "caption": "Tabela 5-1: Korzyści — Cechy walki",
+              "head": [
+                "Cecha",
+                "Wymagania",
+                "Efekt"
+              ],
+              "rows": [
+                [
+                  "Akrobatyczna obrona",
+                  "Zręczność 4 (Akrobatyka 1S)",
+                  "Mniejsza akcja pozwala dodać do Obrony w walce dwukrotność Akrobatyki"
+                ],
+                [
+                  "Berserk",
+                  "—",
+                  "Darmowy atak po odniesieniu rany lub poważnej rany; walka w obliczu śmierci"
+                ],
+                [
+                  "Braavoski szermierz I",
+                  "Walka 4 (Szermierka 1S)",
+                  "+1 do premii do obrony"
+                ],
+                [
+                  "Braavoski szermierz II",
+                  "Walka 5 (Szermierka 2S), Braavoski szermierz I",
+                  "Premia do Obrony w walce"
+                ],
+                [
+                  "Braavoski szermierz III",
+                  "Walka 6 (Szermierka 3S), Braavoski szermierz II",
+                  "Dodatkowy atak po chybieniu przez przeciwnika"
+                ],
+                [
+                  "Buławnik I",
+                  "Walka 4 (Broń obuchowa 2S)",
+                  "Broń zyskuje +1 do cechy druzgocący"
+                ],
+                [
+                  "Buławnik II",
+                  "Walka 5 (Broń obuchowa 3S), Buławnik I",
+                  "Po trafieniu przeciwnik traci 1 mniejszą akcję i otrzymuje −1 do testów"
+                ],
+                [
+                  "Buławnik III",
+                  "Walka 6 (Broń obuchowa 4S), Buławnik II",
+                  "Po trafieniu przeciwnik otrzymuje ranę, zostaje przewrócony i traci akcję"
+                ],
+                [
+                  "Ekspert oręża*",
+                  "—",
+                  "+1 pkt obrażeń broni"
+                ],
+                [
+                  "Ekspert pancerza",
+                  "—",
+                  "PP +1, obciążenie −1"
+                ],
+                [
+                  "Furia",
+                  "Kondycja 4 (Siła 2S)",
+                  "+4 pkt obrażeń za −2K"
+                ],
+                [
+                  "Grad ostrzy",
+                  "Strzelectwo 4 (Broń miotana 2S)",
+                  "Broń miotana zyskuje cechę szybki"
+                ],
+                [
+                  "Halabardnik I",
+                  "Walka 4 (Broń drzewcowa 2S)",
+                  "Ciosy przewracają wrogów"
+                ],
+                [
+                  "Halabardnik II",
+                  "Kondycja 4 lub Walka 4, Halabardnik I",
+                  "Podczas wysadzania z siodła kości specjalne stają się kośćmi testowymi"
+                ],
+                [
+                  "Halabardnik III",
+                  "Walka 5, Halabardnik II",
+                  "Przyszpilenie wroga"
+                ],
+                [
+                  "Inspirujący",
+                  "Prowadzenie wojny 4",
+                  "Wydawanie dodatkowego rozkazu; poświęcenie rozkazu pozwala powtórzyć test"
+                ],
+                [
+                  "Obycie z tarczą",
+                  "Walka 3 (Tarcze 1S)",
+                  "+1 do premii do obrony tarczy"
+                ],
+                [
+                  "Podwójny strzał",
+                  "Strzelectwo 5 (Łuki 3S)",
+                  "Wystrzelenie dwóch strzał równocześnie"
+                ],
+                [
+                  "Potrójny strzał",
+                  "Strzelectwo 7 (Łuki 5S), Podwójny strzał",
+                  "Wystrzelenie trzech strzał równocześnie"
+                ],
+                [
+                  "Rycerz turniejowy",
+                  "Status 3 (Turnieje 1S), Walka 3 (Włócznie 1S)",
+                  "Dodanie kości specjalnych Turniejów do testów Walki i Opieki nad zwierzętami w szrankach"
+                ],
+                [
+                  "Strzelec wyborowy",
+                  "Strzelectwo 4",
+                  "+1K przeciwko osłoniętym wrogom"
+                ],
+                [
+                  "Szybki",
+                  "—",
+                  "Ruch +1 m; bieg równy ruch × 5"
+                ],
+                [
+                  "Topornik I",
+                  "Walka 4 (Topory 2S)",
+                  "Poświęcenie kości specjalnych: dodatkowe obrażenia"
+                ],
+                [
+                  "Topornik II",
+                  "Walka 5 (Topory 3S), Topornik I",
+                  "Poświęcenie kości specjalnych: zadanie poważnej rany"
+                ],
+                [
+                  "Topornik III",
+                  "Walka 6 (Topory 4S), Topornik II",
+                  "Poświęcenie kości specjalnych: zadanie poważnej rany i Okaleczenie"
+                ],
+                [
+                  "Twardy",
+                  "Odporność 1S",
+                  "Dodanie Odporności do punktów życia"
+                ],
+                [
+                  "Urodzony przywódca",
+                  "Prowadzenie wojny 4 (Dowodzenie 1S)",
+                  "Automatyczna mobilizacja lub zbiórka jednego oddziału"
+                ],
+                [
+                  "Urodzony wojownik",
+                  "Spryt 4, Walka 5, Zręczność 4",
+                  "Ignorowanie wymaganego szkolenia i kar broni"
+                ],
+                [
+                  "Włócznik I",
+                  "Walka 3 (Włócznie 1S)",
+                  "Powtórzenie ataku po chybieniu"
+                ],
+                [
+                  "Włócznik II",
+                  "Włócznik I",
+                  "+1K podczas przewracania; zwiększenie zasięgu o 1 m"
+                ],
+                [
+                  "Włócznik III",
+                  "Kondycja 5, Włócznik II",
+                  "Włócznie zyskują przebicie 2"
+                ],
+                [
+                  "Wodny tancerz I",
+                  "Walka 3 (Szermierka 1S)",
+                  "Dodanie poziomu Walki do wyniku testów Spostrzegawczości"
+                ],
+                [
+                  "Wodny tancerz II",
+                  "Wodny tancerz I",
+                  "Dodanie poziomu Walki do wyniku testów Zręczności"
+                ],
+                [
+                  "Wodny tancerz III",
+                  "Wodny tancerz II",
+                  "Dodanie Szermierki do Obrony w walce"
+                ],
+                [
+                  "Wyczucie zagrożenia",
+                  "Spostrzegawczość 4",
+                  "Przerzucanie jedynek w testach inicjatywy; przeciwnik nie zyskuje +1K za zaskoczenie"
+                ],
+                [
+                  "Zabójczy strzał",
+                  "Strzelectwo 5",
+                  "Łuki i kusze zyskują cechę zabójczy i +1 do przebicia"
+                ],
+                [
+                  "Zapaśnik I",
+                  "Walka 4 (Walka wręcz 1S)",
+                  "Pięści zyskują cechę szybkie i zadają dodatkowe obrażenia"
+                ],
+                [
+                  "Zapaśnik II",
+                  "Walka 5 (Walka wręcz 3S), Zapaśnik I",
+                  "Pięści zyskują cechę potężne; do wyniku testu Walki dodaje się poziom Kondycji"
+                ],
+                [
+                  "Zapaśnik III",
+                  "Walka 6 (Walka wręcz 5S), Zapaśnik II",
+                  "Ataki pięściami ogłuszają przeciwników"
+                ],
+                [
+                  "Zręczne dłonie",
+                  "Zręczność 4",
+                  "Skrócenie czasu przeładowania broni"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Cechy społeczne",
+            "paragraphs": [],
+            "table": {
+              "caption": "Tabela 5-1: Korzyści — Cechy społeczne",
+              "head": [
+                "Cecha",
+                "Wymagania",
+                "Efekt"
+              ],
+              "rows": [
+                [
+                  "Atrakcyjny",
+                  "—",
+                  "Przerzucanie jedynek w testach Perswazji"
+                ],
+                [
+                  "Autorytet",
+                  "—",
+                  "Zmniejszenie kar do Perswazji za nastawienie o 2"
+                ],
+                [
+                  "Bywały",
+                  "—",
+                  "+1S do Perswazji przeciw osobom spoza Westeros"
+                ],
+                [
+                  "Charyzmatyczny*",
+                  "Perswazja 3",
+                  "Premia +2 do wyniku testów Perswazji"
+                ],
+                [
+                  "Dystyngowany",
+                  "Perswazja 3",
+                  "Nieskazitelne maniery"
+                ],
+                [
+                  "Elokwentny",
+                  "Język 4, Perswazja 4",
+                  "Automatyczne wygranie inicjatywy w intrydze"
+                ],
+                [
+                  "Niezrównany negocjator",
+                  "Przebiegłość 3",
+                  "Brak kar za własne nastawienie"
+                ],
+                [
+                  "Przyciągający",
+                  "Charyzmatyczny",
+                  "Oczarowanie przynosi silniejsze efekty"
+                ],
+                [
+                  "Rozważny dyplomata",
+                  "Spostrzegawczość 4 (Empatia 2S)",
+                  "Zachowanie kości specjalnych za przemyślenie podczas intrygi"
+                ],
+                [
+                  "Stanowczy*",
+                  "Charyzmatyczny",
+                  "Zwiększenie wpływu ze specjalizacji o 1"
+                ],
+                [
+                  "Sumienny",
+                  "Wola 4",
+                  "Niezawodna lojalność"
+                ],
+                [
+                  "Szanowany",
+                  "Reputacja 2S",
+                  "Dokonania i reputacja budzące szacunek"
+                ],
+                [
+                  "Ulubieniec ludu",
+                  "—",
+                  "+1S do Perswazji przeciw osobom o Statusie 3 lub niższym"
+                ],
+                [
+                  "Ulubieniec szlachty",
+                  "—",
+                  "+1S do Perswazji przeciw osobom o Statusie 4 lub wyższym"
+                ],
+                [
+                  "Wytrwały",
+                  "Wola 3 (Oddanie 1S)",
+                  "Dodanie Oddania do punktów opanowania"
+                ],
+                [
+                  "Zdradziecki",
+                  "—",
+                  "Dodanie poziomu Sprytu do wyniku testów Przebiegłości"
+                ]
+              ]
+            }
+          }
+        ]
       }
     ]
   },
@@ -5724,6 +9091,198 @@
       {
         "type": "tip",
         "text": "Najlepszy wybór przeciwności to taki, który wiąże się ze słabością bohatera. Jeśli żadna z proponowanych nie wydaje się być odpowiednia, opracujcie wraz z Narratorem własne."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Poniżej pełna lista przeciwności (Wad) z podręcznika, do wyboru zgodnie z limitem w tabeli powyżej."
+        ]
+      },
+      {
+        "type": "table",
+        "caption": "Tabela 5-2: Przeciwności",
+        "head": [
+          "Cecha",
+          "Wymagania",
+          "Efekt"
+        ],
+        "rows": [
+          [
+            "Bezczelny",
+            "—",
+            "Oślepienie własną pozycją"
+          ],
+          [
+            "Choroba z dzieciństwa",
+            "—",
+            "Obniżenie liczby punktów życia o −2"
+          ],
+          [
+            "Chorowity",
+            "—",
+            "−2K do testów Żywotności przy opieraniu się zagrożeniom i dolegliwościom"
+          ],
+          [
+            "Dług",
+            "—",
+            "Podwojenie wszystkich kosztów"
+          ],
+          [
+            "Do końca honorowy",
+            "—",
+            "Przymus mówienia prawdy"
+          ],
+          [
+            "Duchy przeszłości",
+            "—",
+            "Prześladowanie przez wspomnienia"
+          ],
+          [
+            "Eunuch",
+            "Płeć męska (dawniej)",
+            "Kastracja"
+          ],
+          [
+            "Gniewny",
+            "—",
+            "Przymus rozpoczynania testów Perswazji od Zastraszania; −2K do Uwodzenia"
+          ],
+          [
+            "Groźny",
+            "—",
+            "Wzbudzanie niepokoju"
+          ],
+          [
+            "Karzeł",
+            "—",
+            "−1 do ruchu; −1K do Perswazji przy Oczarowywaniu i Uwodzeniu"
+          ],
+          [
+            "Kulawy",
+            "—",
+            "Obniżenie ruchu o −2"
+          ],
+          [
+            "Lubieżny",
+            "—",
+            "Przymus rozpoczynania testów Perswazji od Uwodzenia; −1 do Oczarowywania"
+          ],
+          [
+            "Naiwny",
+            "—",
+            "Łatwowierność"
+          ],
+          [
+            "Niegodny",
+            "—",
+            "−1K w testach Perswazji i Statusu"
+          ],
+          [
+            "Niemy",
+            "—",
+            "Brak zdolności mówienia"
+          ],
+          [
+            "Niepokojący nawyk",
+            "—",
+            "Dziwny odruch"
+          ],
+          [
+            "Niezgrabny",
+            "—",
+            "Przerzucanie szóstek w testach Zręczności (na niekorzyść)"
+          ],
+          [
+            "Okaleczony",
+            "—",
+            "Utrata kończyny"
+          ],
+          [
+            "Osłabiony zmysł",
+            "—",
+            "Automatyczna porażka w testach Spostrzegawczości wybranego zmysłu; −1 do ruchu"
+          ],
+          [
+            "Pijak",
+            "—",
+            "Niezdrowe przywiązanie do alkoholu"
+          ],
+          [
+            "Pogardzany",
+            "—",
+            "Nastawienie przeciwnika w intrydze zawsze o stopień gorsze; −1K w testach Statusu"
+          ],
+          [
+            "Przeklęty",
+            "—",
+            "Ryzyko zmarnowania punktu Losu (rzut 1k6, na 1 punkt przepada)"
+          ],
+          [
+            "Roztargniony",
+            "—",
+            "Przerzucanie szóstek w testach Sprytu (na niekorzyść)"
+          ],
+          [
+            "Słabe zdrowie",
+            "—",
+            "Obniżenie wyników testów Żywotności −3"
+          ],
+          [
+            "Strach",
+            "—",
+            "Strach przed określonym źródłem"
+          ],
+          [
+            "Strachliwy",
+            "—",
+            "−1K do wszystkich testów w walce i intrydze"
+          ],
+          [
+            "Szaleńczo okrutny",
+            "—",
+            "Nieświadomość konsekwencji własnych akcji"
+          ],
+          [
+            "Śmiertelny wróg",
+            "—",
+            "Zdobycie wroga"
+          ],
+          [
+            "Wada",
+            "—",
+            "−1K do testów wybranej zdolności (może być zwielokrotniona, min. 1 kość testowa)"
+          ],
+          [
+            "Wątły",
+            "Stary lub starszy",
+            "Osłabienie przez podeszły wiek"
+          ],
+          [
+            "Wychowanek",
+            "—",
+            "−1K w testach Perswazji przeciwko członkom obu rodów"
+          ],
+          [
+            "Wyniosły",
+            "—",
+            "Przyzwoitość silniejsza od życzliwości"
+          ],
+          [
+            "Wyrzutek",
+            "—",
+            "Obniżenie statusu o −2"
+          ],
+          [
+            "Z nieprawego łoża",
+            "—",
+            "Utrata nazwiska rodowego; −1K w testach Perswazji przeciw osobom o wyższym Statusie"
+          ],
+          [
+            "Znamię",
+            "—",
+            "Przerzucanie szóstek w testach Perswazji (na niekorzyść)"
+          ]
+        ]
       }
     ]
   },
@@ -5738,6 +9297,591 @@
       {
         "type": "p",
         "text": "Następnie wykonuje się test Statusu. Wynik oznacza początkową ilość złotych smoków do wykupienia ekwipunku. Oczywiście bohaterowie nie zaczynają gry z wielkim workiem złota — wylosowana liczba reprezentuje raczej wartość zgromadzonego wyposażenia. Przed rozpoczęciem gry gracze muszą wydać przynajmniej połowę swych pieniędzy. Resztę mogą zachować lub dowolnie zainwestować w rozwój rodu."
+      },
+      {
+        "type": "note",
+        "text": "Wszyscy bohaterowie rozpoczynają grę, posiadając zwyczajny strój odpowiedni dla ich płci, niskie lub wysokie buty i sztylet. Dziedzice są też w posiadaniu sygnetów. Następnie wykonuje się test Statusu — wynik oznacza początkową ilość złotych smoków do wykupienia ekwipunku. Przed rozpoczęciem gry gracze muszą wydać przynajmniej połowę swych pieniędzy; resztę mogą zachować lub zainwestować w rozwój rodu."
+      },
+      {
+        "type": "topics",
+        "items": [
+          {
+            "name": "Pancerz (Tabela 9-2)",
+            "paragraphs": [
+              "Punkty pancerza (PP) zmniejszają obrażenia odniesione w walce. Kara za pancerz odejmowana jest od testów Zręczności i Obrony w walce. Obciążenie wpływa na ruch i bieg (zobacz Krok ósmy)."
+            ],
+            "table": {
+              "caption": null,
+              "head": [
+                "Zbroja",
+                "PP",
+                "Kara za pancerz",
+                "Obciążenie"
+              ],
+              "rows": [
+                [
+                  "Ubrania",
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  "Szaty",
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  "Przeszywanica",
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  "Miękka zbroja skórzana",
+                  2,
+                  -1,
+                  0
+                ],
+                [
+                  "Utwardzana zbroja skórzana",
+                  3,
+                  -2,
+                  0
+                ],
+                [
+                  "Zbroja z kości lub drewna",
+                  4,
+                  -3,
+                  1
+                ],
+                [
+                  "Zbroja pierścieniowa",
+                  4,
+                  -2,
+                  1
+                ],
+                [
+                  "Skóry",
+                  5,
+                  -3,
+                  3
+                ],
+                [
+                  "Kolczuga",
+                  5,
+                  -3,
+                  2
+                ],
+                [
+                  "Kirys",
+                  5,
+                  -2,
+                  3
+                ],
+                [
+                  "Zbroja łuskowa",
+                  6,
+                  -3,
+                  2
+                ],
+                [
+                  "Zbroja segmentowa",
+                  7,
+                  -3,
+                  3
+                ],
+                [
+                  "Brygantyna",
+                  8,
+                  -4,
+                  3
+                ],
+                [
+                  "Lekka zbroja płytowa",
+                  9,
+                  -5,
+                  3
+                ],
+                [
+                  "Pełna zbroja płytowa",
+                  10,
+                  -6,
+                  3
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Broń biała (Tabela 9-3)",
+            "paragraphs": [
+              "Kolumna „Szkolenie” pokazuje, ile kości specjalnych tracisz, jeśli nie posiadasz wymaganego poziomu specjalizacji. Obrażenia to zdolność + modyfikator broni."
+            ],
+            "table": {
+              "caption": null,
+              "head": [
+                "Broń",
+                "Specjalizacja",
+                "Szkolenie",
+                "Obrażenia",
+                "Cechy"
+              ],
+              "rows": [
+                [
+                  "Berdysz",
+                  "Broń drzewcowa",
+                  "1S",
+                  "Kondycja +3",
+                  "długi, dwuręczny, nieporęczny, obciążenie 1, potężny"
+                ],
+                [
+                  "Halabarda",
+                  "Broń drzewcowa",
+                  "1S",
+                  "Kondycja +3",
+                  "dwuręczna, obciążenie 1, potężna"
+                ],
+                [
+                  "Narzędzia rolnicze",
+                  "Broń drzewcowa",
+                  "—",
+                  "Kondycja +2",
+                  "dwuręczne, kruche, nieporęczne"
+                ],
+                [
+                  "Buława",
+                  "Broń obuchowa",
+                  "—",
+                  "Kondycja",
+                  "—"
+                ],
+                [
+                  "Cep bojowy",
+                  "Broń obuchowa",
+                  "2S",
+                  "Kondycja +3",
+                  "druzgocący 1, dwuręczny, potężny"
+                ],
+                [
+                  "Kiścień",
+                  "Broń obuchowa",
+                  "—",
+                  "Kondycja",
+                  "druzgocący 1, zabójczy"
+                ],
+                [
+                  "Kostur",
+                  "Broń obuchowa",
+                  "—",
+                  "Kondycja",
+                  "dwuręczny, szybki"
+                ],
+                [
+                  "Kula z łańcuchem",
+                  "Broń obuchowa",
+                  "1S",
+                  "Kondycja",
+                  "druzgocąca 1, potężna"
+                ],
+                [
+                  "Młot",
+                  "Broń obuchowa",
+                  "—",
+                  "Kondycja +1",
+                  "druzgocący 1, dwuręczny, obciążenie 1, ogłuszający, powolny"
+                ],
+                [
+                  "Młot bojowy",
+                  "Broń obuchowa",
+                  "—",
+                  "Kondycja",
+                  "druzgocący 2, dwuręczny, obciążenie 1, potężny, powolny"
+                ],
+                [
+                  "Pałka",
+                  "Broń obuchowa",
+                  "—",
+                  "Kondycja −1",
+                  "druga ręka +1"
+                ],
+                [
+                  "Krótki miecz",
+                  "Broń szermiercza",
+                  "—",
+                  "Zręczność −1",
+                  "szybki"
+                ],
+                [
+                  "Lewak",
+                  "Broń szermiercza",
+                  "1S",
+                  "Zręczność −1",
+                  "druga ręka +1, obrona +2"
+                ],
+                [
+                  "Miecz braavoski",
+                  "Broń szermiercza",
+                  "1S",
+                  "Zręczność",
+                  "obrona +1, szybki"
+                ],
+                [
+                  "Arakh",
+                  "Miecze",
+                  "1S",
+                  "Kondycja",
+                  "półtoraręczny, szybki"
+                ],
+                [
+                  "Długi miecz",
+                  "Miecze",
+                  "—",
+                  "Kondycja +1",
+                  "—"
+                ],
+                [
+                  "Miecz dwuręczny",
+                  "Miecze",
+                  "—",
+                  "Kondycja +3",
+                  "dwuręczny, nieporęczny, potężny, powolny, zabójczy"
+                ],
+                [
+                  "Miecz półtoraręczny",
+                  "Miecze",
+                  "1S",
+                  "Kondycja +1",
+                  "półtoraręczny"
+                ],
+                [
+                  "Kord",
+                  "Sztylety",
+                  "—",
+                  "Zręczność −2",
+                  "druga ręka +2"
+                ],
+                [
+                  "Puginał",
+                  "Sztylety",
+                  "1S",
+                  "Zręczność",
+                  "przebicie 2"
+                ],
+                [
+                  "Sztylet",
+                  "Sztylety",
+                  "—",
+                  "Zręczność −2",
+                  "druga ręka +1, obrona +1"
+                ],
+                [
+                  "Duża tarcza",
+                  "Tarcze",
+                  "1S",
+                  "Kondycja −2",
+                  "obciążenie 1, obrona +4"
+                ],
+                [
+                  "Pawęż",
+                  "Tarcze",
+                  "2S",
+                  "Kondycja −2",
+                  "obciążenie 2, obrona +6"
+                ],
+                [
+                  "Puklerz",
+                  "Tarcze",
+                  "—",
+                  "Kondycja −2",
+                  "druga ręka +1, obrona +1"
+                ],
+                [
+                  "Tarcza",
+                  "Tarcze",
+                  "—",
+                  "Kondycja −2",
+                  "obrona +2"
+                ],
+                [
+                  "Długi topór",
+                  "Topory",
+                  "1S",
+                  "Kondycja +3",
+                  "długi, dwuręczny, obciążenie 1, potężny, zabójczy"
+                ],
+                [
+                  "Nadziak",
+                  "Topory",
+                  "—",
+                  "Kondycja −1",
+                  "druzgocący 1"
+                ],
+                [
+                  "Oskard",
+                  "Topory",
+                  "—",
+                  "Kondycja +1",
+                  "dwuręczny, potężny, powolny"
+                ],
+                [
+                  "Siekiera",
+                  "Topory",
+                  "—",
+                  "Kondycja +1",
+                  "dwuręczny"
+                ],
+                [
+                  "Toporek",
+                  "Topory",
+                  "—",
+                  "Kondycja −1",
+                  "druga ręka +1, obrona +1"
+                ],
+                [
+                  "Topór bojowy",
+                  "Topory",
+                  "—",
+                  "Kondycja",
+                  "półtoraręczny"
+                ],
+                [
+                  "Bat",
+                  "Walka wręcz",
+                  "2S",
+                  "Zręczność −1",
+                  "długi, oplątanie"
+                ],
+                [
+                  "Broń improwizowana",
+                  "Walka wręcz",
+                  "—",
+                  "Kondycja −1",
+                  "powolna"
+                ],
+                [
+                  "Nóż",
+                  "Walka wręcz",
+                  "—",
+                  "Kondycja −2",
+                  "druga ręka +1, szybki"
+                ],
+                [
+                  "Pięść",
+                  "Walka wręcz",
+                  "—",
+                  "Kondycja −3",
+                  "druga ręka +1, pochwycenie"
+                ],
+                [
+                  "Rękawica",
+                  "Walka wręcz",
+                  "—",
+                  "Kondycja −2",
+                  "druga ręka +1, pochwycenie"
+                ],
+                [
+                  "Ciężka włócznia",
+                  "Włócznie",
+                  "1S",
+                  "Kondycja +1",
+                  "dwuręczna, nabicie, potężna, powolna"
+                ],
+                [
+                  "Kopia bitewna",
+                  "Włócznie",
+                  "1S",
+                  "Opieka nad zwierzętami +4",
+                  "kawaleryjska, nabicie, obciążenie 2, potężna, powolna, zabójcza"
+                ],
+                [
+                  "Kopia turniejowa",
+                  "Włócznie",
+                  "1S",
+                  "Opieka nad zwierzętami +3",
+                  "długa, kawaleryjska, krucha, obciążenie 1, potężna, powolna"
+                ],
+                [
+                  "Pika",
+                  "Włócznie",
+                  "—",
+                  "Kondycja +2",
+                  "dwuręczna, nabicie, nieporęczna, powolna, tylko do przyjęcia szarży"
+                ],
+                [
+                  "Trójząb",
+                  "Włócznie",
+                  "—",
+                  "Kondycja",
+                  "powolny, półtoraręczny"
+                ],
+                [
+                  "Włócznia",
+                  "Włócznie",
+                  "—",
+                  "Kondycja",
+                  "szybka"
+                ],
+                [
+                  "Żabia włócznia",
+                  "Włócznie",
+                  "1S",
+                  "Zręczność +1",
+                  "półtoraręczna"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Broń strzelecka (Tabela 9-3)",
+            "paragraphs": [],
+            "table": {
+              "caption": null,
+              "head": [
+                "Broń",
+                "Specjalizacja",
+                "Szkolenie",
+                "Obrażenia",
+                "Cechy"
+              ],
+              "rows": [
+                [
+                  "Nóż",
+                  "Broń miotana",
+                  "—",
+                  "Zręczność −1",
+                  "bliski zasięg, szybki"
+                ],
+                [
+                  "Oszczep",
+                  "Broń miotana",
+                  "—",
+                  "Kondycja",
+                  "bliski zasięg"
+                ],
+                [
+                  "Proca",
+                  "Broń miotana",
+                  "—",
+                  "Kondycja −1",
+                  "bliski zasięg"
+                ],
+                [
+                  "Sieć",
+                  "Broń miotana",
+                  "1S",
+                  "brak",
+                  "bliski zasięg, oplątanie"
+                ],
+                [
+                  "Toporek",
+                  "Broń miotana",
+                  "—",
+                  "Kondycja",
+                  "bliski zasięg"
+                ],
+                [
+                  "Trójząb",
+                  "Broń miotana",
+                  "—",
+                  "Kondycja",
+                  "bliski zasięg"
+                ],
+                [
+                  "Włócznia",
+                  "Broń miotana",
+                  "—",
+                  "Kondycja",
+                  "bliski zasięg"
+                ],
+                [
+                  "Żabia włócznia",
+                  "Broń miotana",
+                  "1S",
+                  "Zręczność +1",
+                  "bliski zasięg"
+                ],
+                [
+                  "Ciężka kusza",
+                  "Kusze",
+                  "—",
+                  "Zręczność +2",
+                  "daleki zasięg, dwuręczna, powolna, przebicie 2, przeładowanie (większe), zabójcza"
+                ],
+                [
+                  "Kusza",
+                  "Kusze",
+                  "—",
+                  "Zręczność +1",
+                  "daleki zasięg, dwuręczna, powolna, przebicie 1, przeładowanie (mniejsze)"
+                ],
+                [
+                  "Lekka kusza",
+                  "Kusze",
+                  "—",
+                  "Zręczność +1",
+                  "daleki zasięg, powolna, przeładowanie (mniejsze)"
+                ],
+                [
+                  "Myryjska kusza",
+                  "Kusze",
+                  "1S",
+                  "Zręczność +1",
+                  "daleki zasięg, dwuręczna, przebicie 1, przeładowanie (mniejsze), szybka"
+                ],
+                [
+                  "Długi łuk",
+                  "Łuki",
+                  "1S",
+                  "Zręczność +2",
+                  "daleki zasięg, dwuręczny, nieporęczny, przebicie 1"
+                ],
+                [
+                  "Łuk myśliwski",
+                  "Łuki",
+                  "—",
+                  "Zręczność",
+                  "daleki zasięg, dwuręczny"
+                ],
+                [
+                  "Łuk refleksyjny",
+                  "Łuki",
+                  "1S",
+                  "Zręczność +1",
+                  "daleki zasięg, dwuręczny, potężny"
+                ]
+              ]
+            }
+          },
+          {
+            "name": "Jakość broni (Tabela 7-3)",
+            "paragraphs": [],
+            "table": {
+              "caption": null,
+              "head": [
+                "Jakość",
+                "Modyfikatory"
+              ],
+              "rows": [
+                [
+                  "Słaba",
+                  "−1K w testach Walki lub Strzelectwa"
+                ],
+                [
+                  "Przeciętna",
+                  "—"
+                ],
+                [
+                  "Wysoka",
+                  "Premia +1 do wyniku wszystkich testów Walki lub Strzelectwa"
+                ],
+                [
+                  "Wyjątkowa (valyriańska stal)",
+                  "Jak wysoka oraz zwiększenie podstawowych obrażeń broni o +1"
+                ]
+              ]
+            }
+          }
+        ]
       }
     ]
   },
@@ -5804,6 +9948,24 @@
       {
         "type": "p",
         "text": "Doświadczenie bezpośrednio wzmacnia bohaterów, pozwalając podnosić poziomy ich zdolności oraz liczbę kości specjalnych i punktów Losu. Koszty tych ulepszeń są zmienne i zależą od pola, na którym postać chce się rozwijać. Najtańszą możliwością są specjalizacje, a najdroższą punkty Losu. Wydawanie zdobytego doświadczenia dozwolone jest w dowolnym momencie."
+      }
+    ]
+  },
+  {
+    "num": "Krok dziewiąty",
+    "title": "Rozpocznijcie grę!",
+    "blocks": [
+      {
+        "type": "list",
+        "items": [
+          "Wypełnij wszystkie pozostałe rubryki na karcie postaci: imię, pochodzenie, nazwisko rodowe, miejsce urodzenia, imiona rodziców i rodzeństwa.",
+          "Możesz narysować własny herb i wymyślić dewizę rodu, jeśli różni się od tej rodowej.",
+          "Zapisz swe imię na kartach historii — Twoja postać jest gotowa do gry!"
+        ]
+      },
+      {
+        "type": "tip",
+        "text": "Jeśli czegoś zabrakło albo czujesz się przytłoczony — nie musisz wszystkiego wiedzieć na pamięć. Wróć do tego przewodnika w dowolnym momencie kampanii, kiedy Twoja postać będzie się rozwijać (zobacz sekcję „Nagrody i rozwój” w Kroku ósmym)."
       }
     ]
   }
@@ -5907,12 +10069,150 @@
       return '';
     }
 
+    function creationStepperHtml() {
+      return `
+        <div class="creation-stepper mb-1 flex flex-wrap items-center gap-1.5 rounded border border-amber-900/25 bg-amber-950/5 px-2.5 py-2 sm:gap-2">
+          ${CREATION_STEPS.map((s, i) => `
+            <button
+              type="button"
+              onclick="document.getElementById('creation-step-${i}').scrollIntoView({behavior:'smooth', block:'start'})"
+              title="${s.title}"
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-amber-900/40 bg-amber-50/70 font-display text-xs font-bold text-red-950 hover:bg-amber-200/60"
+            >${i + 1}</button>
+          `).join('<span class="h-px w-2 shrink-0 bg-amber-900/25 sm:w-3"></span>')}
+        </div>`;
+    }
+
+
+    // ---- Zakładka Zasady Gry: wyszukiwarka + kategorie ----
+    function ruleBlocksToHtml(blocks) {
+      return blocks.map((b) => creationBlockHtml(b)).join('');
+    }
+
+    function buildAllRuleSections() {
+      const sections = RULES_SECTIONS_STATIC.slice();
+
+      // Zdolności — generowane z ABILITIES_DATA
+      const abilityTopics = ABILITIES_DATA.map((a) => {
+        const paras = [a.desc];
+        paras.push(a.spec.length ? ('Specjalizacje: ' + a.spec.join(', ') + '.') : 'Ta zdolność nie posiada specjalizacji.');
+        const topic = { name: a.name, paragraphs: paras };
+        if (a.statusLevels) {
+          topic.table = { caption: 'Poziomy Statusu', head: ['Poziom', 'Przykładowe pozycje'], rows: a.statusLevels };
+        }
+        return topic;
+      });
+      sections.push({
+        category: 'Zdolności',
+        title: 'Wszystkie zdolności i specjalizacje (19)',
+        keywords: 'zdolność zdolności specjalizacja poziom ' + ABILITIES_DATA.map((a) => a.name + ' ' + a.spec.join(' ')).join(' '),
+        blocks: [{ type: 'topics', items: abilityTopics }],
+      });
+
+      // Korzyści — generowane z BENEFITS_DATA
+      const benefitTopics = Object.keys(BENEFITS_DATA).map((cat) => ({
+        name: cat,
+        paragraphs: [],
+        table: { caption: 'Tabela 5-1: Korzyści — ' + cat, head: ['Cecha', 'Wymagania', 'Efekt'], rows: BENEFITS_DATA[cat] },
+      }));
+      sections.push({
+        category: 'Korzyści i Wady',
+        title: 'Katalog korzyści (cechy pozytywne)',
+        keywords: 'korzyść korzyści cecha ' + Object.values(BENEFITS_DATA).flat().map((r) => r[0]).join(' '),
+        blocks: [{ type: 'topics', items: benefitTopics }],
+      });
+
+      // Wady — generowane z DRAWBACKS_DATA
+      sections.push({
+        category: 'Korzyści i Wady',
+        title: 'Katalog przeciwności (Wad)',
+        keywords: 'wada wady przeciwność ' + DRAWBACKS_DATA.map((r) => r[0]).join(' '),
+        blocks: [{ type: 'table', caption: 'Tabela 5-2: Przeciwności', head: ['Cecha', 'Wymagania', 'Efekt'], rows: DRAWBACKS_DATA }],
+      });
+
+      return sections;
+    }
+
+    let RULES_ALL_SECTIONS = [];
+    const RULE_CATEGORY_ORDER = ['Testy i kości', 'Walka', 'Intryga', 'Prowadzenie wojny', 'Zdolności', 'Korzyści i Wady'];
+    let ruleActiveCategory = null;
+
+    function normalizeForSearch(s) {
+      return (s || '').toLowerCase()
+        .replace(/ą/g, 'a').replace(/ć/g, 'c').replace(/ę/g, 'e').replace(/ł/g, 'l')
+        .replace(/ń/g, 'n').replace(/ó/g, 'o').replace(/ś/g, 's').replace(/ż/g, 'z').replace(/ź/g, 'z');
+    }
+
+    function renderRuleCategoryChips() {
+      const el = document.getElementById('rules-category-chips');
+      if (!el) return;
+      const allBtn = `<button type="button" onclick="setRuleCategory(null)" data-chip="all" class="rule-chip rounded-full border px-3 py-1 font-display text-xs font-bold uppercase tracking-wider">Wszystko</button>`;
+      const chips = RULE_CATEGORY_ORDER.map((cat) => `
+        <button type="button" onclick="setRuleCategory('${cat.replace(/'/g, "\\'")}')" data-chip="${cat}" class="rule-chip rounded-full border px-3 py-1 font-display text-xs font-bold uppercase tracking-wider">${cat}</button>
+      `).join('');
+      el.innerHTML = allBtn + chips;
+      updateChipStyles();
+    }
+
+    function updateChipStyles() {
+      const el = document.getElementById('rules-category-chips');
+      if (!el) return;
+      el.querySelectorAll('.rule-chip').forEach((btn) => {
+        const isActive = (ruleActiveCategory === null && btn.dataset.chip === 'all') || btn.dataset.chip === ruleActiveCategory;
+        btn.classList.toggle('bg-red-900', isActive);
+        btn.classList.toggle('text-amber-50', isActive);
+        btn.classList.toggle('border-red-900', isActive);
+        btn.classList.toggle('bg-amber-50/70', !isActive);
+        btn.classList.toggle('text-stone-800', !isActive);
+        btn.classList.toggle('border-amber-900/35', !isActive);
+      });
+    }
+
+    function setRuleCategory(cat) {
+      ruleActiveCategory = cat;
+      updateChipStyles();
+      filterRules();
+    }
+
+    function renderRulesTab() {
+      RULES_ALL_SECTIONS = buildAllRuleSections();
+      renderRuleCategoryChips();
+      const container = document.getElementById('rules-container');
+      container.innerHTML = RULES_ALL_SECTIONS.map((sec, i) => {
+        const searchBlob = normalizeForSearch(sec.category + ' ' + sec.title + ' ' + (sec.keywords || ''));
+        return `
+          <article id="rule-sec-${i}" data-category="${sec.category}" data-search="${searchBlob}" class="parchment-card rounded-lg p-6 sm:p-8">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-amber-900/20 pb-2">
+              <h2 class="font-display text-xl font-bold text-stone-900">${sec.title}</h2>
+              <span class="shrink-0 rounded border border-amber-900/35 bg-amber-950/10 px-2.5 py-0.5 font-display text-xs font-bold uppercase tracking-wider text-red-900">${sec.category}</span>
+            </div>
+            <div class="space-y-3">${ruleBlocksToHtml(sec.blocks)}</div>
+          </article>`;
+      }).join('');
+    }
+
+    function filterRules() {
+      const raw = document.getElementById('rules-search').value || '';
+      const q = normalizeForSearch(raw.trim());
+      let visibleCount = 0;
+      RULES_ALL_SECTIONS.forEach((sec, i) => {
+        const el = document.getElementById('rule-sec-' + i);
+        if (!el) return;
+        const matchesCategory = !ruleActiveCategory || sec.category === ruleActiveCategory;
+        const matchesQuery = !q || el.dataset.search.includes(q);
+        const visible = matchesCategory && matchesQuery;
+        el.classList.toggle('hidden', !visible);
+        if (visible) visibleCount += 1;
+      });
+      document.getElementById('rules-empty').classList.toggle('hidden', visibleCount !== 0);
+    }
+
     function openCreationGuide() {
       const content = document.getElementById('creation-modal-content');
-      content.innerHTML = CREATION_STEPS.map((s) => `
-        <div class="rule-step space-y-3">
+      content.innerHTML = creationStepperHtml() + CREATION_STEPS.map((s, i) => `
+        <div id="creation-step-${i}" class="rule-step space-y-3 scroll-mt-4">
           <div>
-            <div class="font-display text-xs font-bold tracking-[0.18em] text-red-900">${s.num.toUpperCase()}</div>
+            <div class="font-display text-xs font-bold tracking-[0.18em] text-red-900">${s.num.toUpperCase()} <span class="text-stone-500">(${i + 1}/${CREATION_STEPS.length})</span></div>
             <h3 class="mt-0.5 font-display text-lg font-bold text-stone-950 sm:text-xl">${s.title}</h3>
           </div>
           ${s.blocks.map((b) => creationBlockHtml(b)).join('')}
@@ -6938,6 +11238,7 @@
       renderHouseSpotlight();
       renderHouses();
       renderLawsAndReligion();
+      renderRulesTab();
       renderMapLegend();
       initMapZoom();
       initEmbers();
