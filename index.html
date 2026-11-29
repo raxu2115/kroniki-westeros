@@ -552,7 +552,10 @@
       background: transparent;
       color: #d6d3d1;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
     }
+    .nav-btn:visited { color: #d6d3d1; }
 
     .nav-btn.active {
       background: linear-gradient(180deg, rgba(212, 166, 86, 0.24), rgba(138, 35, 35, 0.22));
@@ -900,62 +903,62 @@
       </button>
 
       <nav aria-label="Główna nawigacja" class="main-nav flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <button
-          type="button"
+        <a
+          href="#home"
           data-tab="home"
-          onclick="switchTab('home')"
+          onclick="return navClick(event, 'home')"
           class="nav-btn active rounded border border-transparent px-3 py-1.5 font-display text-xs font-semibold tracking-wider text-stone-300 transition hover:border-amber-500/35 hover:text-amber-200 sm:text-sm"
         >
           Strona Główna
-        </button>
-        <button
-          type="button"
+        </a>
+        <a
+          href="#intro"
           data-tab="intro"
-          onclick="switchTab('intro')"
+          onclick="return navClick(event, 'intro')"
           class="nav-btn rounded border border-transparent px-3 py-1.5 font-display text-xs font-semibold tracking-wider text-stone-300 transition hover:border-amber-500/35 hover:text-amber-200 sm:text-sm"
         >
           Wstęp do Westeros
-        </button>
-        <button
-          type="button"
+        </a>
+        <a
+          href="#characters"
           data-tab="characters"
-          onclick="switchTab('characters')"
+          onclick="return navClick(event, 'characters')"
           class="nav-btn rounded border border-transparent px-3 py-1.5 font-display text-xs font-semibold tracking-wider text-stone-300 transition hover:border-amber-500/35 hover:text-amber-200 sm:text-sm"
         >
           Postacie
-        </button>
-        <button
-          type="button"
+        </a>
+        <a
+          href="#houses"
           data-tab="houses"
-          onclick="switchTab('houses')"
+          onclick="return navClick(event, 'houses')"
           class="nav-btn rounded border border-transparent px-3 py-1.5 font-display text-xs font-semibold tracking-wider text-stone-300 transition hover:border-amber-500/35 hover:text-amber-200 sm:text-sm"
         >
           Rody
-        </button>
-        <button
-          type="button"
+        </a>
+        <a
+          href="#laws"
           data-tab="laws"
-          onclick="switchTab('laws')"
+          onclick="return navClick(event, 'laws')"
           class="nav-btn rounded border border-transparent px-3 py-1.5 font-display text-xs font-semibold tracking-wider text-stone-300 transition hover:border-amber-500/35 hover:text-amber-200 sm:text-sm"
         >
           Życie Siedmiu Królestw
-        </button>
-        <button
-          type="button"
+        </a>
+        <a
+          href="#map"
           data-tab="map"
-          onclick="switchTab('map')"
+          onclick="return navClick(event, 'map')"
           class="nav-btn rounded border border-transparent px-3 py-1.5 font-display text-xs font-semibold tracking-wider text-stone-300 transition hover:border-amber-500/35 hover:text-amber-200 sm:text-sm"
         >
           Mapa
-        </button>
-        <button
-          type="button"
+        </a>
+        <a
+          href="#rules"
           data-tab="rules"
-          onclick="switchTab('rules')"
+          onclick="return navClick(event, 'rules')"
           class="nav-btn rounded border border-transparent px-3 py-1.5 font-display text-xs font-semibold tracking-wider text-stone-300 transition hover:border-amber-500/35 hover:text-amber-200 sm:text-sm"
         >
           Zasady Gry
-        </button>
+        </a>
       </nav>
     </div>
   </header>
@@ -4617,6 +4620,14 @@
     function getInitialTab() {
       const hashTab = window.location.hash.replace(/^#/, '').trim();
       return VALID_TABS.includes(hashTab) ? hashTab : 'home';
+    }
+
+    function navClick(e, tabId) {
+      // pozwól na środkowy klik / Ctrl|Cmd|Shift+klik otworzyć zakładkę w nowej karcie (natywne zachowanie linku)
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return true;
+      e.preventDefault();
+      switchTab(tabId);
+      return false;
     }
 
     function switchTab(tabId, updateHash = true, replaceHistory = false) {
