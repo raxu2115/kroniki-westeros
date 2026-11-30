@@ -6953,62 +6953,62 @@
   },
   "region": {
     "id": "region",
-    "label": "Kraina rodu (Tabela 6-1)",
+    "label": "Kraina rodu (homerule — 1k10)",
     "dice": {
-      "n": 3,
-      "sides": 6
+      "n": 1,
+      "sides": 10
     },
     "mode": "range",
     "prefix": "Kraina rodu",
     "ranges": [
       {
+        "min": 1,
+        "max": 1,
+        "label": "Królewska Przystań"
+      },
+      {
+        "min": 2,
+        "max": 2,
+        "label": "Smocza Skała"
+      },
+      {
         "min": 3,
         "max": 3,
-        "label": "Królewska Przystań"
+        "label": "Północ"
       },
       {
         "min": 4,
         "max": 4,
-        "label": "Smocza Skała"
+        "label": "Żelazne Wyspy"
       },
       {
         "min": 5,
+        "max": 5,
+        "label": "Dorzecze"
+      },
+      {
+        "min": 6,
         "max": 6,
-        "label": "Północ"
+        "label": "Księżycowe Góry"
       },
       {
         "min": 7,
         "max": 7,
-        "label": "Żelazne Wyspy"
-      },
-      {
-        "min": 8,
-        "max": 9,
-        "label": "Dorzecze"
-      },
-      {
-        "min": 10,
-        "max": 11,
-        "label": "Księżycowe Góry"
-      },
-      {
-        "min": 12,
-        "max": 13,
         "label": "Krainy Zachodu"
       },
       {
-        "min": 14,
-        "max": 15,
+        "min": 8,
+        "max": 8,
         "label": "Reach"
       },
       {
-        "min": 16,
-        "max": 17,
+        "min": 9,
+        "max": 9,
         "label": "Krainy Burzy"
       },
       {
-        "min": 18,
-        "max": 18,
+        "min": 10,
+        "max": 10,
         "label": "Dorne"
       }
     ]
@@ -8131,53 +8131,53 @@
       {
         "type": "roll",
         "configId": "region",
-        "title": "Losuj krainę rodu (3k6)",
-        "desc": "Rzuć 3k6 i porównaj wynik z Tabelą 6-1, aby wylosować region, z którego pochodzi ród.",
+        "title": "Losuj krainę rodu (1k10 — homerule)",
+        "desc": "Rzuć 1k10 i sprawdź wynik w tabeli poniżej — każda kraina ma równe 10% szans. (Homerule: podręcznik w Tabeli 6-1 przewiduje rzut 3k6, przy którym np. Dorne czy Królewska Przystań wypadają tylko w 0,5% przypadków).",
         "table": {
-          "caption": "Tabela 6-1: Początkowa kraina",
+          "caption": "Początkowa kraina (homerule — zamiast Tabeli 6-1)",
           "head": [
-            "Rzut 3k6",
+            "Rzut 1k10",
             "Wynik"
           ],
           "rows": [
             [
-              "3",
+              "1",
               "Królewska Przystań"
             ],
             [
-              "4",
+              "2",
               "Smocza Skała"
             ],
             [
-              "5–6",
+              "3",
               "Północ"
             ],
             [
-              "7",
+              "4",
               "Żelazne Wyspy"
             ],
             [
-              "8–9",
+              "5",
               "Dorzecze"
             ],
             [
-              "10–11",
+              "6",
               "Księżycowe Góry"
             ],
             [
-              "12–13",
+              "7",
               "Krainy Zachodu"
             ],
             [
-              "14–15",
+              "8",
               "Reach"
             ],
             [
-              "16–17",
+              "9",
               "Krainy Burzy"
             ],
             [
-              "18",
+              "10",
               "Dorne"
             ]
           ]
