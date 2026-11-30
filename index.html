@@ -296,6 +296,30 @@
     .bg-red-900 { background-color: #7f1d1d; }
     .border-red-900 { border-color: #7f1d1d; }
     .rule-chip { transition: background-color .15s, color .15s, border-color .15s; }
+
+    /* ---- Wieża Rzutów + roll-card: self-contained custom classes (not Tailwind) ---- */
+    .roll-card { border: 1px solid rgba(146,64,14,.35); background: rgba(217,165,73,.14); border-radius: 10px; padding: 14px 16px; margin: 2px 0; }
+    .roll-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .roll-card-title { font-weight: 700; color: #1c1917; font-size: .95rem; }
+    .roll-card-desc { margin-top: 4px; font-size: .875rem; color: #44403c; line-height: 1.4; }
+    .roll-details { margin-top: 10px; border: 1px solid rgba(146,64,14,.25); border-radius: 6px; background: rgba(255,251,235,.55); }
+    .roll-details > summary { cursor: pointer; padding: 8px 12px; font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: #7f1d1d; list-style: none; }
+    .roll-details > summary::-webkit-details-marker { display: none; }
+    .roll-details-body { border-top: 1px solid rgba(146,64,14,.2); padding: 10px 12px; }
+    .roll-controls { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .roll-input-label { display: flex; align-items: center; gap: 6px; font-size: .875rem; color: #44403c; }
+    .roll-input { width: 56px; border: 1px solid rgba(146,64,14,.35); background: rgba(255,251,235,.9); border-radius: 6px; padding: 4px 6px; text-align: center; font-weight: 700; color: #1c1917; }
+    .roll-btn { border: 1px solid #7f1d1d; background: #7f1d1d; color: #fef3c7; border-radius: 999px; padding: 7px 18px; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; font-family: inherit; }
+    .roll-btn:hover { background: #450a0a; }
+
+    .dice-tower-toggle-btn { position: fixed; bottom: 20px; right: 20px; z-index: 70; border-radius: 999px; border: 1px solid #7f1d1d; background: #7f1d1d; color: #fef3c7; padding: 10px 16px; font-family: inherit; font-weight: 700; font-size: .8rem; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.4); align-items: center; gap: 6px; }
+    .dice-tower-toggle-btn:hover { background: #450a0a; }
+    .dice-tower-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 75; width: 100%; max-width: 340px; background: rgba(12,10,9,.97); border-left: 1px solid rgba(180,140,60,.4); padding: 16px; overflow-y: auto; transform: translateX(110%); transition: transform .25s ease; }
+    @media (max-width: 420px) { .dice-tower-panel { max-width: 100%; } }
+    .dice-log-entry { border: 1px solid rgba(180,140,60,.35); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: rgba(255,255,255,.04); }
+    .dice-log-label { font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; color: #d6a65a; font-weight: 700; }
+    .dice-log-result { font-size: 1rem; font-weight: 700; color: #fde68a; margin-top: 2px; }
+    .dice-log-detail { font-size: .7rem; color: #a8a29e; margin-top: 2px; }
     .text-right { text-align: right; }
     .text-sm { font-size: 0.875rem; }
     .text-stone-200 { color: #e7e5e4; }
@@ -1771,6 +1795,26 @@
       </div>
       <div id="creation-modal-content" class="mt-4 space-y-5"></div>
     </div>
+  </div>
+
+  <button
+    id="dice-tower-toggle"
+    type="button"
+    onclick="toggleDiceTower()"
+    class="dice-tower-toggle-btn"
+    style="display:none"
+    aria-label="Otwórz Wieżę Rzutów"
+  >🎲 Wieża Rzutów <span id="dice-tower-badge" style="margin-left:4px;">0</span></button>
+
+  <div id="dice-tower-panel" class="dice-tower-panel" data-open="0">
+    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(180,140,60,.3); padding-bottom:8px;">
+      <h3 class="font-display" style="font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#fde68a; margin:0;">🎲 Wieża Rzutów</h3>
+      <div style="display:flex; gap:10px;">
+        <button type="button" onclick="clearDiceLog()" style="background:none; border:none; color:#a8a29e; font-size:.75rem; cursor:pointer; padding:0;">Wyczyść</button>
+        <button type="button" onclick="toggleDiceTower()" style="background:none; border:none; color:#a8a29e; font-size:1rem; cursor:pointer; padding:0;" aria-label="Zamknij Wieżę Rzutów">✕</button>
+      </div>
+    </div>
+    <div id="dice-tower-list" style="margin-top:12px;"></div>
   </div>
 
   <footer class="mt-16 border-t border-amber-500/20 bg-stone-950/85 py-6 text-center">
@@ -6374,6 +6418,283 @@
     ]
   ]
 };
+    const ROLL_CONFIGS = {
+  "age": {
+    "id": "age",
+    "label": "Wiek (Tabela 3-1)",
+    "dice": {
+      "n": 3,
+      "sides": 6
+    },
+    "mode": "range",
+    "prefix": "Wiek",
+    "ranges": [
+      {
+        "min": 3,
+        "max": 3,
+        "label": "Dziecko"
+      },
+      {
+        "min": 4,
+        "max": 4,
+        "label": "Nastolatek"
+      },
+      {
+        "min": 5,
+        "max": 6,
+        "label": "Młodzieniec"
+      },
+      {
+        "min": 7,
+        "max": 11,
+        "label": "Dorosły"
+      },
+      {
+        "min": 12,
+        "max": 15,
+        "label": "W średnim wieku"
+      },
+      {
+        "min": 16,
+        "max": 16,
+        "label": "Stary"
+      },
+      {
+        "min": 17,
+        "max": 17,
+        "label": "Bardzo stary"
+      },
+      {
+        "min": 18,
+        "max": 18,
+        "label": "Sędziwy"
+      }
+    ]
+  },
+  "status": {
+    "id": "status",
+    "label": "Status (Tabela 3-2)",
+    "dice": {
+      "n": 2,
+      "sides": 6
+    },
+    "mode": "range",
+    "prefix": "Status",
+    "ranges": [
+      {
+        "min": 2,
+        "max": 2,
+        "label": "Status 2 (brak limitu pozycji)"
+      },
+      {
+        "min": 3,
+        "max": 4,
+        "label": "Status 3 (ok. 32 dostępnych pozycji)"
+      },
+      {
+        "min": 5,
+        "max": 9,
+        "label": "Status 4 (ok. 16 dostępnych pozycji)"
+      },
+      {
+        "min": 10,
+        "max": 11,
+        "label": "Status 5 (ok. 8 dostępnych pozycji)"
+      },
+      {
+        "min": 12,
+        "max": 12,
+        "label": "Status 6 (ok. 4 dostępne pozycje)"
+      }
+    ]
+  },
+  "past-event": {
+    "id": "past-event",
+    "label": "Wydarzenie z przeszłości (Tabela 3-3)",
+    "dice": {
+      "n": 2,
+      "sides": 6
+    },
+    "mode": "exact",
+    "exact": {
+      "2": "Służyłeś innemu rodowi (jako paź, zaprzysiężony miecz itp.).",
+      "3": "Miałeś gorący romans.",
+      "4": "Walczyłeś lub w inny sposób brałeś udział w bitwie.",
+      "5": "Zostałeś porwany i wykupiony, uratowany lub uciekłeś.",
+      "6": "Podróżowałeś za Wąskim Morzem.",
+      "7": "Dokonałeś wyjątkowego czynu (uratowałeś życie swego lorda, zabiłeś olbrzymiego dzika itp.).",
+      "8": "Dotrzymywałeś towarzystwa sławnej osobie.",
+      "9": "Byłeś obecny na ważnym turnieju (jako uczestnik lub widz).",
+      "10": "Byłeś zamieszany w haniebny skandal.",
+      "11": "Zostałeś niesłusznie oskarżony o nieprawość.",
+      "12": "Byłeś zakładnikiem innego rodu (jako wychowanek lub więzień)."
+    },
+    "prefix": "Wydarzenie z przeszłości"
+  },
+  "goal": {
+    "id": "goal",
+    "label": "Cel (Tabela 3-4)",
+    "dice": {
+      "n": 2,
+      "sides": 6
+    },
+    "mode": "exact",
+    "exact": {
+      "2": "Mądrość",
+      "3": "Mistrzostwo w konkretnej dziedzinie",
+      "4": "Sława",
+      "5": "Wiedza",
+      "6": "Miłość",
+      "7": "Władza",
+      "8": "Bezpieczeństwo",
+      "9": "Zemsta",
+      "10": "Bogactwo",
+      "11": "Sprawiedliwość",
+      "12": "Dobro"
+    },
+    "prefix": "Cel"
+  },
+  "motivation": {
+    "id": "motivation",
+    "label": "Motywacja (Tabela 3-5)",
+    "dice": {
+      "n": 2,
+      "sides": 6
+    },
+    "mode": "exact",
+    "exact": {
+      "2": "Dobroczynność",
+      "3": "Obowiązek",
+      "4": "Strach",
+      "5": "Chciwość",
+      "6": "Miłość",
+      "7": "Nienawiść",
+      "8": "Pożądanie",
+      "9": "Pokój",
+      "10": "Stabilizacja",
+      "11": "Perfekcja",
+      "12": "Szaleństwo"
+    },
+    "prefix": "Motywacja"
+  },
+  "virtue": {
+    "id": "virtue",
+    "label": "Cnota (Tabela 3-6)",
+    "dice": {
+      "n": 2,
+      "sides": 6
+    },
+    "mode": "exact",
+    "exact": {
+      "2": "Miłosierny",
+      "3": "Wstrzemięźliwy",
+      "4": "Odważny",
+      "5": "Oddany",
+      "6": "Szczery",
+      "7": "Skromny",
+      "8": "Sprawiedliwy",
+      "9": "Łaskawy",
+      "10": "Litościwy",
+      "11": "Pobożny",
+      "12": "Rozważny"
+    },
+    "prefix": "Cnota"
+  },
+  "flaw-personality": {
+    "id": "flaw-personality",
+    "label": "Słabość charakteru (Tabela 3-7)",
+    "dice": {
+      "n": 2,
+      "sides": 6
+    },
+    "mode": "exact",
+    "exact": {
+      "2": "Ambitny/nienasycony",
+      "3": "Arogancki",
+      "4": "Chciwy",
+      "5": "Tchórzliwy",
+      "6": "Okrutny",
+      "7": "Bezmyślny",
+      "8": "Rozpustny",
+      "9": "Skąpy",
+      "10": "Uprzedzony",
+      "11": "Spiskujący",
+      "12": "Gniewny"
+    },
+    "prefix": "Słabość charakteru"
+  },
+  "region": {
+    "id": "region",
+    "label": "Kraina rodu (Tabela 6-1)",
+    "dice": {
+      "n": 3,
+      "sides": 6
+    },
+    "mode": "range",
+    "prefix": "Kraina rodu",
+    "ranges": [
+      {
+        "min": 3,
+        "max": 3,
+        "label": "Królewska Przystań"
+      },
+      {
+        "min": 4,
+        "max": 4,
+        "label": "Smocza Skała"
+      },
+      {
+        "min": 5,
+        "max": 6,
+        "label": "Północ"
+      },
+      {
+        "min": 7,
+        "max": 7,
+        "label": "Żelazne Wyspy"
+      },
+      {
+        "min": 8,
+        "max": 9,
+        "label": "Dorzecze"
+      },
+      {
+        "min": 10,
+        "max": 11,
+        "label": "Księżycowe Góry"
+      },
+      {
+        "min": 12,
+        "max": 13,
+        "label": "Krainy Zachodu"
+      },
+      {
+        "min": 14,
+        "max": 15,
+        "label": "Reach"
+      },
+      {
+        "min": 16,
+        "max": 17,
+        "label": "Krainy Burzy"
+      },
+      {
+        "min": 18,
+        "max": 18,
+        "label": "Dorne"
+      }
+    ]
+  },
+  "status-gold": {
+    "id": "status-gold",
+    "label": "Test Statusu — złote smoki",
+    "mode": "raw",
+    "prefix": "Początkowe złoto",
+    "dynamicInputId": "status-gold-level",
+    "resultSuffix": " złotych smoków"
+  }
+};
+
     const RULES_SECTIONS_STATIC = [
   {
     "category": "Testy i kości",
@@ -7470,6 +7791,138 @@
       {
         "type": "note",
         "text": "Gracze mogą pochodzić z tego samego rodu, ale może on zostać w całości wymyślony przez nich samych — nie trzeba wybierać rodu z listy dostępnej w zakładce „Rody”."
+      },
+      {
+        "type": "subhead",
+        "text": "Opcjonalnie: wylosuj krainę rodu"
+      },
+      {
+        "type": "p",
+        "text": "Jeśli tworzycie ród od podstaw, pierwszym krokiem w Rozdziale 6: Ród i ziemie, str. 95 jest umieszczenie go w jednej z krain Westeros — wybór ten wpływa na początkowe zasoby, historię i sąsiadów rodu. Możecie wybrać krainę dowolnie albo zdać się na los."
+      },
+      {
+        "type": "roll",
+        "configId": "region",
+        "title": "Losuj krainę rodu (3k6)",
+        "desc": "Rzuć 3k6 i porównaj wynik z Tabelą 6-1, aby wylosować region, z którego pochodzi ród.",
+        "table": {
+          "caption": "Tabela 6-1: Początkowa kraina",
+          "head": [
+            "Rzut 3k6",
+            "Wynik"
+          ],
+          "rows": [
+            [
+              "3",
+              "Królewska Przystań"
+            ],
+            [
+              "4",
+              "Smocza Skała"
+            ],
+            [
+              "5–6",
+              "Północ"
+            ],
+            [
+              "7",
+              "Żelazne Wyspy"
+            ],
+            [
+              "8–9",
+              "Dorzecze"
+            ],
+            [
+              "10–11",
+              "Księżycowe Góry"
+            ],
+            [
+              "12–13",
+              "Krainy Zachodu"
+            ],
+            [
+              "14–15",
+              "Reach"
+            ],
+            [
+              "16–17",
+              "Krainy Burzy"
+            ],
+            [
+              "18",
+              "Dorne"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "topics",
+        "items": [
+          {
+            "name": "Królewska Przystań (Suweren: Robert Baratheon, Król Siedmiu Królestw)",
+            "paragraphs": [
+              "Główny ośrodek władzy i handlu w Siedmiu Królestwach, stolica kultury i polityki, siedziba Żelaznego Tronu w Czerwonej Twierdzy. Lokalne rody szlacheckie przysięgają wierność bezpośrednio koronie i czerpią z tego korzyści, choć są zwykle mniej liczne i wpływowe niż rodziny z innych regionów."
+            ]
+          },
+          {
+            "name": "Smocza Skała (Suweren: Stannis Baratheon, Lord Smoczej Skały)",
+            "paragraphs": [
+              "Dawna siedziba rodu Targaryenów — starożytny zamek wyrastający z Wąskiego Morza. Niewiele rodów przysięgło mu wierność; izolacja i brak ziemi uprawnej czynią z nich małe i biedne rodziny, choć zapewniają im bezpieczeństwo."
+            ]
+          },
+          {
+            "name": "Północ (Suweren: Eddard Stark, Lord Winterfell, Namiestnik Północy)",
+            "paragraphs": [
+              "Największy region Westeros i najwierniejszy zwyczajom Pierwszych Ludzi. Rzadko zaludniona, dzika kraina usiana ruinami, nękana atakami zza Muru — ale tutejsze rody dysponują większymi połaciami ziemi niż rodziny z południa."
+            ]
+          },
+          {
+            "name": "Żelazne Wyspy (Suweren: Balon Greyjoy, Lord Żniwiarz z Pyke)",
+            "paragraphs": [
+              "Siedem wysp w Żelaznej Zatoce, dom gwałtownych ludzi utrzymujących się od pokoleń z napadów i łupiestwa. Silne i łatwe do obrony, lecz porażka Buntu Greyjoyów znacznie osłabiła ich wpływy."
+            ]
+          },
+          {
+            "name": "Dorzecze (Suweren: Hoster Tully, Lord Riverrun)",
+            "paragraphs": [
+              "Żyzny „spichlerz Westeros” poprzecinany licznymi rzekami i strumieniami. Urodzajność ziemi zapewnia liczną populację, lecz otwarty krajobraz sprawia, że włości tutejszych rodów są trudne do obrony."
+            ]
+          },
+          {
+            "name": "Księżycowe Góry (Suweren: Jon Arryn, Lord Orlego Gniazda, Namiestnik Królewski i Wschodu)",
+            "paragraphs": [
+              "Strzeliste, smagane wiatrem szczyty z trudem utrzymywane pod kontrolą wobec ataków górskich klanów. Dolina Arrynów jest bezpieczna dzięki górskiej osłonie, lecz zbyt ciasna, by pomieścić młodsze rodziny."
+            ]
+          },
+          {
+            "name": "Krainy Zachodu (Suweren: Tywin Lannister, Lord Casterly Rock, Namiestnik Zachodu)",
+            "paragraphs": [
+              "Pagórkowate ziemie znane z bogactwa i znaczenia politycznego — porty i kopalnie zapewniają im ogromny wpływ. Ród Lannisterów należy do najważniejszych rodzin Westeros."
+            ]
+          },
+          {
+            "name": "Reach (Suweren: Mace Tyrell, Lord Wysogrodu, Namiestnik Południa)",
+            "paragraphs": [
+              "Bardzo żyzny region graniczący z Dorne, miejsce częstych konfliktów. Tu leży Stare Miasto — dawna siedziba Wiary, dziś dom maesterów i ich Cytadeli."
+            ]
+          },
+          {
+            "name": "Krainy Burzy (Suweren: Renly Baratheon, Lord Końca Burzy)",
+            "paragraphs": [
+              "Ziemie między Reach, Królewską Przystanią a Dorne, znane z surowej pogody, której zawdzięczają swą nazwę. Dawniej władali nimi Królowie Burzy."
+            ]
+          },
+          {
+            "name": "Dorne (Suweren: Doran Nymeros Martell, Lord Słonecznej Włóczni)",
+            "paragraphs": [
+              "Ziemie na południu Westeros, których mieszkańcy znacznie różnią się obyczajami, krwią i dziedzictwem od reszty poddanych Żelaznego Tronu. Jako jedyne oparły się podbojowi Targaryenów na cały wiek."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Pełny system tworzenia rodu od podstaw — siedem zasobów (Bogactwo, Ziemie, Wpływy i inne), dziedzictwo oraz wydarzenia historyczne — opisany jest w Rozdziale 6: Ród i ziemie, str. 95–122. Możesz też po prostu użyć gotowego rodu z zakładki „Rody”."
       }
     ]
   },
@@ -7530,6 +7983,12 @@
         "text": "Jeśli masz już pomysł na postać, wiek możesz po prostu ustalić wspólnie z MG — losowanie nie jest obowiązkowe."
       },
       {
+        "type": "roll",
+        "configId": "age",
+        "title": "Losuj wiek (3k6)",
+        "desc": "Jeśli wolisz zdać się na los zamiast wybierać wiek wspólnie z MG, rzuć 3k6 — wynik trafi do Wieży Rzutów po prawej."
+      },
+      {
         "type": "list",
         "items": [
           "Wybierz Status wraz z MG albo wylosuj go, rzucając 2k6 i sprawdzając wynik w tabeli poniżej."
@@ -7584,6 +8043,12 @@
       {
         "type": "note",
         "text": "Jeśli masz już pomysł na postać, Status możesz po prostu ustalić wspólnie z MG — losowanie nie jest obowiązkowe."
+      },
+      {
+        "type": "roll",
+        "configId": "status",
+        "title": "Losuj Status (2k6)",
+        "desc": "Jeśli wolisz zdać się na los zamiast ustalać Status wspólnie z MG, rzuć 2k6 — wynik trafi do Wieży Rzutów po prawej."
       },
       {
         "type": "list",
@@ -7932,6 +8397,33 @@
               "Każdej cnocie towarzyszy słabość. Wszyscy bohaterowie powinni posiadać przynajmniej jedną wadę charakteru, dzięki której staną się bardziej ludzcy. Słabość powinna wychodzić na jaw w trudnych dla postaci chwilach.",
               "Możecie wymyślić własne słabości lub wylosować je z tabeli poniżej."
             ]
+          }
+        ]
+      },
+      {
+        "type": "rollgroup",
+        "title": "Losuj od razu z Wieży Rzutów",
+        "desc": "Każdy przycisk rzuca 2k6 i od razu pokazuje wylosowany wynik (nie surowy rzut) w panelu „Wieża Rzutów”.",
+        "buttons": [
+          {
+            "configId": "past-event",
+            "label": "Przeszłość (2k6)"
+          },
+          {
+            "configId": "goal",
+            "label": "Cel (2k6)"
+          },
+          {
+            "configId": "motivation",
+            "label": "Motywacja (2k6)"
+          },
+          {
+            "configId": "virtue",
+            "label": "Cnota (2k6)"
+          },
+          {
+            "configId": "flaw-personality",
+            "label": "Słabość (2k6)"
           }
         ]
       }
@@ -9296,11 +9788,33 @@
       },
       {
         "type": "p",
-        "text": "Następnie wykonuje się test Statusu. Wynik oznacza początkową ilość złotych smoków do wykupienia ekwipunku. Oczywiście bohaterowie nie zaczynają gry z wielkim workiem złota — wylosowana liczba reprezentuje raczej wartość zgromadzonego wyposażenia. Przed rozpoczęciem gry gracze muszą wydać przynajmniej połowę swych pieniędzy. Resztę mogą zachować lub dowolnie zainwestować w rozwój rodu."
+        "text": "Następnie wykonuje się test Statusu. Wynik oznacza początkową ilość złotych smoków do wykupienia ekwipunku — nie oddzielna tabela, tylko bezpośrednio suma uzyskana na kościach. Oczywiście bohaterowie nie zaczynają gry z wielkim workiem złota; wylosowana liczba reprezentuje raczej wartość zgromadzonego wyposażenia."
+      },
+      {
+        "type": "formula",
+        "items": [
+          "Złote smoki na start = suma wyniku testu Statusu (rzuć tyle k6, ile wynosi poziom Twojego Statusu, i zsumuj wyniki)"
+        ]
       },
       {
         "type": "note",
-        "text": "Wszyscy bohaterowie rozpoczynają grę, posiadając zwyczajny strój odpowiedni dla ich płci, niskie lub wysokie buty i sztylet. Dziedzice są też w posiadaniu sygnetów. Następnie wykonuje się test Statusu — wynik oznacza początkową ilość złotych smoków do wykupienia ekwipunku. Przed rozpoczęciem gry gracze muszą wydać przynajmniej połowę swych pieniędzy; resztę mogą zachować lub zainwestować w rozwój rodu."
+        "text": "Przykład: Grzegorz ma Status 3, więc rzuca 3k6. Wyrzuca sumę 10 — ma więc 10 złotych smoków do wydania na ekwipunek (musi wydać co najmniej połowę, czyli 5, przed rozpoczęciem gry)."
+      },
+      {
+        "type": "roll",
+        "configId": "status-gold",
+        "title": "Wykonaj test Statusu",
+        "desc": "Wpisz poziom Statusu swojego bohatera i rzuć — wynik to liczba złotych smoków na start.",
+        "inputId": "status-gold-level",
+        "inputLabel": "Poziom Statusu",
+        "inputDefault": 2,
+        "inputMin": 0,
+        "inputMax": 10
+      },
+      {
+        "type": "warning",
+        "title": "Pamiętaj",
+        "text": "Przed rozpoczęciem gry gracze muszą wydać przynajmniej połowę swych pieniędzy na ekwipunek. Resztę mogą zachować lub dowolnie zainwestować w rozwój rodu."
       },
       {
         "type": "topics",
@@ -9927,11 +10441,23 @@
       },
       {
         "type": "subhead",
+        "text": "Majątek"
+      },
+      {
+        "type": "p",
+        "text": "Majątek jest najbardziej namacalną z nagród — zwiększa siłę nabywczą bohaterów, pozwalając ulepszać broń i pancerz czy zdobywać nowe wierzchowce. Majątek wydaje się na dowolne wyposażenie lub usługi opisane w Rozdziale 7: Ekwipunek, str. 123. Alternatywną formą jego wydawania jest inwestycja w siłę rodu — wyposażenie żołnierzy, poprawa stanu ziemi czy rozbudowa zamku — opisana w Rozdziale 6: Ród i ziemie, str. 95."
+      },
+      {
+        "type": "subhead",
         "text": "Wydawanie chwały"
       },
       {
         "type": "p",
-        "text": "Szczegółowe informacje na temat chwały i jej zastosowań znajdują się w Rozdziale 6: Ród i ziemie."
+        "text": "Chwała jest w pewnym sensie walutą szlachty i to za jej pomocą bezpośrednio wpływa się na losy rodu. Zawsze, gdy zdobywacie nagrodę w postaci chwały, możecie zainwestować ją w rozwój rodu, wracając po prostu na swe ziemie — wystarczy przekazać zgromadzone punkty rodowi i rozdysponować je pomiędzy konkretne zasoby. Efekty chwały nie są jednak natychmiastowe i często potrzeba czasu, aby stały się widoczne."
+      },
+      {
+        "type": "note",
+        "text": "Pełne zasady wydawania chwały i inwestowania jej w zasoby rodu znajdują się w Rozdziale 6: Ród i ziemie, str. 95 (patrz zakładka „Rody”)."
       },
       {
         "type": "subhead",
@@ -9948,6 +10474,28 @@
       {
         "type": "p",
         "text": "Doświadczenie bezpośrednio wzmacnia bohaterów, pozwalając podnosić poziomy ich zdolności oraz liczbę kości specjalnych i punktów Losu. Koszty tych ulepszeń są zmienne i zależą od pola, na którym postać chce się rozwijać. Najtańszą możliwością są specjalizacje, a najdroższą punkty Losu. Wydawanie zdobytego doświadczenia dozwolone jest w dowolnym momencie."
+      },
+      {
+        "type": "table",
+        "caption": "Koszty rozwoju postaci (wydawanie doświadczenia)",
+        "head": [
+          "Ulepszenie",
+          "Koszt (PD)"
+        ],
+        "rows": [
+          [
+            "Poznanie lub rozwinięcie specjalizacji (+1S)",
+            "10"
+          ],
+          [
+            "Rozwinięcie zdolności o 1 poziom",
+            "30"
+          ],
+          [
+            "Uzyskanie punktu Losu",
+            "50"
+          ]
+        ]
       }
     ]
   },
@@ -9988,7 +10536,129 @@
         </div>`;
     }
 
+
+    // ---- Wieza Rzutow: generyczny system losowania dla Tworzenia Postaci ----
+    let DICE_LOG = [];
+    let diceLogSeq = 0;
+
+    function rollNdX(n, sides) {
+      const rolls = [];
+      for (let i = 0; i < n; i++) rolls.push(1 + Math.floor(Math.random() * sides));
+      const sum = rolls.reduce((a, c) => a + c, 0);
+      return { rolls, sum };
+    }
+
+    function findRollRange(sum, ranges) {
+      const r = ranges.find((rr) => sum >= rr.min && sum <= rr.max);
+      return r ? r.label : ('Brak wyniku dla ' + sum);
+    }
+
+    function doRollById(id) {
+      const cfg = ROLL_CONFIGS[id];
+      if (!cfg) return;
+      let n = cfg.dice ? cfg.dice.n : 1;
+      const sides = cfg.dice ? cfg.dice.sides : 6;
+      if (cfg.dynamicInputId) {
+        const inp = document.getElementById(cfg.dynamicInputId);
+        n = Math.max(0, parseInt((inp && inp.value) || '0', 10) || 0);
+      }
+      const { rolls, sum } = rollNdX(n, sides);
+      let display;
+      if (cfg.mode === 'range') {
+        display = findRollRange(sum, cfg.ranges);
+      } else if (cfg.mode === 'exact') {
+        display = cfg.exact[String(sum)] || ('Brak wyniku dla ' + sum);
+      } else {
+        display = sum + (cfg.resultSuffix || '');
+      }
+      DICE_LOG.unshift({
+        key: 'log-' + (++diceLogSeq),
+        label: cfg.prefix || cfg.label,
+        n, sides, rolls, sum, display,
+      });
+      renderDiceLog();
+      openDiceTower();
+    }
+
+    function renderDiceLog() {
+      const el = document.getElementById('dice-tower-list');
+      if (!el) return;
+      if (DICE_LOG.length === 0) {
+        el.innerHTML = '<p style="color:#a8a29e;font-size:0.8rem;font-style:italic;margin:0;">Brak rzutow. Uzyj przyciskow \uD83C\uDFB2 w krokach Tworzenia Postaci, a wynik pojawi sie tutaj.</p>';
+      } else {
+        el.innerHTML = DICE_LOG.map((e) => `
+          <div class="dice-log-entry">
+            <div class="dice-log-label">${e.label}</div>
+            <div class="dice-log-result">${e.display}</div>
+            <div class="dice-log-detail">${e.n}k${e.sides}: ${e.rolls.join(' + ')} = ${e.sum}</div>
+          </div>
+        `).join('');
+      }
+      const badge = document.getElementById('dice-tower-badge');
+      if (badge) badge.textContent = String(DICE_LOG.length);
+    }
+
+    function clearDiceLog() {
+      DICE_LOG = [];
+      renderDiceLog();
+    }
+
+    function setDiceTowerOpen(open) {
+      const panel = document.getElementById('dice-tower-panel');
+      if (!panel) return;
+      panel.dataset.open = open ? '1' : '0';
+      panel.style.transform = open ? 'translateX(0)' : 'translateX(110%)';
+      const modal = document.getElementById('creation-modal');
+      if (modal) {
+        modal.style.paddingRight = (open && window.innerWidth >= 900) ? '356px' : '';
+      }
+    }
+
+    function openDiceTower() { setDiceTowerOpen(true); }
+    function toggleDiceTower() {
+      const panel = document.getElementById('dice-tower-panel');
+      setDiceTowerOpen(!(panel && panel.dataset.open === '1'));
+    }
+
+    function showDiceTower(show) {
+      const t = document.getElementById('dice-tower-toggle');
+      if (t) t.style.display = show ? 'flex' : 'none';
+      if (!show) setDiceTowerOpen(false);
+    }
+
     function creationBlockHtml(b) {
+      if (b.type === 'roll') {
+        const cfg = ROLL_CONFIGS[b.configId] || {};
+        const diceLabel = b.inputId ? '' : (cfg.dice ? `${cfg.dice.n}k${cfg.dice.sides}` : '');
+        return `
+          <div class="roll-card">
+            <div class="roll-card-head">
+              <div>
+                <div class="roll-card-title">\uD83C\uDFB2 ${b.title}</div>
+                ${b.desc ? `<p class="roll-card-desc">${b.desc}</p>` : ''}
+              </div>
+            </div>
+            ${b.table ? `<details class="roll-details"><summary>Pokaz tabele \u25BE</summary><div class="roll-details-body">${creationTableHtml(b.table)}</div></details>` : ''}
+            <div class="roll-controls">
+              ${b.inputId ? `
+                <label class="roll-input-label">
+                  ${b.inputLabel || 'Wartosc'}:
+                  <input id="${b.inputId}" type="number" min="${b.inputMin ?? 0}" max="${b.inputMax ?? 10}" value="${b.inputDefault ?? 2}" class="roll-input" />
+                </label>` : ''}
+              <button type="button" onclick="doRollById('${b.configId}')" class="roll-btn">Rzuc ${diceLabel}</button>
+            </div>
+          </div>`;
+      }
+      if (b.type === 'rollgroup') {
+        return `
+          <div class="roll-card">
+            <div class="roll-card-title">\uD83C\uDFB2 ${b.title}</div>
+            ${b.desc ? `<p class="roll-card-desc">${b.desc}</p>` : ''}
+            <div class="roll-controls">
+              ${b.buttons.map((bt) => `<button type="button" onclick="doRollById('${bt.configId}')" class="roll-btn">${bt.label}</button>`).join('')}
+            </div>
+          </div>`;
+      }
       if (b.type === 'list') {
         return `<ul class="list-disc space-y-1.5 pl-5 text-base leading-relaxed text-stone-800">${b.items.map((it) => `<li>${it}</li>`).join('')}</ul>`;
       }
@@ -10222,10 +10892,13 @@
       const modal = document.getElementById('creation-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      showDiceTower(true);
+      renderDiceLog();
     }
 
     function closeCreationGuide() {
       const modal = document.getElementById('creation-modal');
+      showDiceTower(false);
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
