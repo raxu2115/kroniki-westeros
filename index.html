@@ -457,6 +457,71 @@
     .seal-gate.is-open .wax-symbol { opacity: 0; }
     .seal-gate.is-open .letter-paper { max-height: 2000px; opacity: 1; transform: translateY(0) scale(1); }
 
+    /* ── Komunikat królewski (złota pieczęć Korony + rozwijany zwój) ── */
+    .seal-gate.royal {
+      margin-top: 1.25rem;
+      padding: 26px 18px 22px;
+      background:
+        radial-gradient(ellipse at top, rgba(202, 138, 4, 0.16), transparent 62%),
+        rgba(10, 8, 7, 0.7);
+      border: 1px solid rgba(234, 179, 8, 0.38);
+      box-shadow: inset 0 0 0 4px rgba(10, 8, 7, 0.6), inset 0 0 0 5px rgba(234, 179, 8, 0.14);
+    }
+    .seal-gate.royal .wax-seal { width: 78px; height: 78px; }
+    .seal-gate.royal .wax-half {
+      background: radial-gradient(circle at 32% 28%, #f6dc8a 0%, #d4a536 34%, #9a6b12 70%, #5e3f08 100%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6), inset 0 0 12px rgba(60, 35, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+    .seal-gate.royal .wax-symbol { color: #2a1a05; font-size: 1.9rem; text-shadow: 0 1px 0 rgba(255, 230, 160, 0.55); }
+    .seal-gate.royal:not(.is-open) .wax-seal { animation: royal-glow 2.6s ease-in-out infinite; }
+    @keyframes royal-glow {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(250, 204, 21, 0)); }
+      50% { filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.45)); }
+    }
+    .seal-gate.royal .seal-label { color: #eab308; }
+    .seal-gate.royal .seal-label .from { color: #fde9b0; font-size: 1.05rem; }
+    .seal-gate.royal .seal-hint {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 0.85rem; color: #a8a29e;
+      transition: opacity 0.3s ease;
+    }
+    .seal-gate.royal.is-open .seal-hint { opacity: 0; height: 0; overflow: hidden; }
+    .seal-gate.royal .letter-paper { max-width: 760px; }
+
+    .decree-rod {
+      height: 14px; margin: 0 -10px; border-radius: 9999px;
+      background: linear-gradient(180deg, #8a5a22 0%, #5a3511 45%, #3a210a 100%);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 220, 160, 0.25);
+      position: relative;
+    }
+    .decree-rod::before, .decree-rod::after {
+      content: ''; position: absolute; top: -3px; width: 14px; height: 20px; border-radius: 4px;
+      background: radial-gradient(circle at 35% 30%, #f6dc8a, #a8741a 70%, #5e3f08);
+    }
+    .decree-rod::before { left: -6px; }
+    .decree-rod::after { right: -6px; }
+    .decree-sheet { border-radius: 0; box-shadow: inset 0 10px 14px -10px rgba(60, 30, 5, 0.45), inset 0 -10px 14px -10px rgba(60, 30, 5, 0.45); }
+    .decree-sheet .decree-frame { border: 1px solid rgba(120, 53, 15, 0.35); outline: 1px solid rgba(120, 53, 15, 0.18); outline-offset: 4px; }
+
+    .decree-title {
+      font-family: 'Cinzel', Georgia, serif; font-weight: 700; color: #7f1d1d; text-align: center;
+      font-size: clamp(2rem, 7vw, 3.25rem); line-height: 1.1; letter-spacing: 0.6em;
+      text-shadow: 0 1px 0 rgba(255, 245, 220, 0.6);
+      transition: letter-spacing 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s;
+    }
+    .seal-gate.royal.is-open .decree-title { letter-spacing: 0.18em; }
+    .decree-ornament { text-align: center; color: rgba(127, 29, 29, 0.7); letter-spacing: 0.6em; font-size: 0.8rem; }
+    .decree-aside { border-left: 3px solid rgba(127, 29, 29, 0.45); padding-left: 1rem; }
+
+    .seal-gate.royal .decree-line { opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .seal-gate.royal.is-open .decree-line {
+      opacity: 1; transform: translateY(0);
+      transition-delay: calc(0.35s + var(--i, 0) * 0.14s);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .seal-gate.royal:not(.is-open) .wax-seal { animation: none; }
+      .seal-gate.royal .decree-line, .decree-title { transition: none; }
+    }
+
     .roster-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2137,6 +2202,24 @@
         paragraphs: [
           'Sesja zero — zanim historia się zacznie. Drużyna jeszcze nie istnieje, postacie czekają na stworzenie.'
         ],
+        decree: {
+          id: 'decree-s0-turniej',
+          label: 'Komunikat Królewski',
+          sender: 'Obwieszczenie Korony • Królewska Przystań',
+          hint: 'Złam pieczęć Korony, by odczytać obwieszczenie',
+          preamble: 'Z woli Jego Miłości Roberta z rodu Baratheonów, Pierwszego Tego Imienia, Króla Andalów, Rhoynarów i Pierwszych Ludzi, Pana Siedmiu Królestw i Obrońcy Królestwa — wszem wobec i każdemu z osobna niniejszym się obwieszcza:',
+          title: 'Turniej!',
+          paragraphs: [
+            'Jego Miłość wydaje wielki turniej, a wraz z nim festiwal, w murach Królewskiej Przystani. Wszyscy lordowie i wasale Siedmiu Królestw są nań zaproszeni.',
+            'Na przybyłych czekać będą uczty i zabawy, wspaniałe walki w szrankach, w których najznamienitsi rycerze krainy dowiodą swego męstwa, a także turniej walk pieszych. Zwycięzców czekają cenne nagrody ufundowane przez Koronę — nie wspominając o uwielbieniu ludu.'
+          ],
+          signature: 'Spisano z rozkazu Króla i opatrzono pieczęcią Korony.',
+          asideTitle: 'Czego herold nie wykrzyczy na placach',
+          aside: [
+            'Wiecie również dobrze, że turniej ten jest dla Waszego rodu cenną okazją do zawarcia sojuszy, poznania najświeższych wieści i pogłosek z dworu oraz spotkania kobiet i mężczyzn reprezentujących najpotężniejsze rody Westeros.',
+            'Za kilka lat niektórzy z nich mogą zostać Waszymi sojusznikami lub zwierzchnikami, inni — wrogami. Warto wiedzieć, z której strony wieje wiatr. Turniej daje okazję, by zdobyć o wiele więcej niż tylko złoto.'
+          ]
+        },
         roster: [
           { player: 'Piotr', character: 'Nieznana', house: 'Nieznany' },
           { player: 'Jakub', character: 'Nieznana', house: 'Nieznany' },
@@ -4930,12 +5013,52 @@
         </div>`;
     }
 
+    function decreeGateHtml(s, d) {
+      let i = 0;
+      const line = (html) => `<div class="decree-line" style="--i:${i++}">${html}</div>`;
+      return `
+        <div id="${d.id}" class="seal-gate royal" onclick="toggleLetterSeal('${d.id}')">
+          <div class="wax-seal">
+            <div class="wax-half left"></div>
+            <div class="wax-half right"></div>
+            <div class="wax-symbol">&#9819;</div>
+          </div>
+          <div class="seal-label">
+            ${d.label || 'Komunikat Królewski'}
+            <span class="from">${d.sender || ''}</span>
+          </div>
+          ${d.hint ? `<div class="seal-hint">${d.hint}</div>` : ''}
+          <div class="letter-paper">
+            <div class="decree-rod"></div>
+            <div class="parchment-card decree-sheet p-4 sm:p-6">
+              <div class="decree-frame rounded-sm px-4 py-6 sm:px-8 sm:py-8">
+                ${line(`<div class="decree-ornament">✦ ✦ ✦</div>`)}
+                ${d.preamble ? line(`<p class="mt-3 text-center font-serif text-base italic leading-relaxed text-stone-800">${d.preamble}</p>`) : ''}
+                ${d.title ? line(`<h3 class="decree-title my-5">${d.title}</h3>`) : ''}
+                ${(d.paragraphs || []).map((p, k) => line(`<p class="${k === 0 ? 'dropcap ' : 'mt-3 '}text-base leading-relaxed text-stone-900">${p}</p>`)).join('')}
+                ${d.signature ? line(`<p class="mt-5 text-right font-serif text-base italic text-stone-800">${d.signature}</p>`) : ''}
+                ${(d.aside && d.aside.length) ? line(`
+                  <div class="decree-ornament mt-6">— ✦ —</div>
+                  <div class="decree-aside mt-4">
+                    ${d.asideTitle ? `<p class="font-display text-xs font-bold tracking-widest text-red-900">${d.asideTitle}</p>` : ''}
+                    ${d.aside.map((p) => `<p class="mt-2 font-serif text-base italic leading-relaxed text-stone-800">${p}</p>`).join('')}
+                  </div>`) : ''}
+              </div>
+            </div>
+            <div class="decree-rod"></div>
+          </div>
+        </div>`;
+    }
+
     function renderSessionJournal() {
       const el = document.getElementById('session-journal');
       const idxEl = document.getElementById('handout-index');
       if (!el) return;
 
-      const allLetters = SESSIONS.flatMap((s) => (s.letters || []).map((l) => ({ s, l })));
+      const allLetters = SESSIONS.flatMap((s) => [
+        ...(s.decree ? [{ s, l: s.decree }] : []),
+        ...(s.letters || []).map((l) => ({ s, l }))
+      ]);
       if (idxEl) {
         idxEl.innerHTML = !allLetters.length ? '' : `
           <div class="flex flex-wrap items-center gap-2 pt-1">
@@ -4965,6 +5088,7 @@
           </div>
           <h3 class="mb-2 font-display text-lg font-bold text-amber-100">${s.title || ''}</h3>
           ${(s.paragraphs || []).map((p) => `<p class="font-body text-base leading-relaxed text-stone-300">${p}</p>`).join('')}
+          ${s.decree ? decreeGateHtml(s, s.decree) : ''}
           ${s.roster && s.roster.length ? `
             <div class="roster-grid">
               ${s.roster.map((r) => `
