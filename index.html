@@ -9108,7 +9108,7 @@
       {
         "type": "list",
         "items": [
-          "Poniżej pełna lista korzyści z podręcznika, podzielona na 5 kategorii — rozwiń kategorię, by zobaczyć dostępne cechy, ich wymagania i efekty. Gwiazdka (*) przy nazwie oznacza, że korzyść można wykupić wielokrotnie."
+          "Poniżej pełna lista korzyści z podręcznika, podzielona na 5 kategorii (plus domowa kategoria „Cechy trucicielskie”) — rozwiń kategorię, by zobaczyć dostępne cechy, ich wymagania i efekty. Gwiazdka (*) przy nazwie oznacza, że korzyść można wykupić wielokrotnie."
         ]
       },
       {
@@ -10722,6 +10722,78 @@
   }
 ];
 
+
+    // ---- HOMERULE: zdolność Trucizny, cechy trucicielskie i przeciwność ----
+    const POISON_SPEC_TABLE = {
+      caption: 'Specjalizacje Trucizn (homerule)',
+      head: ['Specjalizacja', 'Do czego służy'],
+      rows: [
+        ['Sporządzanie', 'Przyrządzanie trucizn ze składników. Każdy dodatkowy stopień sukcesu podnosi trudność Diagnozowania trucizny o +3.'],
+        ['Rozpoznawanie', 'Wykrycie trucizny po zapachu, smaku lub wyglądzie, zanim ofiara ją przyjmie — test przeciw trudności Diagnozowania trucizny. (Po przyjęciu trucizny działa Leczenie: Diagnozowanie.)'],
+        ['Odtrutki', 'Przygotowanie antidotum na rozpoznaną truciznę — np. Toksyczność −1 lub przerwanie kolejnego ataku trucizny.'],
+        ['Maskowanie', 'Zacieranie śladów otrucia, tak by śmierć wyglądała na chorobę lub wypadek.']
+      ]
+    };
+    const POISON_ABILITY = {
+      name: 'Trucizny',
+      homerule: true,
+      spec: ['Maskowanie', 'Odtrutki', 'Rozpoznawanie', 'Sporządzanie'],
+      desc: '<strong>Homerule.</strong> Znajomość trucizn: ich sporządzania, rozpoznawania, odtrutek i zacierania śladów. Uzupełnia zasady trucizn z podręcznika (Szkodliwość, Częstotliwość, Toksyczność, Diagnozowanie). Podawanie trucizny nie jest osobną specjalizacją — rozgrywa się je w fikcji albo innymi zdolnościami.',
+      table: POISON_SPEC_TABLE
+    };
+    const POISON_BENEFITS = [
+      ['Truciciel I', 'Trucizny 3 (Sporządzanie 1S)', 'Trudność Diagnozowania Twoich trucizn +3'],
+      ['Truciciel II', 'Trucizny 4 (Sporządzanie 2S), Truciciel I', 'Szkodliwość Twoich trucizn +1'],
+      ['Truciciel III', 'Trucizny 5 (Sporządzanie 3S), Truciciel II', 'Toksyczność Twoich trucizn +1 (trucizna atakuje o raz więcej)'],
+      ['Wyczulone podniebienie', 'Trucizny 3 (Rozpoznawanie 1S)', 'Przy styczności z zatrutym jedzeniem lub piciem MG wykonuje za Ciebie w tajemnicy darmowy test Rozpoznawania'],
+      ['Czujne oko', 'Trucizny 4 (Rozpoznawanie 2S), Wyczulone podniebienie', 'Gdy ktoś w Twojej obecności podaje truciznę, test Rozpoznawania przeciw jego testowi (zwykle Złodziejstwo) pozwala zobaczyć kto i komu; po rozpoznaniu znasz pełne parametry trucizny'],
+      ['Zielarska torba', 'Trucizny 3 (Odtrutki 1S)', 'Raz na sesję ogólna odtrutka bez rozpoznania trucizny: Toksyczność −1'],
+      ['Mistrz odtrutek', 'Trucizny 4 (Odtrutki 2S), Zielarska torba', 'Udana odtrutka na rozpoznaną truciznę usuwa ją całkowicie; nagromadzone kary znikają w ciągu doby'],
+      ['Odporny na trucizny', 'Żywotność 3 (Odporność 1S), Trucizny 3 (Odtrutki 1S)', 'Bierna Żywotność przeciw truciznom +3'],
+      ['Cicha śmierć', 'Trucizny 3 (Maskowanie 1S)', 'Śmierć od Twojej trucizny wygląda na chorobę lub wypadek; wykrycie otrucia po śmierci wymaga testu Leczenia o trudności co najmniej Wysokiej (15)'],
+      ['Fałszywy trop', 'Trucizny 4 (Maskowanie 2S), Cicha śmierć', 'Ślady otrucia wskazują na wybraną osobę lub inne źródło; prawdę odkrywa tylko ktoś, kto przebije Twój test Maskowania testem Spostrzegawczości lub Wiedzy']
+    ];
+    const POISON_BENEFITS_CATEGORY = 'Cechy trucicielskie (homerule)';
+    const POISON_DRAWBACK = ['Zła sława truciciela (homerule)', '—', 'Gdy ktoś wie lub podejrzewa, że parasz się truciznami: −1K do Perswazji wobec szlachty, a dwór nieufnie podchodzi do jedzenia i picia w Twojej obecności'];
+    const POISON_DRAWBACK_NOTE = '<strong>Przeciwwaga (homerule):</strong> trucizny budzą w Westeros pogardę. Postać, której trucicielskie umiejętności wyszły na jaw, może otrzymać przeciwność „Zła sława truciciela” — nawet w trakcie kampanii, jako konsekwencję fabularną. Narrator może też uznać, że zdemaskowanie truciciela uderza w Wpływy jego rodu.';
+
+    (function applyPoisonHomerule() {
+      // 1. Zdolność w danych zasad (alfabetycznie)
+      if (!ABILITIES_DATA.some((a) => a.name === 'Trucizny')) {
+        const i = ABILITIES_DATA.findIndex((a) => a.name.localeCompare('Trucizny', 'pl') > 0);
+        ABILITIES_DATA.splice(i < 0 ? ABILITIES_DATA.length : i, 0, POISON_ABILITY);
+      }
+      // 2. Korzyści i przeciwność w danych zasad
+      BENEFITS_DATA[POISON_BENEFITS_CATEGORY] = POISON_BENEFITS;
+      if (!DRAWBACKS_DATA.some((r) => r[0] === POISON_DRAWBACK[0])) DRAWBACKS_DATA.push(POISON_DRAWBACK);
+
+      // 3. Przewodnik tworzenia postaci
+      CREATION_STEPS.forEach((step) => {
+        step.blocks.forEach((b, bi) => {
+          if (b.type === 'topics' && b.items.some((it) => it.name === 'Język') && !b.items.some((it) => it.name === 'Trucizny')) {
+            const item = {
+              name: 'Trucizny (homerule)',
+              paragraphs: ['Znajomość trucizn: ich sporządzania, rozpoznawania, odtrutek i zacierania śladów. Zdolność domowa — uzupełnia zasady trucizn z podręcznika.', 'Specjalizacje: Maskowanie, Odtrutki, Rozpoznawanie, Sporządzanie.'],
+              table: POISON_SPEC_TABLE
+            };
+            const i = b.items.findIndex((it) => it.name.localeCompare('Trucizny', 'pl') > 0);
+            b.items.splice(i < 0 ? b.items.length : i, 0, item);
+          }
+          if (b.type === 'topics' && b.items.some((it) => it.name === 'Cechy społeczne') && !b.items.some((it) => it.name === POISON_BENEFITS_CATEGORY)) {
+            b.items.push({
+              name: POISON_BENEFITS_CATEGORY,
+              paragraphs: ['Korzyści dla postaci ze zdolnością Trucizny. Każda specjalizacja ma ścieżkę: poziom I wymaga Trucizn 3 i 1S, poziom II — Trucizn 4, 2S i korzyści z poziomu I.'],
+              table: { caption: 'Korzyści — ' + POISON_BENEFITS_CATEGORY, head: ['Cecha', 'Wymagania', 'Efekt'], rows: POISON_BENEFITS }
+            });
+          }
+          if (b.type === 'table' && b.caption === 'Tabela 5-2: Przeciwności' && !b.rows.some((r) => r[0] === POISON_DRAWBACK[0])) {
+            b.rows.push(POISON_DRAWBACK);
+            step.blocks.splice(bi + 1, 0, { type: 'note', text: POISON_DRAWBACK_NOTE });
+          }
+        });
+      });
+    })();
+
     function creationTableHtml(tb) {
       return `
         <div class="space-y-1.5">
@@ -11005,11 +11077,12 @@
         if (a.statusLevels) {
           topic.table = { caption: 'Poziomy Statusu', head: ['Poziom', 'Przykładowe pozycje'], rows: a.statusLevels };
         }
+        if (a.table) topic.table = a.table;
         return topic;
       });
       sections.push({
         category: 'Zdolności',
-        title: 'Wszystkie zdolności i specjalizacje (19)',
+        title: `Wszystkie zdolności i specjalizacje (${ABILITIES_DATA.length})`,
         keywords: 'zdolność zdolności specjalizacja poziom ' + ABILITIES_DATA.map((a) => a.name + ' ' + a.spec.join(' ')).join(' '),
         blocks: [{ type: 'topics', items: abilityTopics }],
       });
