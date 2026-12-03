@@ -1622,6 +1622,13 @@
             </button>
             <button
               type="button"
+              onclick="openHouseGuide()"
+              class="rounded border border-amber-500/70 bg-gradient-to-b from-amber-700 to-amber-900 px-5 py-2.5 font-display text-xs font-bold tracking-widest text-amber-50 shadow-md transition hover:from-amber-600 hover:to-amber-800"
+            >
+              🏰 TWORZENIE RODU
+            </button>
+            <button
+              type="button"
               onclick="switchTab('houses')"
               class="rounded border border-amber-900/60 bg-gradient-to-b from-red-900 to-red-950 px-5 py-2.5 font-display text-xs font-bold tracking-widest text-amber-100 shadow-md transition hover:from-red-800 hover:to-red-950"
             >
@@ -1877,14 +1884,14 @@
       <button
         type="button"
         onclick="closeCreationGuide()"
-        aria-label="Zamknij przewodnik tworzenia postaci"
+        aria-label="Zamknij przewodnik"
         class="absolute right-4 top-4 rounded border border-amber-900/35 bg-amber-950/10 px-2.5 py-1 font-display text-xs font-bold text-stone-900 hover:bg-amber-950/20"
       >
         ✕ ZAMKNIJ
       </button>
       <div class="border-b border-amber-900/25 pb-3 pr-20">
-        <div class="font-display text-xs font-bold tracking-[0.2em] text-red-900">STRESZCZENIE TWORZENIA BOHATERA</div>
-        <h2 class="mt-1 font-display text-2xl font-bold text-stone-950 sm:text-3xl">Tworzenie postaci — krok po kroku</h2>
+        <div id="creation-modal-kicker" class="font-display text-xs font-bold tracking-[0.2em] text-red-900">STRESZCZENIE TWORZENIA BOHATERA</div>
+        <h2 id="creation-modal-title" class="mt-1 font-display text-2xl font-bold text-stone-950 sm:text-3xl">Tworzenie postaci — krok po kroku</h2>
       </div>
       <div id="creation-modal-content" class="mt-4 space-y-5"></div>
     </div>
@@ -8129,6 +8136,10 @@
         "text": "Jeśli tworzycie ród od podstaw, pierwszym krokiem w Rozdziale 6: Ród i ziemie, str. 95 jest umieszczenie go w jednej z krain Westeros — wybór ten wpływa na początkowe zasoby, historię i sąsiadów rodu. Możecie wybrać krainę dowolnie albo zdać się na los."
       },
       {
+        "type": "tip",
+        "text": "Pełne tworzenie rodu (zasoby, historia, środki, herb i dwór) znajdziecie pod przyciskiem „Tworzenie rodu” w zakładce Postacie. Zróbcie je przed postaciami — Wpływy rodu ograniczają maksymalny Status bohaterów."
+      },
+      {
         "type": "roll",
         "configId": "region",
         "title": "Losuj krainę rodu (1k10 — homerule)",
@@ -10918,6 +10929,11 @@
       } else {
         display = sum + (cfg.resultSuffix || '');
       }
+      if (typeof cfg.compute === 'function') display = cfg.compute(sum);
+      if (id === 'region') {
+        const sel = document.getElementById('house-region-select');
+        if (sel && HOUSE_REGION_MODS[display]) sel.value = display;
+      }
       DICE_LOG.unshift({
         key: 'log-' + (++diceLogSeq),
         label: cfg.prefix || cfg.label,
@@ -10932,7 +10948,7 @@
       const el = document.getElementById('dice-tower-list');
       if (!el) return;
       if (DICE_LOG.length === 0) {
-        el.innerHTML = '<p style="color:#a8a29e;font-size:0.8rem;font-style:italic;margin:0;">Brak rzutow. Uzyj przyciskow \uD83C\uDFB2 w krokach Tworzenia Postaci, a wynik pojawi sie tutaj.</p>';
+        el.innerHTML = '<p style="color:#a8a29e;font-size:0.8rem;font-style:italic;margin:0;">Brak rzutow. Uzyj przyciskow \uD83C\uDFB2 w przewodnikach Tworzenia Postaci i Rodu, a wynik pojawi sie tutaj.</p>';
       } else {
         el.innerHTML = DICE_LOG.map((e) => `
           <div class="dice-log-entry">
@@ -11088,13 +11104,16 @@
       if (b.type === 'table') {
         return creationTableHtml(b);
       }
+      if (b.type === 'regionselect') {
+        return regionSelectHtml();
+      }
       return '';
     }
 
-    function creationStepperHtml() {
+    function creationStepperHtml(steps = CREATION_STEPS) {
       return `
         <div class="creation-stepper mb-1 flex flex-wrap items-center gap-1.5 rounded border border-amber-900/25 bg-amber-950/5 px-2.5 py-2 sm:gap-2">
-          ${CREATION_STEPS.map((s, i) => `
+          ${steps.map((s, i) => `
             <button
               type="button"
               onclick="document.getElementById('creation-step-${i}').scrollIntoView({behavior:'smooth', block:'start'})"
@@ -11229,12 +11248,329 @@
       document.getElementById('rules-empty').classList.toggle('hidden', visibleCount !== 0);
     }
 
-    function openCreationGuide() {
+
+    // ---- Tworzenie rodu (Księga Zasad, Rozdział 6: Ród i ziemie) ----
+    const HOUSE_RESOURCES = ['Bogactwo', 'Ludność', 'Prawo', 'Siła zbrojna', 'Warowność', 'Wpływy', 'Ziemie'];
+    // Tabela 6-2: Początkowe zasoby — modyfikatory krainy (kolejność jak HOUSE_RESOURCES)
+    const HOUSE_REGION_MODS = {
+      'Królewska Przystań': [-5, 5, 20, -5, 5, -5, -5],
+      'Smocza Skała': [-5, 0, 5, 0, 20, -5, -5],
+      'Północ': [-5, -5, -10, -5, 5, 10, 20],
+      'Żelazne Wyspy': [0, 0, 0, 10, 10, -5, -5],
+      'Dorzecze': [5, 10, 0, 0, -5, -5, 5],
+      'Księżycowe Góry': [0, -5, -10, 0, 20, 10, -5],
+      'Krainy Zachodu': [20, -5, -5, 0, -5, 10, -5],
+      'Reach': [5, 5, -5, 0, -5, 10, 0],
+      'Krainy Burzy': [0, -5, 10, 5, 5, 0, -5],
+      'Dorne': [0, 0, -5, 10, 0, -5, 10]
+    };
+    const fmtMod = (m) => (m > 0 ? '+' + m : m < 0 ? '−' + Math.abs(m) : '+0');
+    const rng = (pairs) => pairs.map(([min, max, label]) => ({ min, max, label }));
+
+    function houseResourceCompute(idx) {
+      return (sum) => {
+        const sel = document.getElementById('house-region-select');
+        const region = sel ? sel.value : '';
+        const mods = HOUSE_REGION_MODS[region];
+        if (!mods) return `${sum} (bez modyfikatora — wybierz krainę)`;
+        const total = Math.max(1, sum + mods[idx]);
+        return `${total} (${sum} ${fmtMod(mods[idx])} ${region})`;
+      };
+    }
+
+    Object.assign(ROLL_CONFIGS, Object.fromEntries(HOUSE_RESOURCES.map((r, i) => [
+      'house-res-' + i,
+      { id: 'house-res-' + i, label: r, prefix: r + ' (7k6 + kraina)', dice: { n: 7, sides: 6 }, mode: 'raw', compute: houseResourceCompute(i) }
+    ])));
+
+    Object.assign(ROLL_CONFIGS, {
+      'house-bonus': { id: 'house-bonus', prefix: 'Premia gracza do zasobu', dice: { n: 1, sides: 6 }, mode: 'raw', compute: (s) => '+' + s + ' do wybranego zasobu' },
+      'house-founding': {
+        id: 'house-founding', prefix: 'Powstanie rodu (Tabela 6-3)', dice: { n: 1, sides: 6 }, mode: 'range',
+        ranges: rng([
+          [1, 1, 'Starożytny — Era Herosów (wydarzeń: 1k6+3)'],
+          [2, 2, 'Bardzo stary — Inwazja Andalów (wydarzeń: 1k6+2)'],
+          [3, 3, 'Stary — Inwazja Rhoynarów (wydarzeń: 1k6+1)'],
+          [4, 4, 'Uznany — Podbój Aegona (wydarzeń: 1k6)'],
+          [5, 5, 'Niedawny — Bunt Blackfyre’ów (wydarzeń: 1k6−1)'],
+          [6, 6, 'Nowy — Wojna Uzurpatora (wydarzeń: 1k6−2)']
+        ])
+      },
+      'house-event': {
+        id: 'house-event', prefix: 'Wydarzenie historyczne (Tabela 6-4)', dice: { n: 3, sides: 6 }, mode: 'range',
+        ranges: rng([
+          [3, 3, 'Zagłada — wszystkie zasoby −2k6'],
+          [4, 4, 'Klęska — wszystkie poza Prawem −1k6'],
+          [5, 5, 'Katastrofa — Bogactwo, Ludność, Prawo, Siła zbrojna −1k6'],
+          [6, 6, 'Szaleństwo — każdy zasób +6−2k6'],
+          [7, 7, 'Najazd/Powstanie — Prawo −2k6; Bogactwo, Ludność, Siła zbrojna −1k6'],
+          [8, 8, 'Skandal — Siła zbrojna, Wpływy, Ziemie −1k6'],
+          [9, 9, 'Zdrada — Prawo, Wpływy −1k6; Siła zbrojna +1k6'],
+          [10, 10, 'Osłabienie — Bogactwo, Siła zbrojna, Wpływy, Ziemie −1k6'],
+          [11, 11, 'Rozwój — dwa dowolne zasoby +1k6'],
+          [12, 12, 'Wzlot — Bogactwo, Siła zbrojna, Wpływy, Ziemie +1k6'],
+          [13, 13, 'Łaska — Prawo, Siła zbrojna, Wpływy, Ziemie +1k6'],
+          [14, 14, 'Zwycięstwo — Siła zbrojna, Warowność, Wpływy +1k6'],
+          [15, 15, 'Niegodziwiec — Ludność, Prawo −1k6; Siła zbrojna, Wpływy +1k6'],
+          [16, 16, 'Chwała — Prawo, Siła zbrojna, Warowność, Wpływy +1k6'],
+          [17, 17, 'Podbój — Bogactwo, Ludność, Wpływy, Ziemie +1k6; Prawo, Warowność −1k6'],
+          [18, 18, 'Uśmiech losu — Bogactwo, Siła zbrojna, Wpływy +2k6; reszta +1k6']
+        ])
+      },
+      'house-1k6': { id: 'house-1k6', prefix: 'Efekt wydarzenia (1k6)', dice: { n: 1, sides: 6 }, mode: 'raw' },
+      'house-2k6': { id: 'house-2k6', prefix: 'Efekt wydarzenia (2k6)', dice: { n: 2, sides: 6 }, mode: 'raw' },
+      'house-madness': { id: 'house-madness', prefix: 'Szaleństwo (+6−2k6)', dice: { n: 2, sides: 6 }, mode: 'raw', compute: (s) => fmtMod(6 - s) + ' do zasobu' },
+      'herb-color': {
+        id: 'herb-color', prefix: 'Herb — kolor (Tabela 6-9)', dice: { n: 2, sides: 6 }, mode: 'range',
+        ranges: rng([[2, 3, 'Czarny — stałość, smutek'], [4, 5, 'Niebieski — lojalność, prawda, służba'], [6, 6, 'Purpurowy — sprawiedliwość, zwierzchnictwo'], [7, 8, 'Czerwony — siła militarna, poświęcenie'], [9, 10, 'Zielony — nadzieja, radość, wierność'], [11, 11, 'Pomarańczowy — szlachetna ambicja'], [12, 12, 'Krwisty — cierpliwość, zwycięstwo w bitwie']])
+      },
+      'herb-metal': {
+        id: 'herb-metal', prefix: 'Herb — metal (Tabela 6-9)', dice: { n: 1, sides: 6 }, mode: 'range',
+        ranges: rng([[1, 3, 'Srebrny (biały) — pokój, szczerość'], [4, 6, 'Złoty (żółty) — szczodrość']])
+      },
+      'herb-fur': {
+        id: 'herb-fur', prefix: 'Herb — futro (Tabela 6-9)', dice: { n: 3, sides: 6 }, mode: 'range',
+        ranges: rng([[3, 14, 'Brak futra'], [15, 15, 'Gronostaj — białe w czarne cętki'], [16, 16, 'Gronostaj odwrócony — czarne w białe cętki'], [17, 17, 'Gronostaj barwny — czarne w złote cętki'], [18, 18, 'Gronostaj barwny — złote w czarne cętki']])
+      },
+      'herb-division': {
+        id: 'herb-division', prefix: 'Herb — podział tarczy (Tabela 6-10)', dice: { n: 7, sides: 6 }, mode: 'range',
+        ranges: rng([[7, 9, 'W skos'], [10, 11, 'W skos lewy'], [12, 14, 'W pas'], [15, 15, 'W klin'], [16, 16, 'W klin wgłębiony'], [17, 17, 'W klin odwrócony'], [18, 18, 'W klin odwrócony wgłębiony'], [19, 21, 'W klin krótki'], [22, 28, 'Jednolita (brak podziału)'], [29, 30, 'W klin odwrócony krótki'], [31, 33, 'W słup'], [34, 35, 'W roztrój'], [36, 36, 'W roztrój odwrócony'], [37, 37, 'W klin odwrócony skrócony'], [38, 39, 'W krzyż'], [40, 40, 'W szachownicę o sześciu polach'], [41, 42, 'W krzyż ukośny']])
+      },
+      'herb-charge': {
+        id: 'herb-charge', prefix: 'Herb — rodzaj godła (Tabela 6-11)', dice: { n: 3, sides: 6 }, mode: 'range',
+        ranges: rng([[3, 4, 'Linia heraldyczna (rzuć na Tabelę 6-12)'], [5, 5, 'Roślina (rzuć na Tabelę 6-13)'], [6, 7, 'Zwierzę (Tabela 6-14 w podręczniku)'], [8, 13, 'Figura zwyczajna (Tabela 6-15 w podręczniku)'], [14, 16, 'Deseń (rzuć na Tabelę 6-16)'], [17, 18, 'Przedmiot (Tabela 6-17 w podręczniku)']])
+      },
+      'herb-line': {
+        id: 'herb-line', prefix: 'Herb — linia heraldyczna (Tabela 6-12)', dice: { n: 2, sides: 6 }, mode: 'range',
+        ranges: rng([[2, 2, 'Zygzakowata — woda'], [3, 4, 'Blankowana — fortyfikacje, rzadziej ogień'], [5, 5, 'Karbowana — ziemia'], [6, 6, 'Żłobiona — ziemia'], [7, 7, 'Ząbkowana — ogień'], [8, 8, 'Dzwonowata — chmury, powietrze, morze'], [9, 9, 'Ciernista — napotkane trudności'], [10, 10, 'Promienista — słońce'], [11, 12, 'Falowana — woda i fale']])
+      },
+      'herb-plant': {
+        id: 'herb-plant', prefix: 'Herb — motyw roślinny (Tabela 6-13)', dice: { n: 2, sides: 6 }, mode: 'range',
+        ranges: rng([[2, 3, 'Truskawki, maliny'], [4, 4, 'Uschnięte drzewo, często wyrwane z korzeniami'], [5, 6, 'Goździk, lilia, róża'], [7, 8, 'Jabłka, winogrona, cytryny, gruszki'], [9, 9, 'Żołędzie, migdały, orzechy'], [10, 10, 'Bawełna, krzewy, pszenica'], [11, 12, 'Klon, dąb, drzewo strażnicze, czardrzewo']])
+      },
+      'herb-pattern': {
+        id: 'herb-pattern', prefix: 'Herb — deseń (Tabela 6-16)', dice: { n: 2, sides: 6 }, mode: 'range',
+        ranges: rng([[2, 3, 'W skosy (1k6+1 ukośnych pasów)'], [4, 4, 'W skosy lewe (1k6+1 pasów)'], [5, 5, 'W pasy (1k6+1 poziomych pasów)'], [6, 6, 'W krokwie (1k6+1 krokwi)'], [7, 7, 'W sześć lub osiem promieni'], [8, 8, 'W romby'], [9, 9, 'W szachownicę ukośną'], [10, 10, 'W kliny (1k6+1 klinów)'], [11, 11, 'W pas i skosy'], [12, 12, 'W słupy (1k6+1 pionowych pasów)']])
+      }
+    });
+    [[3, 'Starożytny'], [2, 'Bardzo stary'], [1, 'Stary'], [0, 'Uznany'], [-1, 'Niedawny'], [-2, 'Nowy']].forEach(([b, name]) => {
+      ROLL_CONFIGS['house-evcount' + b] = {
+        id: 'house-evcount' + b, prefix: 'Liczba wydarzeń — ród ' + name.toLowerCase(), dice: { n: 1, sides: 6 }, mode: 'raw',
+        compute: (s) => 'Wydarzeń: ' + Math.max(1, s + b) + ' (' + s + ' ' + fmtMod(b) + ', minimum 1)'
+      };
+    });
+
+    const resTable = (caption, rows) => ({ caption, head: ['Wartość', 'Opis'], rows });
+
+    const HOUSE_STEPS = [
+      {
+        num: 'Wstęp',
+        title: 'Czym jest ród i kiedy go tworzyć',
+        blocks: [
+          { type: 'p', text: 'Ród to wspólne dziedzictwo drużyny: ziemie, ludzie, zamki i reputacja. Opisuje go <strong class="text-stone-950">siedem zasobów</strong> — Bogactwo, Ludność, Prawo, Siła zbrojna, Warowność, Wpływy i Ziemie. Zasobów nie kupuje się za doświadczenie: są losowane i zmieniają się w trakcie kampanii (Księga Zasad, Rozdział 6, s. 95–122).' },
+          { type: 'warning', title: 'Najpierw ród, potem postacie', text: 'Wpływy rodu wyznaczają <strong>maksymalny Status</strong> lorda i członków rodziny (Tabela 6-5). Dlatego ród warto stworzyć przed bohaterami — dopiero wtedy wiadomo, jak wysoki Status mogą kupić gracze.' },
+          { type: 'list', items: ['Krok 1 — Kraina', 'Krok 2 — Początkowe zasoby', 'Krok 3 — Historia rodu', 'Krok 4 — Środki (inwestycje zasobów)', 'Krok 5 — Dewiza i herb', 'Krok 6 — Dwór', 'Na koniec — ród w trakcie gry (chwała i majątek)'] }
+        ]
+      },
+      {
+        num: 'Krok pierwszy',
+        title: 'Kraina',
+        blocks: [
+          { type: 'p', text: 'Kraina decyduje o suwerenie, sąsiadach i modyfikatorach zasobów. Możecie ją wybrać wspólnie albo wylosować.' },
+          {
+            type: 'roll', configId: 'region', title: 'Losuj krainę rodu (1k10 — homerule)',
+            desc: 'Każda kraina ma 10% szans (homerule zamiast rzutu 3k6 z Tabeli 6-1). Wynik od razu ustawi krainę w polu poniżej.',
+            table: { caption: 'Początkowa kraina (homerule)', head: ['Rzut 1k10', 'Kraina'], rows: Object.keys(HOUSE_REGION_MODS).map((r, i) => [String(i + 1), r]) }
+          },
+          { type: 'regionselect' },
+          { type: 'note', text: 'Wybrana kraina zostanie uwzględniona w rzutach na zasoby w kroku drugim — modyfikator dolicza się automatycznie.' }
+        ]
+      },
+      {
+        num: 'Krok drugi',
+        title: 'Początkowe zasoby',
+        blocks: [
+          { type: 'formula', items: ['Zasób = 7k6 + modyfikator krainy (minimum 1)', 'Potem każdy gracz: +1k6 do wybranego zasobu (maks. 2 premie na zasób)'] },
+          {
+            type: 'rollgroup', title: 'Rzuć zasoby (7k6 każdy)',
+            desc: 'Kliknij każdy zasób po kolei. Wieża Rzutów pokaże wynik już z modyfikatorem wybranej krainy.',
+            buttons: HOUSE_RESOURCES.map((r, i) => ({ label: r, configId: 'house-res-' + i }))
+          },
+          { type: 'roll', configId: 'house-bonus', title: 'Premia gracza (1k6)', desc: 'Każdy gracz rzuca raz i dodaje wynik do wybranego zasobu. Żaden zasób nie może dostać więcej niż dwóch premii — większa drużyna zaczyna więc z odrobinę silniejszym rodem.' },
+          {
+            type: 'table', caption: 'Tabela 6-2: Modyfikatory krainy',
+            head: ['Kraina', 'Bog.', 'Lud.', 'Prawo', 'Siła', 'Warow.', 'Wpływy', 'Ziemie'],
+            rows: Object.entries(HOUSE_REGION_MODS).map(([r, m]) => [r, ...m.map(fmtMod)])
+          },
+          { type: 'subhead', text: 'Co oznaczają wartości zasobów' },
+          {
+            type: 'topics', items: [
+              { name: 'Bogactwo', paragraphs: ['Pieniądze, bydło i handel — zdolność do finansowania rozwoju ziem czy wynajmowania najemników.'], table: resTable('', [['0', 'Nędza — rodzina całkowicie bez grosza'], ['1–10', 'Ubóstwo — problemy z utrzymaniem'], ['11–20', 'Niedostatek — podstawowe potrzeby, bez luksusu'], ['21–30', 'Przeciętność — środki wystarczające na potrzeby'], ['31–40', 'Dostatek — życie zgodne z pozycją'], ['41–50', 'Zamożność — życie w luksusie'], ['51–60', 'Bogactwo — rodowi nie brak niczego'], ['61–70', 'Dekadencja — uczty z siedemdziesięciu siedmiu dań']]) },
+              { name: 'Ludność', paragraphs: ['Liczba poddanych: więcej ludzi do wykarmienia, ale też większa produkcja.'], table: resTable('', [['0', 'Brak poddanych'], ['1–10', 'Maleńkie, oddalone osady'], ['11–20', 'Nic większego od niewielkiego miasteczka'], ['21–30', 'Typowa — gospodarstwa, wsie, kilka miasteczek'], ['31–40', 'Przynajmniej jedno miasteczko i kilka wsi'], ['41–50', 'Duże miasto lub kilka mniejszych miasteczek'], ['51–60', 'Ogromna populacja'], ['61–70', 'Cała lub prawie cała populacja Westeros']]) },
+              { name: 'Prawo', paragraphs: ['Szacunek i strach pospólstwa wobec rodu oraz zagrożenie ze strony bandytów i łupieżców.'], table: resTable('', [['0', 'Ziemie bez prawa, jak tereny za Murem'], ['1–10', 'Bandyci sieją strach i zamęt'], ['11–20', 'Bezprawie na obrzeżach'], ['21–30', 'Typowe — przestępstwa częste, ale pod kontrolą'], ['31–40', 'Silna władza lorda, mała przestępczość'], ['41–50', 'Przestępstwa są rzadkością'], ['51–60', 'Przestępstwa niemal się nie zdarzają'], ['61–70', 'Całkowity brak przestępczości']]) },
+              { name: 'Siła zbrojna', paragraphs: ['Potęga militarna — zdolność do zebrania wojska i wezwania chorągwi.'], table: resTable('', [['0', 'Bezsilność — brak wojska'], ['1–10', 'Jedynie osobista gwardia'], ['11–20', 'Mała armia z pospólstwa'], ['21–30', 'Niewielka armia, częściowo wyszkolona'], ['31–40', 'Wyszkolona armia z kawalerią, może okręty i chorążowie'], ['41–50', 'Duża armia, niewielka flota, kilka rodów chorążych'], ['51–60', 'Olbrzymia armia z licznymi chorążymi'], ['61–70', 'Dowodzenie większością sił Siedmiu Królestw']]) },
+              { name: 'Warowność', paragraphs: ['Fortyfikacje, zamki i wieże, a także stan dróg do przerzucania wojsk.'], table: resTable('', [['0', 'Brak jakichkolwiek fortyfikacji'], ['1–10', 'Rozproszone rolnictwo, jedna–dwie drogi, gród'], ['11–20', 'Gród lub pomniejsza twierdza, kilka dróg i rzek'], ['21–30', 'Ufortyfikowane miasto lub zamek'], ['31–40', 'Dobre obwarowanie — niemal na pewno zamek'], ['41–50', 'Bardzo dobre obwarowanie'], ['51–60', 'Wyjątkowe — atak jest bardzo kosztowny'], ['61–70', 'Najlepsze na świecie, jak Orle Gniazdo']]) },
+              { name: 'Wpływy', paragraphs: ['Znaczenie polityczne i rozgłos rodu. Wyznaczają maksymalny Status członków rodziny (Tabela 6-5 w kroku czwartym).'], table: resTable('', [['0', 'Ród wymazany z historii'], ['1–10', 'Maks. Status lorda 2 — pomniejszy rycerz na włościach'], ['11–20', 'Maks. Status 3 — większy rycerz na włościach'], ['21–30', 'Maks. Status 4 — najmniejszy z pomniejszych rodów'], ['31–40', 'Maks. Status 4 — pomniejszy ród (np. Karstarkowie)'], ['41–50', 'Maks. Status 5 — silny ród o barwnej historii'], ['51–60', 'Maks. Status 6 — ważny ród (Tully, Martell)'], ['61–70', 'Maks. Status 7 — wielki ród (Stark, Lannister)']]) },
+              { name: 'Ziemie', paragraphs: ['Powierzchnia włości i wpływ rodu na własny region.'], table: resTable('', [['0', 'Brak ziemi'], ['1–10', 'Obszar nie większy od miasteczka'], ['11–20', 'Mała połać, jak u Mormontów'], ['21–30', 'Niewielki obszar, jak u Freyów'], ['31–40', 'Różne tereny lub wiele wysp, jak u Greyjoyów'], ['41–50', 'Duży obszar, jak Martellowie w Dorne'], ['51–60', 'Olbrzymi obszar, jak Starkowie na Północy'], ['61–70', 'Większość Siedmiu Królestw']]) }
+            ]
+          },
+          { type: 'tip', text: 'Kilka rodów w drużynie (homerule — propozycja): zasady zakładają jeden wspólny ród. Jeśli gracze należą do różnych rodów, stwórzcie jeden ród główny, a pozostałe jako jego chorążych (patrz krok czwarty), albo każdy ród osobno — z premiami 1k6 tylko od jego graczy.' }
+        ]
+      },
+      {
+        num: 'Krok trzeci',
+        title: 'Historia rodu',
+        blocks: [
+          { type: 'p', text: 'Najpierw ustalcie, kiedy ród powstał — to określa liczbę wydarzeń w jego dziejach. Starsze rody mają bogatszą historię.' },
+          {
+            type: 'roll', configId: 'house-founding', title: 'Powstanie rodu (1k6)',
+            table: { caption: 'Tabela 6-3: Powstanie rodu', head: ['1k6', 'Wiek', 'Epoka', 'Wydarzenia'], rows: [['1', 'Starożytny', 'Era Herosów', '1k6+3'], ['2', 'Bardzo stary', 'Inwazja Andalów', '1k6+2'], ['3', 'Stary', 'Inwazja Rhoynarów', '1k6+1'], ['4', 'Uznany', 'Podbój Aegona', '1k6'], ['5', 'Niedawny', 'Bunt Blackfyre’ów', '1k6−1'], ['6', 'Nowy', 'Wojna Uzurpatora', '1k6−2']] }
+          },
+          {
+            type: 'rollgroup', title: 'Liczba wydarzeń historycznych', desc: 'Kliknij przycisk odpowiadający wiekowi rodu. Zawsze jest co najmniej jedno wydarzenie.',
+            buttons: [['Starożytny (1k6+3)', 3], ['Bardzo stary (1k6+2)', 2], ['Stary (1k6+1)', 1], ['Uznany (1k6)', 0], ['Niedawny (1k6−1)', -1], ['Nowy (1k6−2)', -2]].map(([label, b]) => ({ label, configId: 'house-evcount' + b }))
+          },
+          {
+            type: 'roll', configId: 'house-event', title: 'Wydarzenie historyczne (3k6)',
+            desc: 'Rzućcie tyle razy, ile wydarzeń wyszło, i zapiszcie je w kolejności. <strong>Pierwsze wydarzenie mówi, jak ród zdobył szlachectwo</strong>. Modyfikatory mogą obniżyć zasób do 0, ale nie niżej.',
+            table: {
+              caption: 'Tabela 6-4: Wydarzenia historyczne', head: ['3k6', 'Wydarzenie', 'Bog.', 'Lud.', 'Prawo', 'Siła', 'Warow.', 'Wpływy', 'Ziemie'],
+              rows: [
+                ['3', 'Zagłada', '−2k6', '−2k6', '−2k6', '−2k6', '−2k6', '−2k6', '−2k6'],
+                ['4', 'Klęska', '−1k6', '−1k6', '—', '−1k6', '−1k6', '−1k6', '−1k6'],
+                ['5', 'Katastrofa', '−1k6', '−1k6', '−1k6', '−1k6', '—', '—', '—'],
+                ['6', 'Szaleństwo', '+6−2k6', '+6−2k6', '+6−2k6', '+6−2k6', '+6−2k6', '+6−2k6', '+6−2k6'],
+                ['7', 'Najazd/Powstanie', '−1k6', '−1k6', '−2k6', '−1k6', '—', '—', '—'],
+                ['8', 'Skandal', '—', '—', '—', '−1k6', '—', '−1k6', '−1k6'],
+                ['9', 'Zdrada', '—', '—', '−1k6', '+1k6', '—', '−1k6', '—'],
+                ['10', 'Osłabienie', '−1k6', '—', '—', '−1k6', '—', '−1k6', '−1k6'],
+                ['11', 'Rozwój', 'dwa dowolne zasoby +1k6', '', '', '', '', '', ''],
+                ['12', 'Wzlot', '+1k6', '—', '—', '+1k6', '—', '+1k6', '+1k6'],
+                ['13', 'Łaska', '—', '—', '+1k6', '+1k6', '—', '+1k6', '+1k6'],
+                ['14', 'Zwycięstwo', '—', '—', '—', '+1k6', '+1k6', '+1k6', '—'],
+                ['15', 'Niegodziwiec', '—', '−1k6', '−1k6', '+1k6', '—', '+1k6', '—'],
+                ['16', 'Chwała', '—', '—', '+1k6', '+1k6', '+1k6', '+1k6', '—'],
+                ['17', 'Podbój', '+1k6', '+1k6', '−1k6', '—', '−1k6', '+1k6', '+1k6'],
+                ['18', 'Uśmiech losu', '+2k6', '+1k6', '+1k6', '+2k6', '+1k6', '+2k6', '+1k6']
+              ]
+            }
+          },
+          {
+            type: 'rollgroup', title: 'Rzuty na efekty wydarzenia', desc: 'Każdy modyfikator zasobu rzucany jest osobno (w podręczniku gracze dzielą się tymi rzutami).',
+            buttons: [{ label: 'Rzuć 1k6', configId: 'house-1k6' }, { label: 'Rzuć 2k6', configId: 'house-2k6' }, { label: 'Szaleństwo +6−2k6', configId: 'house-madness' }]
+          },
+          {
+            type: 'topics', items: [
+              { name: 'Opisy wydarzeń (co oznaczają i jako pierwsze wydarzenie)', paragraphs: [
+                '<strong>Zagłada</strong> — seria tragedii doprowadzająca ród niemal do wymarcia. Jako pierwsze: ród założyła lojalna służba z popiołów domu dawnych suwerenów albo pospólstwo, które przejęło zniszczone włości.',
+                '<strong>Klęska</strong> — ród przegrał wojnę lub konflikt. Jako pierwsze: został wchłonięty przez inną rodzinę.',
+                '<strong>Katastrofa</strong> — zaraza, pomór, susza. Jako pierwsze: ród zajął miejsce wymarłych lordów, np. jako pomniejsza gałąź.',
+                '<strong>Szaleństwo</strong> — obłąkany członek rodu, skutki zarówno złe, jak i dobre. Jako pierwsze: szlachectwo nadał szalony lord lub król.',
+                '<strong>Najazd/Powstanie</strong> — atak żelaznych ludzi, dzikich, wrogiego rodu albo bunt pospólstwa. Jako pierwsze: ród doszedł do władzy po takich zamieszkach.',
+                '<strong>Skandal</strong> — bękart, kazirodztwo, nieudany spisek. Jako pierwsze: ród powstał, by zatuszować przewinę.',
+                '<strong>Zdrada</strong> — ród padł ofiarą zdrady lub sam zdradził. Jako pierwsze: szlachectwo zdobyte niegodnie.',
+                '<strong>Osłabienie</strong> — złe małżeństwo, niepowodzenia w handlu, przegrane spory. Jako pierwsze: ród powstał z niefortunnego związku.',
+                '<strong>Rozwój</strong> — okres pokoju i dobrobytu. Jako pierwsze: ród powstał w czasie ekspansji swego lorda lub króla.',
+                '<strong>Wzlot</strong> — korzystne małżeństwo, zasługa dla suwerena, heroizm w bitwie. Jako pierwsze: wyniesienie z pospólstwa.',
+                '<strong>Łaska</strong> — przychylność króla, lorda lub Wiary; np. członek rodu w Gwardii Królewskiej. Jako pierwsze: szlachectwo od samego króla.',
+                '<strong>Zwycięstwo</strong> — istotna wygrana nad wrogami. Jako pierwsze: zwycięstwo tak znaczące, że dało szlachectwo.',
+                '<strong>Niegodziwiec</strong> — okrutny członek rodu, którego imię wciąż budzi grozę. Jako pierwsze: szlachectwo zdobyte podłością, np. zabiciem rywala.',
+                '<strong>Chwała</strong> — sławny przodek i jego czyny. Jako pierwsze: założyciel otrzymał szlachectwo w nagrodę za wyjątkowe dokonania.',
+                '<strong>Podbój</strong> — ród pokonał wroga i zagarnął jego ziemie, ale stracił autorytet wśród poddanych. Jako pierwsze: założyciel pokonał innego lorda lub rycerza.',
+                '<strong>Uśmiech losu</strong> — nagłe powodzenie: małżeństwo, dar króla, skarb na ziemiach. Jako pierwsze: założyciel zdobył ziemie, wygrywając turniej.'
+              ] }
+            ]
+          },
+          { type: 'note', text: 'W przykładach w podręczniku numery wydarzeń nie zgadzają się z tabelą (np. „14: Skandal”). Obowiązuje Tabela 6-4.' },
+          { type: 'tip', text: 'Pierwsze wydarzenie zwykle podsuwa herb i dewizę. Wymyślcie wspólnie konkret: kto, kiedy i przeciw komu — to gotowy materiał na wątki kampanii.' }
+        ]
+      },
+      {
+        num: 'Krok czwarty',
+        title: 'Środki',
+        blocks: [
+          { type: 'p', text: 'Środki to konkretne rzeczy, w które „zamieniacie” zasoby: zamki, wojsko, maester, domeny ziemi. Przypisanie zasobu do środka go nie zmniejsza — ale jeśli zasób później spadnie albo obiekt zostanie zniszczony, środek przepada. Nie trzeba wydawać wszystkiego od razu; zapas przydaje się w trakcie gry.' },
+          { type: 'note', text: 'Podczas tworzenia rodu środki działają od razu. Później każda inwestycja wymaga odczekania podanego czasu (w miesiącach).' },
+          {
+            type: 'topics', items: [
+              { name: 'Ziemie — domeny (zacznijcie od nich)', paragraphs: ['Każda inwestycja Ziem to <strong>domena</strong> o powierzchni ok. 15 km². Domena ma jeden krajobraz i dowolną liczbę elementów charakterystycznych; koszty się sumują. Bez domeny włości to tylko okolica głównej twierdzy. Każda domena może mieć do dwóch inwestycji Bogactwa.', 'Przykład: równina (5) + rzadki las (+3) + wybrzeże (+3) + wieś (+10) = 21.'], table: { caption: 'Tabele 6-6 i 6-7: Koszty', head: ['Element', 'Koszt', 'Przykład'], rows: [['Krajobraz: Bagna', '3', 'Przesmyk'], ['Krajobraz: Równiny', '5', 'Reach'], ['Krajobraz: Wzgórza', '7', 'Strumienisko'], ['Krajobraz: Góry', '9', 'Księżycowe Góry'], ['Droga', '+5', 'Nadmorski Trakt'], ['Las rzadki / gęsty', '+3 / +5', 'Sunkenwood / Wilczy Las'], ['Łąka', '+1', 'większość Reach'], ['Ruiny', '+3', 'Stare Kamienie'], ['Wybrzeże', '+3', 'Kamienny Brzeg'], ['Wyspa', '+10', 'Niedźwiedzia Wyspa'], ['Strumień / Rzeka', '+1 / +3', 'Dorzecze / Kamienny Nurt'], ['Staw / Jezioro', '+5 / +7', 'Przesmyk / Długie Jezioro'], ['Wieś / Miasteczko', '+10 / +20', 'Zimowe Miasto / Mole’s Town'], ['Duże miasteczko / Małe miasto', '+30 / +40', 'Gulltown / Lannisport'], ['Duże miasto', '+50', 'Królewska Przystań']] } },
+              { name: 'Krajobrazy dostępne w krainach', paragraphs: [], table: { caption: '', head: ['Kraina', 'Krajobrazy'], rows: [['Dorne', 'Góry, Równiny, Wzgórza'], ['Dorzecze', 'Bagna, Równiny, Wzgórza'], ['Krainy Burzy', 'Bagna, Góry, Równiny, Wzgórza'], ['Krainy Zachodu', 'Góry, Równiny, Wzgórza'], ['Królewska Przystań', 'Równiny'], ['Księżycowe Góry', 'Góry, Wzgórza'], ['Północ', 'Bagna, Góry, Równiny, Wzgórza'], ['Reach', 'Równiny'], ['Smocza Skała', 'Bagna, Równiny, Wzgórza'], ['Żelazne Wyspy', 'Równiny, Wzgórza']] } },
+              { name: 'Warowność — fortyfikacje', paragraphs: ['Wymagają przynajmniej jednej domeny Ziem. Dają premię do Obrony oddziałów broniących włości.'], table: { caption: '', head: ['Fortyfikacja', 'Koszt', 'Obrona', 'Czas budowy'], rows: [['Wieża', '10', '+3', '36+10k6 mies.'], ['Twierdza', '20', '+4', '60+10k6 mies.'], ['Mały zamek', '30', '+6', '72+10k6 mies.'], ['Zamek', '40', '+8', '96+10k6 mies.'], ['Wielki zamek', '50', '+12', '144+10k6 mies.']] } },
+              { name: 'Wpływy — dziedzice i limit Statusu', paragraphs: ['Wpływy kupują dziedziców o znaczącym Statusie (postacie graczy też mogą nimi być). Minimalny Status dziedzica to 3; Status 2 nie wymaga Wpływów.', '<strong>Koszt dziedziców:</strong> pierworodny syn (w Dorne córka) — 20 Wpływów, Status do maks. −1; drugi syn lub pierworodna córka — 10, do maks. −2; kolejne dzieci (bez bękartów) — 5, do maks. −3.', 'Niewydane Wpływy można zużyć później: 5 punktów = +1k6 do rzutu na losy rodu, a bohater może wydać 2 punkty na +1 kość specjalną w teście intrygi. Spadek Wpływów obniża limit Statusu.'], table: { caption: 'Tabela 6-5: Wpływy i Status', head: ['Wpływy', 'Maksymalny Status'], rows: [['0–10', '2'], ['11–20', '3'], ['21–40', '4'], ['41–50', '5'], ['51–60', '6'], ['61–70', '7'], ['71+', '8']] } },
+              { name: 'Siła zbrojna — chorągwie i oddziały', paragraphs: ['<strong>Chorągwie</strong> (rody chorążych): 20 za pierwszy, 10 za drugi, 5 za każdy kolejny. Są przyjazne na start, dają +1 kość testową do testów Statusu przy losach rodu, ale trzeba je wspierać. Tworzy się je jak własny ród, ale: ta sama kraina, zasoby z 5k6 zamiast 7k6, Wpływy nie wyższe niż suwerena, powstanie o kategorię młodsze.', '<strong>Oddziały</strong>: 100 ludzi, 20 jeźdźców lub 5 okrętów. Koszt = wyszkolenie + rodzaj. Najemnicy dodatkowo zmniejszają Bogactwo (−1/−3/−6/−9 wg wyszkolenia), pospolite ruszenie zmniejsza Ludność o −2, okręty wymagają domeny z wodą.'], table: { caption: 'Wyszkolenie i rodzaje (Tabela 6-8)', head: ['Pozycja', 'Koszt', 'Dyscyplina'], rows: [['Początkujący', '1', 'Wymagający (9)'], ['Przeszkoleni', '3', 'Codzienny (6)'], ['Weterani', '5', 'Prosty (3)'], ['Elitarni', '7', 'Automatyczny (0)'], ['Pospolite ruszenie', '+0', '+6'], ['Najemnicy / Przestępcy', '+1', '+3 / +6'], ['Budowniczowie / Partyzanci / Wsparcie / Zwiadowcy', '+2', '+3'], ['Garnizon / Łucznicy / Łupieżcy', '+3', '−3 lub +3 / +3 / +3'], ['Piechota / Marynarze / Specjaliści / Zeloci', '+4', '+0'], ['Kawaleria', '+5', '−3'], ['Gwardia przyboczna', '+6', '−6'], ['Okręty', '+7', '+0']] } },
+              { name: 'Bogactwo — inwestycje', paragraphs: ['Bogactwo można zainwestować albo zachować na później.'], table: { caption: '', head: ['Środek', 'Koszt', 'Wymagania', 'Efekt'], rows: [['Boży gaj', '5', 'Północ', 'Losy rodu +2k6−6'], ['Maester', '10', 'Wpływy 20+', 'Losy rodu +3, maester na dworze'], ['Kopalnia', '10', 'Góry lub wzgórza', 'Losy rodu +5'], ['Port', '10', 'Wybrzeże', 'Losy rodu +5; z targiem więcej Bogactwa'], ['Targ', '10', 'Miasteczko lub większe', '+1 Bogactwa, gdy losy je zwiększają'], ['Mistrz rzemiosła', '10', 'Twierdza lub lepsza', 'Broń jak z zamkowej kuźni albo +1 do Obrony fortyfikacji'], ['Cech', '15', 'Miasteczko lub większe', '10% zniżki dla dworu na własnych ziemiach'], ['Sept', '15', 'Twierdza lub miasteczko', 'Losy rodu +3, septon na dworze']] } },
+              { name: 'Prawo i Ludność — bez inwestycji', paragraphs: ['Te zasoby nie mają środków. Modyfikują comiesięczny rzut na losy rodu.'], table: { caption: '', head: ['Wartość', 'Prawo', 'Ludność'], rows: [['0', '−20', '−10'], ['1–10', '−10', '−5'], ['11–20', '−5', '+0'], ['21–30', '−2', '+1'], ['31–40', '−1', '+3'], ['41–50', '+0', '+1'], ['51–60', '+1', '+0'], ['61–70', '+2', '−5'], ['71+', '+5', '−10']] } }
+            ]
+          }
+        ]
+      },
+      {
+        num: 'Krok piąty',
+        title: 'Dewiza i herb',
+        blocks: [
+          { type: 'p', text: 'Dewiza i herb nie mają wpływu na mechanikę, ale spajają drużynę. Dewiza wyraża wartości rodu albo nawiązuje do wydarzenia, które go ukształtowało (np. „Prawda zwycięża”). Herby z powieści są zajęte — wymyślcie własny.' },
+          { type: 'warning', title: 'Zasada heraldyki', text: 'Nie łączy się koloru z kolorem ani metalu z metalem (np. czerwony skos na zielonym polu — nie; złoty skos na zielonym — tak). Futra można łączyć dowolnie.' },
+          { type: 'rollgroup', title: 'Barwy (Tabela 6-9)', desc: 'Wybierzcie albo wylosujcie jeden kolor, jeden metal i ewentualnie futro.', buttons: [{ label: 'Kolor (2k6)', configId: 'herb-color' }, { label: 'Metal (1k6)', configId: 'herb-metal' }, { label: 'Futro (3k6)', configId: 'herb-fur' }] },
+          { type: 'roll', configId: 'herb-division', title: 'Podział tarczy (7k6)', desc: 'Najczęstszy wynik to tarcza jednolita (22–28).' },
+          { type: 'roll', configId: 'herb-charge', title: 'Rodzaj godła (3k6)', desc: 'Godło to najważniejsza część herbu. Zależnie od wyniku rzućcie na jedną z tabel poniżej; zwierzęta, figury i przedmioty wybierzcie z tabel 6-14, 6-15 i 6-17 w podręczniku (s. 117–118).' },
+          { type: 'rollgroup', title: 'Szczegóły godła', buttons: [{ label: 'Linia heraldyczna (2k6)', configId: 'herb-line' }, { label: 'Roślina (2k6)', configId: 'herb-plant' }, { label: 'Deseń (2k6)', configId: 'herb-pattern' }] },
+          { type: 'note', text: 'Zwierzęta w godłach zwrócone są zwykle w prawo. Wybierzcie postawę: drzemiący, kroczący, rozpięty (ptaki), siedzący, skaczący, stojący, wspięty, zwrócony frontem, w przód lub w tył.' }
+        ]
+      },
+      {
+        num: 'Krok szósty',
+        title: 'Dwór',
+        blocks: [
+          { type: 'p', text: 'Opiszcie najważniejsze osoby na dworze: lorda, lady, dziedziców i dworzan. Statystyki nie są potrzebne — liczą się imiona, relacje i przeszłość. Część z nich to postacie graczy, resztę prowadzi Narrator.' },
+          { type: 'topics', items: [
+            { name: 'Lord (lub lady rodu)', paragraphs: ['W jakim jest wieku? Czy walczył w Wojnie Dziewięciogroszowych Królów, Wojnie Uzurpatora lub Buncie Greyjoyów — i po której stronie? Jakie ma relacje z suwerenem i z własnym ojcem? Wrogowie, rywale, potężni sojusznicy? Bękarty? Chwile hańby i chwały? Jak jest postrzegany, jak wygląda, jakie ma ambicje, manierę, cnotę i słabość?'] },
+            { name: 'Lady', paragraphs: ['Czy żyje? Ile ma lat? Z jakiego rodu pochodzi i czy ma rodzeństwo? Jakie ma relacje z krewnymi? Chwile hańby i chwały? Jak jest postrzegana, jak wygląda, jakie ma ambicje, manierę, cnotę i słabość?'] },
+            { name: 'Dziedzice', paragraphs: ['Każdy dziedzic opłacony Wpływami musi zostać opisany. Czy żyje? Którym jest dzieckiem? Ile ma lat? Chwile hańby i chwały? Wygląd, ambicje, maniera, cnota i słabość?'] },
+            { name: 'Dworzanie i służba', paragraphs: ['Kasztelan (obrona dworu pod nieobecność lorda), koniuszy, łowczy, psiarz, mistrz miecza (gdy ród ma garnizon), maester (gdy w niego zainwestowano), septon (gdy jest sept), zarządca (finanse — często maester), rycerze wasalni oraz służba: kowale, heroldzi, paziowie, giermkowie, wychowankowie.'] }
+          ] },
+          { type: 'tip', text: 'Po opisaniu dworu każdy gracz tworzy swojego bohatera. Kto chce grać członkiem rodziny, musi zainwestować sporo doświadczenia w Status — w granicach limitu z Wpływów.' }
+        ]
+      },
+      {
+        num: 'Na koniec',
+        title: 'Ród w trakcie gry: chwała i majątek',
+        blocks: [
+          { type: 'p', text: 'Ród zmienia się z każdą przygodą. Za wielkie czyny drużyna dostaje nagrody, które mogą trafić do rodu:' },
+          { type: 'list', items: [
+            '<strong>Punkty chwały</strong> — przyznawane całej drużynie wspólnie. Każdy punkt można wydać na <strong>+1 kość specjalną</strong> w dowolnym teście (może przekroczyć normalny limit) albo przekazać rodowi: <strong>+1 do wybranego zasobu</strong>.',
+            '<strong>Majątek</strong> — każde 200 złotych smoków przekazane rodowi to <strong>+1 Bogactwa</strong>.',
+            '<strong>Losy rodu</strong> — raz na 1–3 miesiące czasu gry zarządca wykonuje test Statusu na Tabelę 6-18, a modyfikatory ze środków, Prawa i Ludności zmieniają wynik. Zamiast rzutu można dodać +1 do dowolnego zasobu.',
+            '<strong>Akcja rodu</strong> — raz w miesiącu lord może podjąć jedną akcję rodu (Księga Zasad, s. 122 i dalej).'
+          ] }
+        ]
+      }
+    ];
+
+    function regionSelectHtml() {
+      return `
+        <label class="roll-input-label rounded border border-amber-900/30 bg-amber-50/60 px-3.5 py-2.5">
+          <span class="font-display text-xs font-bold uppercase tracking-wider text-red-950">Kraina rodu:</span>
+          <select id="house-region-select" class="roll-input" style="width:auto;text-align:left">
+            <option value="">— wybierz —</option>
+            ${Object.keys(HOUSE_REGION_MODS).map((r) => `<option value="${r}">${r}</option>`).join('')}
+          </select>
+        </label>`;
+    }
+
+    function openHouseGuide() {
+      openGuide(HOUSE_STEPS, 'STRESZCZENIE TWORZENIA RODU', 'Tworzenie rodu — krok po kroku');
+    }
+
+    function openGuide(steps, kicker, title) {
+      const k = document.getElementById('creation-modal-kicker');
+      const t = document.getElementById('creation-modal-title');
+      if (k) k.textContent = kicker;
+      if (t) t.textContent = title;
       const content = document.getElementById('creation-modal-content');
-      content.innerHTML = creationStepperHtml() + CREATION_STEPS.map((s, i) => `
+      content.innerHTML = creationStepperHtml(steps) + steps.map((s, i) => `
         <div id="creation-step-${i}" class="rule-step space-y-3 scroll-mt-4">
           <div>
-            <div class="font-display text-xs font-bold tracking-[0.18em] text-red-900">${s.num.toUpperCase()} <span class="text-stone-500">(${i + 1}/${CREATION_STEPS.length})</span></div>
+            <div class="font-display text-xs font-bold tracking-[0.18em] text-red-900">${s.num.toUpperCase()} <span class="text-stone-500">(${i + 1}/${steps.length})</span></div>
             <h3 class="mt-0.5 font-display text-lg font-bold text-stone-950 sm:text-xl">${s.title}</h3>
           </div>
           ${s.blocks.map((b) => creationBlockHtml(b)).join('')}
@@ -11244,8 +11580,13 @@
       const modal = document.getElementById('creation-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      modal.firstElementChild && (modal.firstElementChild.scrollTop = 0);
       showDiceTower(true);
       renderDiceLog();
+    }
+
+    function openCreationGuide() {
+      openGuide(CREATION_STEPS, 'STRESZCZENIE TWORZENIA BOHATERA', 'Tworzenie postaci — krok po kroku');
     }
 
     function closeCreationGuide() {
