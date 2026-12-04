@@ -1687,6 +1687,17 @@
         </p>
       </div>
 
+      <div id="player-houses-wrap" class="space-y-4" hidden>
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <div class="font-display text-xs font-bold tracking-[0.2em] text-amber-400">NASZA KAMPANIA</div>
+            <h2 class="font-display text-xl font-bold tracking-wide text-amber-100 sm:text-2xl">RODY GRACZY</h2>
+          </div>
+          <p class="font-serif text-sm italic text-stone-400">Zawsze widoczne — niezależnie od wyszukiwania i filtrów.</p>
+        </div>
+        <div id="player-houses-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"></div>
+      </div>
+
       <div id="house-history-spotlight"></div>
 
       <div class="flex flex-wrap items-center gap-3 border-t border-amber-500/20 pt-6">
@@ -3254,6 +3265,21 @@
     "description": "Ród Corbrayów ma swoją siedzibę w zamku zwanym Heart’s Home, znajdującym się u ujścia najdalej wysuniętej na południe rzeki w Snakewood, gdzie wpada ona do Wąskiego Morza. Heart’s Home leży w dół rzeki od Mocnej Pieśni i na wschód od Orlego Gniazda. Z obecnym lordem Heart’s Home, Lyonnelem Corbrayem, mieszkają jego młodsi bracia: ser Lyn, osławiony właściciel valyriańskiego miecza Smętna Dama, oraz najmłodszy z nich ser Lucas. Corbrayowie są starym, choć podupadłym rodem. Łączą ich więzy krwi z rodem Starków — poprzez córkę z rodu Royce’ów, która weszła do ich rodziny za sprawą małżeństwa, a jej matka była Starkiem. Podczas Wojny Uzurpatora ród Corbrayów walczył przeciwko lordowi Jonowi, później dołączył jednak do jego najzagorzalszych sojuszników."
   },
   {
+    "name": "Cormacków",
+    "player": true,
+    "size": "Małe",
+    "region": "Dolina Arrynów",
+    "seat": "Kamienica w Gulltown",
+    "lands": "Brak",
+    "description": "Ród Cormacków to rycerska rodzina aptekarzy z Gulltown. Ponad sto lat temu ich przodek uratował swoimi naparami rodzinę lorda w czasie gorączki i w nagrodę otrzymał tytuł rycerski, herb i kamienicę. Cormackowie nie mają ziem ani zbrojnych — ich pozycja opiera się na sławie medyków i aptece prowadzonej z pokolenia na pokolenie.",
+    "history": "Szlachectwo nadane za zasługi nie dało Cormackom ani ziemi, ani wojska, więc każde pokolenie musiało walczyć o utrzymanie swojej pozycji wśród starszych i potężniejszych rodów Doliny. Ich apteka w Gulltown obsługuje mieszczan, kupców i szlachtę, a także załogi statków zawijających do portu. Na mieście szepcze się jednak, że Cormackowie wiedzą o swoich pacjentach więcej, niż powinni.",
+    "chroniclePoints": [
+      "Uratowanie rodziny lorda podczas gorączki i nadanie szlachectwa (ponad sto lat temu).",
+      "Pokolenia walki o utrzymanie pozycji bez ziem i armii.",
+      "Dziś szanowani aptekarze z Gulltown, wokół których krążą niepokojące plotki."
+    ]
+  },
+  {
     "name": "Donnigerów",
     "size": "Małe",
     "region": "Dolina Arrynów",
@@ -4700,6 +4726,9 @@
   }
 ];
     const HOUSES = HOUSES_GREAT.map((h) => ({ size: 'Wielkie', ...h })).concat(HOUSES_MINOR);
+    // Kolejność wyświetlania rodów wg znaczenia (od najważniejszych)
+    const HOUSE_SIZE_ORDER = ['Wielkie', 'Duże', 'Małe', 'Właściciele ziemscy', 'Klan', 'Błędni rycerze', 'Wymarły'];
+    const houseSizeRank = (h) => { const r = HOUSE_SIZE_ORDER.indexOf(h.size); return r < 0 ? HOUSE_SIZE_ORDER.length : r; };
 
     const CHARACTERS = [
       {
@@ -4927,7 +4956,7 @@
     
     const VALID_TABS = ['home', 'intro', 'characters', 'houses', 'laws', 'map', 'rules'];
 
-    let selectedHouseName = 'Arryn';
+    let selectedHouseName = (HOUSES.find((h) => h.player) || { name: 'Arryn' }).name; // domyślnie pierwszy ród graczy
 
     function getInitialTab() {
       const hashTab = window.location.hash.replace(/^#/, '').trim();
@@ -11702,7 +11731,7 @@
             <div class="flex flex-col justify-between gap-3 border-b border-amber-900/25 pb-4 md:flex-row md:items-center">
               <div>
                 <div class="font-display text-xs font-bold tracking-[0.2em] text-red-900">
-                  KRONIKA RODU • ${house.region.toUpperCase()} • ZNACZENIE: ${house.size.toUpperCase()}
+                  KRONIKA RODU${house.player ? ' • RÓD GRACZY' : ''} • ${house.region.toUpperCase()} • ZNACZENIE: ${house.size.toUpperCase()}
                 </div>
                 <h2 class="mt-1 font-display text-2xl font-bold text-stone-950 sm:text-3xl">
                   Ród ${house.name}
@@ -11749,57 +11778,26 @@
       });
     }
 
-    function renderHouses() {
-      const grid = document.getElementById('houses-grid');
-      if (!grid) return;
-
-      populateHouseRegionFilter();
-
-      const query = (document.getElementById('house-search')?.value || '').trim().toLowerCase();
-      const sizeFilter = document.getElementById('house-size-filter')?.value || 'ALL';
-      const regionFilter = document.getElementById('house-region-filter')?.value || 'ALL';
-
-      const filtered = HOUSES.filter((h) => {
-        const haystack = [h.name, h.region, h.seat, h.lands, h.sigil, h.description]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-        return (
-          (!query || haystack.includes(query)) &&
-          (sizeFilter === 'ALL' || h.size === sizeFilter) &&
-          (regionFilter === 'ALL' || h.region === regionFilter)
-        );
-      });
-
-      const countEl = document.getElementById('house-count');
-      if (countEl) countEl.textContent = `Wyświetlono rodów: ${filtered.length} z ${HOUSES.length}`;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full rounded-lg border border-amber-500/25 bg-stone-950/75 p-8 text-center">
-            <p class="font-serif text-lg italic text-stone-400">Żaden ród nie spełnia wybranych kryteriów.</p>
-          </div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered
-        .map((h) => {
-          const isSelected = h.name === selectedHouseName;
-          const idx = HOUSES.indexOf(h);
-          return `
+    function houseCardHtml(h) {
+      const isSelected = h.name === selectedHouseName;
+      const idx = HOUSES.indexOf(h);
+      const ring = isSelected ? 'ring-2 ring-red-900/65' : (h.player ? 'ring-2 ring-amber-500/80' : '');
+      return `
           <article
             onclick="selectHouseByIndex(${idx})"
-            class="parchment-card relative flex cursor-pointer flex-col justify-between rounded-lg p-6 transition hover:-translate-y-1 ${
-              isSelected ? 'ring-2 ring-red-900/65' : ''
-            }"
+            class="parchment-card relative flex cursor-pointer flex-col justify-between rounded-lg p-6 transition hover:-translate-y-1 ${ring}"
+            ${h.player ? 'style="box-shadow:0 0 0 2px rgba(245,158,11,.75), 0 10px 28px rgba(0,0,0,.45)"' : ''}
           >
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2 border-b border-amber-900/20 pb-2">
                 <span class="font-display text-xs font-bold tracking-[0.18em] text-red-900">
                   ${h.region.toUpperCase()}
                 </span>
-                <span class="rounded border border-amber-900/30 bg-amber-950/10 px-2 py-0.5 font-display text-[11px] font-bold tracking-wider text-stone-800">
-                  ${h.size.toUpperCase()}
+                <span class="flex items-center gap-1.5">
+                  ${h.player ? '<span class="rounded border border-red-900/60 bg-red-900 px-2 py-0.5 font-display text-[11px] font-bold tracking-wider text-amber-50">RÓD GRACZY</span>' : ''}
+                  <span class="rounded border border-amber-900/30 bg-amber-950/10 px-2 py-0.5 font-display text-[11px] font-bold tracking-wider text-stone-800">
+                    ${h.size.toUpperCase()}
+                  </span>
                 </span>
               </div>
 
@@ -11821,9 +11819,55 @@
               <span>↑</span>
             </div>
           </article>`;
-        })
-        .join('');
     }
+
+    function renderHouses() {
+      const grid = document.getElementById('houses-grid');
+      if (!grid) return;
+
+      populateHouseRegionFilter();
+
+      // Rody graczy — zawsze na samej górze, niezależnie od filtrów
+      const playerHouses = HOUSES.filter((h) => h.player);
+      const pWrap = document.getElementById('player-houses-wrap');
+      const pGrid = document.getElementById('player-houses-grid');
+      if (pWrap && pGrid) {
+        pWrap.hidden = playerHouses.length === 0;
+        pGrid.innerHTML = playerHouses.map(houseCardHtml).join('');
+      }
+
+      const query = (document.getElementById('house-search')?.value || '').trim().toLowerCase();
+      const sizeFilter = document.getElementById('house-size-filter')?.value || 'ALL';
+      const regionFilter = document.getElementById('house-region-filter')?.value || 'ALL';
+
+      const filtered = HOUSES.filter((h) => {
+        if (h.player) return false;
+        const haystack = [h.name, h.region, h.seat, h.lands, h.sigil, h.description]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return (
+          (!query || haystack.includes(query)) &&
+          (sizeFilter === 'ALL' || h.size === sizeFilter) &&
+          (regionFilter === 'ALL' || h.region === regionFilter)
+        );
+      }).sort((x, y) => houseSizeRank(x) - houseSizeRank(y)); // stabilne: w obrębie znaczenia zostaje kolejność regionów
+
+      const countEl = document.getElementById('house-count');
+      const otherTotal = HOUSES.length - playerHouses.length;
+      if (countEl) countEl.textContent = `Wyświetlono rodów: ${filtered.length} z ${otherTotal}` + (playerHouses.length ? ` (+ rody graczy: ${playerHouses.length})` : '');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-lg border border-amber-500/25 bg-stone-950/75 p-8 text-center">
+            <p class="font-serif text-lg italic text-stone-400">Żaden ród nie spełnia wybranych kryteriów.${playerHouses.some((h) => [h.name, h.region, h.seat, h.lands, h.sigil, h.description].filter(Boolean).join(' ').toLowerCase().includes(query) && query) ? ' Szukany ród graczy jest na samej górze strony.' : ''}</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(houseCardHtml).join('');
+    }
+
 
     /* ===== Zwyczaje i Prawa oraz Religia ===== */
     const acc = (groups) => groups.map((g, i) => `
