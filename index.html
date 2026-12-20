@@ -820,6 +820,18 @@
     .roster-card.house-theme-celtigar .roster-avatar { border-color: rgba(240, 160, 160, 0.8); background: linear-gradient(180deg, #a51c24 0%, #4a080d 100%); color: #fff0ee; }
     .roster-card.house-theme-celtigar .roster-house { border-color: rgba(240, 160, 160, 0.45); color: #f2b8b4; }
 
+    .char-group-head {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 1rem;
+      border-bottom: 1px solid rgba(184, 138, 68, 0.3);
+      padding-bottom: 0.5rem;
+      margin-top: 0.75rem;
+    }
+    .char-group-head:first-child { margin-top: 0; }
+
     .home-journal-link {
       display: flex;
       flex-direction: column;
@@ -5374,6 +5386,36 @@
         used.map((h) => `<option value="${h}">Ród ${h}</option>`).join('');
     }
 
+    // Kolejność w zakładce Postacie: gracze, potem możni Westeros wg znaczenia w 298 r.,
+    // potem otoczenie rodów graczy, na końcu zmarli. Nowe postacie spoza listy trafiają do „Pozostałych”.
+    const CHARACTER_GROUPS = [
+      { key: 'players', label: 'Postacie graczy', note: 'Bohaterowie przy Waszym stole', ids: ['artys-cormack', 'dorian-cormack', 'daemon-celtigar'] },
+      { key: 'realm', label: 'Możni Siedmiu Królestw', note: 'Korona, Namiestnik i wielkie rody — od najważniejszych', ids: [
+        'robert-baratheon', 'cersei-lannister', 'jon-arryn', 'eddard-stark', 'tywin-lannister', 'stannis-baratheon', 'jaime-lannister',
+        'catelyn-stark', 'hoster-tully', 'mace-tyrell', 'olenna-tyrell', 'doran-martell', 'balon-greyjoy',
+        'tyrion-lannister', 'oberyn-martell', 'edmure-tully', 'asha-greyjoy', 'jon-snow', 'viserys-targaryen'
+      ] },
+      { key: 'campaign', label: 'Otoczenie rodów graczy', note: 'Suwerenowie, rodzina i domownicy Cormacków i Celtigarów', ids: [
+        'gerold-grafton', 'ardrian-celtigar', 'lucan-cormack', 'mirelle-cormack', 'corwin-cormack', 'alys-marlow', 'edwyn-marlow',
+        'rhea-cormack', 'meredyth-cormack', 'stary-harl', 'nyra-stone', 'perrin-blizniak'
+      ] },
+      { key: 'other', label: 'Pozostałe postacie', note: '', ids: [] },
+      { key: 'past', label: 'Kroniki dawne', note: 'Ci, którzy odeszli, ale wciąż kształtują swoje rody', ids: [
+        'aegon-conqueror', 'shay-cormack', 'dorian-i-cormack', 'perianne-cormack', 'willem-cormack'
+      ] }
+    ];
+    function characterGroupKey(c) {
+      const g = CHARACTER_GROUPS.find((x) => x.ids.includes(c.id));
+      if (g) return g.key;
+      return c.player ? 'players' : 'other';
+    }
+    function characterOrderRank(c) {
+      const gi = CHARACTER_GROUPS.findIndex((x) => x.key === characterGroupKey(c));
+      const g = CHARACTER_GROUPS[gi];
+      const ii = g.ids.indexOf(c.id);
+      return gi * 1000 + (ii < 0 ? 999 : ii);
+    }
+
     function renderCharacters() {
       const grid = document.getElementById('characters-grid');
       if (!grid) return;
@@ -5391,7 +5433,7 @@
         const matchesHouse = houseFilter === 'ALL' || c.house === houseFilter;
         const matchesType = typeFilter === 'ALL' || c.type === typeFilter;
         return matchesQuery && matchesHouse && matchesType;
-      }).sort((a, b) => (b.player ? 1 : 0) - (a.player ? 1 : 0));
+      }).sort((a, b) => characterOrderRank(a) - characterOrderRank(b));
 
       if (filtered.length === 0) {
         grid.innerHTML = `
@@ -5404,9 +5446,7 @@
         return;
       }
 
-      grid.innerHTML = filtered
-        .map(
-          (c) => `
+      const cardHtml = (c) => `
           <article
             onclick="openCharacterModal('${c.id}')"
             class="parchment-card group relative flex cursor-pointer flex-col justify-between rounded-lg p-6 transition hover:-translate-y-1 ${houseThemeClass(c.house)}"
@@ -5441,8 +5481,24 @@
               <span>KARTA →</span>
             </div>
           </article>
-        `
-        )
+        `;
+      let lastGroup = null;
+      grid.innerHTML = filtered
+        .map((c) => {
+          const key = characterGroupKey(c);
+          let head = '';
+          if (key !== lastGroup) {
+            lastGroup = key;
+            const g = CHARACTER_GROUPS.find((x) => x.key === key);
+            const count = filtered.filter((x) => characterGroupKey(x) === key).length;
+            head = `
+          <div class="char-group-head col-span-full">
+            <h3 class="font-display text-sm font-bold tracking-[0.2em] text-amber-200">${g.label.toUpperCase()} <span class="text-stone-500">· ${count}</span></h3>
+            ${g.note ? `<p class="font-serif text-sm italic text-stone-400">${g.note}</p>` : ''}
+          </div>`;
+          }
+          return head + cardHtml(c);
+        })
         .join('');
     }
 
