@@ -730,6 +730,120 @@
   </style>
 
   <meta name="theme-color" content="#0a0908" />
+
+  <style id="house-themes">
+    /* Barwy rodów graczy. Kolory Cormacków wzięte z herbu: fiolet naparstnicy na srebrze. */
+    .house-theme-cormack {
+      --house-accent: #5b2a7a;
+      --house-accent-deep: #2a0f3f;
+      --house-accent-ink: #4a1f66;
+      --house-accent-soft: #c7a5db;
+      --house-silver: #e4e6ec;
+    }
+    .parchment-card.house-theme-cormack {
+      background:
+        radial-gradient(circle at top left, rgba(250, 248, 255, 0.75), transparent 55%),
+        linear-gradient(155deg, #f1eef4 0%, #e2dde8 62%, #cdc4d8 100%);
+      border-color: rgba(91, 42, 122, 0.55);
+      box-shadow:
+        0 0 0 2px rgba(155, 104, 190, 0.85),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+        inset 0 0 28px rgba(91, 42, 122, 0.14),
+        0 10px 28px rgba(0, 0, 0, 0.45) !important;
+    }
+    .parchment-card.house-theme-cormack::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 4px;
+      border-radius: 0.5rem 0.5rem 0 0;
+      background: linear-gradient(90deg, var(--house-accent-deep), var(--house-accent), var(--house-accent-deep));
+      pointer-events: none;
+    }
+    .house-theme-cormack .hc-accent { color: var(--house-accent-ink) !important; }
+    .house-theme-cormack .hc-player {
+      background: var(--house-accent) !important;
+      border-color: var(--house-accent-deep) !important;
+      color: #f6effb !important;
+    }
+    .house-theme-cormack .hc-house {
+      color: var(--house-accent-ink) !important;
+      border-color: rgba(91, 42, 122, 0.35) !important;
+      background: rgba(91, 42, 122, 0.08) !important;
+    }
+    .house-theme-cormack .hc-line { border-color: rgba(91, 42, 122, 0.25) !important; }
+    .house-theme-cormack.group:hover .hc-name { color: var(--house-accent) !important; }
+    .house-theme-cormack.ring-red-900\/65 { --tw-ring-color: rgba(91, 42, 122, 0.75) !important; }
+
+    .roster-card.house-theme-cormack {
+      border-color: rgba(167, 118, 201, 0.55);
+      background: linear-gradient(180deg, rgba(42, 15, 63, 0.75) 0%, rgba(20, 10, 28, 0.8) 100%);
+    }
+    .roster-card.house-theme-cormack .roster-avatar {
+      border-color: rgba(199, 165, 219, 0.8);
+      background: linear-gradient(180deg, #5b2a7a 0%, #2a0f3f 100%);
+      color: #f1e4fa;
+    }
+    .roster-card.house-theme-cormack .roster-house {
+      border-color: rgba(199, 165, 219, 0.45);
+      color: #d9bfe9;
+    }
+
+    /* Celtigarowie: czerwone kraby na białym polu */
+    .parchment-card.house-theme-celtigar {
+      background:
+        radial-gradient(circle at top left, rgba(255, 253, 250, 0.8), transparent 55%),
+        linear-gradient(155deg, #f6f1ec 0%, #ebe1d9 62%, #dacbc0 100%);
+      border-color: rgba(140, 22, 30, 0.55);
+      box-shadow:
+        0 0 0 2px rgba(196, 48, 56, 0.85),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+        inset 0 0 28px rgba(140, 22, 30, 0.12),
+        0 10px 28px rgba(0, 0, 0, 0.45) !important;
+    }
+    .parchment-card.house-theme-celtigar::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 4px;
+      border-radius: 0.5rem 0.5rem 0 0;
+      background: linear-gradient(90deg, #4a080d, #b3202a, #4a080d);
+      pointer-events: none;
+    }
+    .house-theme-celtigar .hc-accent { color: #7c1219 !important; }
+    .house-theme-celtigar .hc-player { background: #a51c24 !important; border-color: #4a080d !important; color: #fff5f2 !important; }
+    .house-theme-celtigar .hc-house { color: #7c1219 !important; border-color: rgba(140, 22, 30, 0.35) !important; background: rgba(165, 28, 36, 0.08) !important; }
+    .house-theme-celtigar .hc-line { border-color: rgba(140, 22, 30, 0.25) !important; }
+    .house-theme-celtigar.group:hover .hc-name { color: #a51c24 !important; }
+    .house-theme-celtigar.ring-red-900\/65 { --tw-ring-color: rgba(165, 28, 36, 0.75) !important; }
+    .roster-card.house-theme-celtigar { border-color: rgba(214, 86, 92, 0.55); background: linear-gradient(180deg, rgba(74, 8, 13, 0.75) 0%, rgba(30, 6, 8, 0.8) 100%); }
+    .roster-card.house-theme-celtigar .roster-avatar { border-color: rgba(240, 160, 160, 0.8); background: linear-gradient(180deg, #a51c24 0%, #4a080d 100%); color: #fff0ee; }
+    .roster-card.house-theme-celtigar .roster-house { border-color: rgba(240, 160, 160, 0.45); color: #f2b8b4; }
+
+    .home-journal-link {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    @media (min-width: 640px) {
+      .home-journal-link { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .home-journal-link:hover .home-journal-cta { border-color: rgba(251, 191, 36, 0.8); color: #fde68a; }
+    .home-journal-cta {
+      flex-shrink: 0;
+      border-radius: 0.25rem;
+      border: 1px solid rgba(180, 83, 9, 0.6);
+      background: linear-gradient(180deg, #7f1d1d 0%, #450a0a 100%);
+      padding: 0.6rem 1rem;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #fef3c7;
+      transition: border-color .2s ease, color .2s ease;
+    }
+  </style>
   <style id="theme-grim">
     /* ===== MOTYW: SUROWA PÓŁNOC (mroczny, zimny, postarzony) ===== */
     :root {
@@ -1018,6 +1132,14 @@
           Strona Główna
         </a>
         <a
+          href="#journal"
+          data-tab="journal"
+          onclick="return navClick(event, 'journal')"
+          class="nav-btn rounded border border-transparent px-3 py-1.5 font-display text-xs font-semibold tracking-wider text-stone-300 transition hover:border-amber-500/35 hover:text-amber-200 sm:text-sm"
+        >
+          Dziennik Sesji
+        </a>
+        <a
           href="#intro"
           data-tab="intro"
           onclick="return navClick(event, 'intro')"
@@ -1106,6 +1228,14 @@
         </div>
       </div>
 
+      <a href="#journal" onclick="return navClick(event, 'journal')" class="home-journal-link rounded-lg border border-amber-500/25 bg-stone-950/75 p-5 shadow-lg sm:p-6">
+        <div>
+          <div class="font-display text-xs font-bold tracking-[0.18em] text-amber-400">&#128220; DZIENNIK SESJI</div>
+          <p id="home-journal-summary" class="mt-1 font-serif text-base italic text-stone-300">Zapiski z sesji, skład drużyny i handouty.</p>
+        </div>
+        <span class="home-journal-cta">OTWÓRZ DZIENNIK →</span>
+      </a>
+
       <div class="space-y-5">
         <div class="ornate-divider">
           <h2 class="font-display text-lg font-bold tracking-[0.18em] text-amber-200 sm:text-xl">
@@ -1118,6 +1248,10 @@
         <div id="chronicle-timeline" class="space-y-8"></div>
       </div>
 
+    </section>
+
+    <!-- 1b. DZIENNIK SESJI -->
+    <section id="tab-journal" class="tab-panel space-y-8">
       <div class="space-y-5">
         <div class="ornate-divider">
           <h2 class="font-display text-lg font-bold tracking-[0.18em] text-amber-200 sm:text-xl">
@@ -1905,7 +2039,7 @@
     class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
     onclick="if (event.target === this) closeCharacterModal()"
   >
-    <div class="parchment-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg p-6 sm:p-8">
+    <div id="char-modal-panel" class="parchment-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg p-6 sm:p-8">
       <button
         type="button"
         onclick="closeCharacterModal()"
@@ -2271,22 +2405,11 @@
           ]
         },
         roster: [
-          { player: 'Piotr', character: 'Nieznana', house: 'Nieznany' },
+          { player: 'Piotr', character: 'Artys Cormack', house: 'Cormacków' },
           { player: 'Jakub', character: 'Nieznana', house: 'Nieznany' },
-          { player: 'Krzysztof', character: 'Nieznana', house: 'Nieznany' },
-          { player: 'Igor', character: 'Nieznana', house: 'Nieznany' },
+          { player: 'Krzysztof', character: 'Ser Daemon Celtigar', house: 'Celtigarów' },
+          { player: 'Igor', character: 'Ser Dorian II Cormack', house: 'Cormacków' },
           { player: 'Oskar', character: 'Nieznana', house: 'Nieznany' }
-        ],
-        letters: [
-          {
-            id: 'letter-s0-1',
-            sender: 'Nieznany nadawca',
-            label: 'List — Sesja 0',
-            paragraphs: [
-              'Winter is coming.'
-            ],
-            signature: '— W.'
-          }
         ]
       }
     ];
@@ -3267,6 +3390,7 @@
   {
     "name": "Cormacków",
     "player": true,
+    "theme": "cormack",
     "size": "Małe",
     "region": "Dolina Arrynów",
     "seat": "Kamienica w Gulltown",
@@ -3284,7 +3408,7 @@
       "Ok. 292: pożar kamienicy i pożyczka od lorda Graftona na odbudowę.",
       "Obecnie: Rhea Cormack wychowanką na dworze Graftonów; ród szykuje się do turnieju w Królewskiej Przystani."
     ],
-    "family": "Lord ser Lucan Cormack (42) i lady Mirelle z kupieckiego rodu Vellów; dzieci: Artys (18, dziedzic), Igor (17), Rhea (11). Siostra lorda Alys jest żoną Edwyna Marlowa, mistrza cechu; brat Corwin prowadzi rodowe interesy w porcie."
+    "family": "Lord ser Lucan Cormack (42) i lady Mirelle z kupieckiego rodu Vellów; dzieci: Artys (18, dziedzic), ser Dorian II (17, rycerz), Rhea (11). Siostra lorda Alys jest żoną Edwyna Marlowa, mistrza cechu; brat Corwin prowadzi rodowe interesy w porcie."
   },
   {
     "name": "Donnigerów",
@@ -4734,6 +4858,7 @@
   {
     "name": "Celtigarów",
     "player": true,
+    "theme": "celtigar",
     "size": "Małe",
     "region": "Smocza Skała",
     "seat": "Zamek na Claw Isle",
@@ -4760,7 +4885,24 @@
 
     const CHARACTERS = [
       {"id": "artys-cormack", "player": true, "name": "Artys Cormack", "title": "Dziedzic rodu Cormacków z Gulltown", "house": "Cormacków", "type": "Postać Gracza", "status": "Gulltown", "age": "18 lat (ur. 280)", "equipment": ["Sygnet rodu, który obraca na palcu, gdy się nad czymś zastanawia", "Miecz — wyszkolony w szermierce przez Starego Harla"], "bio": "Pierworodny syn ser Lucana i lady Mirelle, dziedzic rodu. Wychował się między apteką a piwnicą: zanim porządnie władał mieczem, rozpoznawał zioła po zapachu. Szybko odkrył, że dobrze zadane pytanie otwiera więcej drzwi niż wytrych.", "sections": [{"title": "Imię", "text": "Legendarne imię Arrynów — ukłon wobec rodu, któremu Shay Cormack zawdzięczał tytuł. Uparła się przy nim matka. Jak na syna aptekarzy brzmi aż nazbyt dumnie."}, {"title": "Wygląd", "text": "Wyjątkowo przystojny młodzieniec o regularnych rysach, wyraźnej szczęce i szarozielonych oczach. Gęste, ciemnokasztanowe włosy układają mu się w naturalne fale. Szczupły i sprawny dzięki ćwiczeniom szermierczym, ubiera się z elegancją, ale bez przepychu. Jego największym atutem jest łatwy, czarujący uśmiech."}, {"title": "Charakter", "text": "Oddany rodowi; zanim coś zrobi, liczy skutki. Pamięta, jak łatwo stracić stabilizację — jeden pożar, jedna pożyczka — dlatego nigdy nie uważa, że ma dość: gromadzi złoto, przysługi i znajomości na czarną godzinę. Bywa czarujący i chętnie daje się lubić, ale zatrzymuje się, zanim zrobi się poważnie."}]},
+      {"id": "dorian-cormack", "player": true, "name": "Ser Dorian II Cormack", "title": "Rycerz z Gulltown • drugi syn ser Lucana", "house": "Cormacków", "type": "Postać Gracza", "status": "W drodze na turniej", "age": "17 lat (ur. 281)", "bio": "Drugi syn ser Lucana i lady Mirelle, młodszy brat Artysa. Zamiast ksiąg wybrał miecz i plac ćwiczeń Starego Harla, a dwa turnieje w Dolinie przyniosły mu rycerskie ostrogi, zanim skończył siedemnaście lat.", "sections": [{"title": "Imię", "text": "Przy drugim synu najwięcej do powiedzenia miał ojciec. Lucan nazwał go na cześć swojego dziadka, Doriana Cormacka, który za życia znacznie rozbudował rodzinny interes."}, {"title": "Runestone (295)", "text": "Czternastoletni Dorian stanął do pojedynków pieszych dla giermków i młodych szlachciców podczas turnieju lorda Yohna Royce’a. Doszedł do finału i pokonał w nim starszego Robara Royce’a, faworyta zawodów. Stary Harl nie był zaskoczony; reszta rodziny dopiero wtedy zobaczyła, ile drzemie w chłopaku."}, {"title": "Heart’s Home (297)", "text": "Na turnieju lorda Lyonela Corbraya mierzył się już z pasowanymi rycerzami. W mêlée jako ostatni pozostał na placu boju, a ser Lyn Corbray, jeden z najlepszych szermierzy Doliny, pasował szesnastolatka na rycerza. Ponad sto lat po Shayu Cormacku ród znów zdobył ostrogi — tym razem mieczem."}, {"title": "Alyssa Corbray", "text": "Swoje zwycięstwo zadedykował publicznie Alyssie Corbray, bratanicy gospodarza, i spędził z nią sporą część uczty. Sympatia była obustronna, ale jej ojciec, ser Lucas, wciąż widzi w nim tylko syna aptekarza z Gulltown."}, {"title": "Perrin „Bliźniak”", "text": "Przyjaciel od dziewiątego roku życia: dawny chłopiec na posyłki, z którym Harl zaczął go trenować w parze. Od 297 roku jego giermek. Dorian chce kiedyś własnoręcznie pasować go na rycerza."}, {"title": "Teraz", "text": "Coraz więcej obowiązków schorowanego Harla przy trzydziestu zbrojnych rodu spada na niego. W walce się sprawdził, dowodzenia wciąż się uczy. Zbrojni wołają na niego „Rosół”, bo kucharka Betty nigdy nie wypuszcza go od stołu bez dokładki. Turniej w Królewskiej Przystani to dla niego szansa, by nazwisko Cormack kojarzono nie tylko z apteką."}]},
       {"id": "daemon-celtigar", "player": true, "name": "Ser Daemon Celtigar", "title": "Czarny Krab • prawa ręka lorda Claw Isle", "house": "Celtigarów", "type": "Postać Gracza", "status": "W drodze na turniej", "age": "29 lat (ur. 269)", "motto": "Co chwycę, nie puszczę.", "equipment": ["Czarna zbroja", "Valyriańskie ostrze przodków", "Drużyna w czarnych zbrojach pod białymi chorągwiami z czerwonymi krabami"], "bio": "Syn lorda Ardriana Celtigara, Czerwonego Kraba. Miał czternaście lat, gdy upadek Targaryenów odebrał rodowi niemal wszystko poza nazwiskiem i dumą. Ojciec dał mu imię po książętach i buntownikach smoczej krwi — obietnicę, że ogień w ich żyłach nie zgasł.", "sections": [{"title": "Pyke (289)", "text": "Pod murami Pyke wspiął się na gruzy wyłomu, gdy inni się cofali, i poprowadził szarżę, którą rycerze Korony uznali za szaleńczą. Powiodła się. Wieczorem klęczał w błocie i soli, a miecz, który dotknął jego ramion, trzymał Robert Baratheon — człowiek, który odebrał tron smokom. Do dziś ani on, ani ojciec nie wiedzą, czy był to zaszczyt, czy szyderstwo losu."}, {"title": "Czarny Krab", "text": "Jako prawa ręka ojca ściągał daniny ze Szczypcowego Przylądka tam, gdzie zawiedli poborcy. Lordowie Przylądka ryglują bramy na widok czarnych żagli i szepczą o mieczu (nie)sprawiedliwości. Nie są wasalami Celtigarów, dlatego ich skarga dotarła aż do Żelaznego Tronu."}, {"title": "Teraz", "text": "Ojciec wysyła go na turniej w Królewskiej Przystani: niech zobaczą, że Celtigarowie wciąż tu są i że ogień wciąż płonie. Przypływ wraca."}]},
+      {"id": "lucan-cormack", "name": "Lord ser Lucan Cormack", "title": "Głowa rodu Cormacków • aptekarz z Gulltown", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Gulltown", "age": "42 lata (ur. 256)", "bio": "Ojciec Artysa, Doriana i Rhei, głowa rodu od śmierci ojca w 281 roku. Poza Gulltown prawie nieznany; w mieście uchodzi za zdolnego aptekarza, o którym lepiej nie mówić źle.", "sections": [{"title": "Wygląd", "text": "Szczupły, siwiejące skronie, palce poplamione naparami, skromny ciemny strój. Zanim się napije, zawsze wącha kielich."}, {"title": "Wojny", "text": "W czasie Buntu Roberta został w Gulltown i leczył rannych obu stron. W czasie Buntu Greyjoyów zaopatrywał flotę w leki. Oficjalnie nie stanął po żadnej stronie i ta neutralność pozwoliła rodowi przetrwać zmianę władzy w mieście."}, {"title": "Chwila chwały", "text": "W 282 roku przez trzy dni i noce prowadził lazaret w rodowej kamienicy. Wielu mieszczan pamięta, że zawdzięcza mu życie."}, {"title": "Charakter", "text": "Cierpliwy i opanowany, ale dumny: wierzy, że wie więcej niż jego rozmówca. Suwerenem rodu jest lord Gerold Grafton."}]},
+      {"id": "mirelle-cormack", "name": "Lady Mirelle Cormack", "title": "Żona lorda Lucana • z domu Vell", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Gulltown", "age": "38 lat", "bio": "Pochodzi z Vellów, bogatych kupców korzennych z Gulltown; jej brat Orren ma własne statki. Uchodzi za elegancką i gospodarną żonę aptekarza, której damy chętnie się zwierzają.", "sections": [{"title": "Wygląd", "text": "Wyprostowana, włosy zawsze starannie upięte, nigdy bez rękawiczek."}, {"title": "Chwila chwały", "text": "Po pożarze kamienicy uratowała księgi rodu i w kilka tygodni postawiła sprzedaż leków na nogi."}, {"title": "Ambicje", "text": "Znaleźć synom godne żony i sprowadzić Rheę z powrotem do domu. Z Alys Marlow prowadzi uprzejmą rywalizację o to, która pierwsza się czegoś dowie."}]},
+      {"id": "rhea-cormack", "name": "Rhea Cormack", "title": "Córka lorda Lucana • wychowanka Graftonów", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Dwór Graftonów", "age": "11 lat", "bio": "Najmłodsze dziecko Lucana i Mirelle. Wychowuje się na dworze lorda Graftona i uchodzi tam za grzeczną, ułożoną wychowankę. Najbardziej chce wrócić do domu.", "sections": [{"title": "Wygląd", "text": "Drobna, wyprostowana jak matka, z uważnymi oczami ojca."}, {"title": "Charakter", "text": "Bardzo spostrzegawcza. Ufa każdemu, kto okaże jej serce."}, {"title": "Turniej", "text": "Lord Grafton zabrał ją w swojej świcie do Królewskiej Przystani."}]},
+      {"id": "stary-harl", "name": "Stary Harl", "title": "Kasztelan i mistrz miecza Cormacków", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Gulltown", "bio": "Kasztelan rodowej kamienicy i dowódca trzydziestu zbrojnych rodu. Uczył Artysa szermierki, a Doriana całej sztuki walki. Pamięta aż za dużo z Wojny Uzurpatora.", "sections": [{"title": "Charakter", "text": "Wierny do szpiku kości i dumny. Zdrowie coraz częściej odmawia mu posłuszeństwa, więc stopniowo przekazuje obowiązki ser Dorianowi."}]},
+      {"id": "meredyth-cormack", "name": "Meredyth Cormack", "title": "Zielarka • ciotka lorda Lucana", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Gulltown", "age": "ok. 60 lat", "bio": "Ciotka Lucana i strażniczka rękopisu Shaya Cormacka z recepturami rodu. Główna nauczycielka Artysa w aptece.", "sections": [{"title": "Charakter", "text": "Myli imiona, ale nigdy dawki. Pamięć zawodzi ją we wszystkim poza lekami i ziołami."}]},
+      {"id": "alys-marlow", "name": "Alys Marlow", "title": "Siostra lorda Lucana • żona mistrza cechu", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Gulltown", "age": "40 lat", "bio": "Z domu Cormack, żona Edwyna Marlowa, mistrza cechu. Wpada „tylko na chwilę” i wychodzi z trzema nowymi plotkami. Dla rodziny jest uszami w cechu.", "sections": [{"title": "Charakter", "text": "Towarzyska i bystra, ale potrafi bardzo długo chować urazę. Do dziś ma żal do męża, że cech nie pomógł Cormackom w odbudowie po pożarze."}, {"title": "Rodzina", "text": "Dzieci: Rowan (20), szykowany na następcę ojca i rywal Artysa na słowa; Serena (17), która wie o każdej plotce w mieście; Timmothy (13), terminujący w aptece u Meredyth."}]},
+      {"id": "edwyn-marlow", "name": "Edwyn Marlow", "title": "Mistrz cechu w Gulltown", "house": "Marlowów", "type": "Bohater Neutralny", "status": "Gulltown", "age": "44 lata", "bio": "Mąż Alys, wnuk kupca, który przed laty pomógł Cormackom wejść do cechu. Chroni ich monopol na leki i barwniki i chce, by syn Rowan kiedyś godnie go zastąpił.", "sections": [{"title": "Charakter", "text": "Rozważny, ale gdy robi się gorąco, brakuje mu odwagi. Coraz bardziej obawia się długów Cormacków."}]},
+      {"id": "corwin-cormack", "name": "Corwin Cormack", "title": "Brat lorda Lucana • interesy rodu w porcie", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Port w Gulltown", "age": "35 lat", "bio": "Młodszy brat Lucana. Prowadzi rodowe interesy w porcie: ładunki, tragarzy i ludzi, którzy wiedzą, co i kiedy przypływa do Gulltown. Zaradny i lubiany na nabrzeżu.", "sections": [{"title": "Rodzina", "text": "Żona Ysolda z domu Salter, córka kapitana portowego, zna każdą wartę na nabrzeżu. Dzieci: Joanna (12) i Davos (8), który chce zostać kapitanem i powtarza na głos wszystko, co usłyszy w domu. Ma też córkę z nieprawego łoża, Nyrę Stone."}]},
+      {"id": "nyra-stone", "name": "Nyra Stone", "title": "Córka Corwina z nieprawego łoża", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Port w Gulltown", "age": "18 lat", "bio": "Urodzona kilka lat przed ślubem Corwina z Ysoldą. Pracuje dla ojca w porcie i zna każdą tawernę na nabrzeżu. Bliska przyjaciółka Artysa, z którym przesiaduje do rana.", "sections": [{"title": "Charakter", "text": "Sprytna i bardzo pewna siebie. Chce kiedyś zasiąść przy rodzinnym stole na równi z resztą Cormacków."}]},
+      {"id": "perrin-blizniak", "name": "Perrin „Bliźniak”", "title": "Giermek ser Doriana II Cormacka", "house": "Cormacków", "type": "Bohater Neutralny", "status": "W drodze na turniej", "age": "19 lat", "bio": "Syn biednej rodziny portowej z Gulltown. Był chłopcem na posyłki u Cormacków, dopóki Stary Harl nie przyłapał go na podglądaniu treningów i nie dał mu miecza do ręki. Od 297 roku giermek ser Doriana.", "sections": [{"title": "Przydomek", "text": "Od dzieciństwa jest niemal nierozłączny z Dorianem."}, {"title": "Ambicje", "text": "Zdobyć tytuł rycerski."}]},
+      {"id": "gerold-grafton", "name": "Lord Gerold Grafton", "title": "Lord Gulltown • suweren Cormacków", "house": "Graftonów", "type": "Bohater Neutralny", "status": "W drodze na turniej", "bio": "Lord Gulltown, który odziedziczył tytuł po ojcu, lordzie Randyllu, zabitym pod murami miasta w czasie Buntu Roberta. Suweren Cormacków. Po pożarze ich kamienicy pożyczył im pieniądze na odbudowę, a ród wciąż spłaca ten dług.", "sections": [{"title": "Rhea", "text": "Na jego dworze wychowuje się Rhea Cormack. Zabrał ją w swojej świcie na turniej w Królewskiej Przystani."}]},
+      {"id": "shay-cormack", "name": "Ser Shay Cormack", "title": "Założyciel rodu • pierwszy rycerz Cormacków", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Nie żyje • Kroniki Rodu", "bio": "Syn zielarki z Gulltown. Ok. 111 lat temu, w czasie śmiertelnej zarazy, sporządził napar, który pomógł ją opanować i uratował żonę lorda Arryna. W nagrodę otrzymał tytuł rycerski, kamienicę w mieście i herb z naparstnicą.", "sections": [{"title": "Rękopis Shaya", "text": "Przez całe życie badał dawki swoich specyfików i spisywał receptury dla przyszłych pokoleń. Rękopis jest do dziś w rękach rodziny i strzeże go Meredyth."}, {"title": "Rodzina", "text": "Żona Eleanor; syn Dorian."}]},
+      {"id": "dorian-i-cormack", "name": "Dorian Cormack", "title": "Syn Shaya • ten, który rozbudował aptekę", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Nie żyje (zm. 248)", "bio": "Syn ser Shaya. Ok. 221 roku zaczął sprzedawać specyfiki na znacznie szerszą skalę, od pospólstwa po lordów. To po nim imię nosi ser Dorian II.", "sections": [{"title": "Rodzina", "text": "Żona Perianne; syn Willem."}]},
+      {"id": "perianne-cormack", "name": "Perianne Cormack", "title": "Wdowa po Dorianie • wprowadziła ród do cechu", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Nie żyje (zm. 275)", "bio": "Po śmierci męża ok. 248 roku wprowadziła Cormacków do cechu w Gulltown. Ród zdobył w ten sposób monopol na leki i barwniki dla wielu domostw i trwałe związki z Marlowami."},
+      {"id": "willem-cormack", "name": "Willem Cormack", "title": "Ojciec lorda Lucana", "house": "Cormacków", "type": "Bohater Neutralny", "status": "Nie żyje (zm. 281)", "bio": "Syn Doriana i Perianne, głowa rodu do 281 roku. Wydał córkę Alys za Edwyna Marlowa, by przypieczętować stary układ z cechem. Był z synem blisko i uczył go ostrożności: żeby nigdy nie brać więcej, niż da się udźwignąć.", "sections": [{"title": "Rodzina", "text": "Żona Jeyne; dzieci: Lucan, Alys i Corwin."}]},
+      {"id": "ardrian-celtigar", "name": "Lord Ardrian Celtigar", "title": "Czerwony Krab • lord Claw Isle", "house": "Celtigarów", "type": "Bohater Neutralny", "status": "Claw Isle", "bio": "Sędziwy, zgorzkniały lord Claw Isle, ojciec ser Daemona. Lubi powtarzać, że morze uczy cierpliwości: każdy odpływ kończy się przypływem. Niczego nie zapomniał z wojny, która odebrała jego rodowi miejsce u boku Żelaznego Tronu.", "sections": [{"title": "Skarby Celtigarów", "text": "Plotki mówią o niewiarygodnym bogactwie: myryjskie dywany, szkło z Volantis, złote i srebrne talerze, puchary wysadzane klejnotami, valyriański topór, skrzynie rubinów, a nawet róg, który przywołuje krakeny. Jeśli lord naprawdę to wszystko ma, bardzo dobrze to ukrywa."}, {"title": "Szczypcowy Przylądek", "text": "Uważa przylądek za ziemie swojego rodu, choć tamtejsze rody od Podboju odpowiadają tylko przed Żelaznym Tronem. Wysłał tam wielu poborców; żaden nie wrócił. Wtedy posłał syna."}]},
       {
         id: 'jon-snow',
         name: 'Jon Snow',
@@ -4984,7 +5126,7 @@
     ];
 
     
-    const VALID_TABS = ['home', 'intro', 'characters', 'houses', 'laws', 'map', 'rules'];
+    const VALID_TABS = ['home', 'journal', 'intro', 'characters', 'houses', 'laws', 'map', 'rules'];
 
     let selectedHouseName = (HOUSES.find((h) => h.player) || { name: 'Arryn' }).name; // domyślnie pierwszy ród graczy
 
@@ -5085,6 +5227,7 @@
     function scrollToLetter(id) {
       const gate = document.getElementById(id);
       if (!gate) return;
+      if (!document.getElementById('tab-journal')?.classList.contains('active')) switchTab('journal');
       gate.scrollIntoView({ behavior: 'smooth', block: 'center' });
       gate.classList.add('is-open');
     }
@@ -5151,6 +5294,14 @@
     function renderSessionJournal() {
       const el = document.getElementById('session-journal');
       const idxEl = document.getElementById('handout-index');
+      const homeSummary = document.getElementById('home-journal-summary');
+      if (homeSummary) {
+        const last = SESSIONS.length ? SESSIONS[SESSIONS.length - 1] : null;
+        const handouts = SESSIONS.reduce((n, s) => n + (s.decree ? 1 : 0) + (s.letters || []).length, 0);
+        homeSummary.textContent = last
+          ? `Ostatni wpis: Sesja ${last.number} — ${last.title || ''}. Wpisów: ${SESSIONS.length}, handoutów: ${handouts}.`
+          : 'Dziennik czeka na pierwszy wpis.';
+      }
       if (!el) return;
 
       const allLetters = SESSIONS.flatMap((s) => [
@@ -5190,11 +5341,11 @@
           ${s.roster && s.roster.length ? `
             <div class="roster-grid">
               ${s.roster.map((r) => `
-                <div class="roster-card">
-                  <div class="roster-avatar">${(r.character || r.player || '?').charAt(0).toUpperCase()}</div>
+                <div class="roster-card ${houseThemeClass(r.house)}">
+                  <div class="roster-avatar">${(r.character || r.player || '?').replace(/^Ser\s+/i, '').charAt(0).toUpperCase()}</div>
                   <div class="roster-name">${r.character || '—'}</div>
                   <div class="roster-player">${r.player || ''}</div>
-                  ${r.house ? `<span class="roster-house">${r.house}</span>` : ''}
+                  ${r.house ? `<span class="roster-house">${houseLabel(r.house)}</span>` : ''}
                 </div>
               `).join('')}
             </div>` : ''}
@@ -5205,6 +5356,15 @@
 
 
     
+    // Barwy rodów: wpisz `theme: 'nazwa'` w obiekcie rodu, a w CSS dodaj .house-theme-nazwa
+    function houseThemeClass(houseName) {
+      const h = HOUSES.find((x) => x.name === houseName);
+      return h && h.theme ? `house-theme-${h.theme}` : '';
+    }
+    function houseLabel(houseName) {
+      return HOUSES.some((x) => x.name === houseName) ? `Ród ${houseName}` : houseName;
+    }
+
     function populateCharacterHouseFilter() {
       const select = document.getElementById('char-house-filter');
       if (!select) return;
@@ -5249,21 +5409,21 @@
           (c) => `
           <article
             onclick="openCharacterModal('${c.id}')"
-            class="parchment-card group flex cursor-pointer flex-col justify-between rounded-lg p-6 transition hover:-translate-y-1"
+            class="parchment-card group relative flex cursor-pointer flex-col justify-between rounded-lg p-6 transition hover:-translate-y-1 ${houseThemeClass(c.house)}"
             ${c.player ? 'style="box-shadow:0 0 0 2px rgba(245,158,11,.75), 0 10px 28px rgba(0,0,0,.45)"' : ''}
           >
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="rounded border border-amber-900/30 bg-amber-950/10 px-2.5 py-0.5 font-display text-[11px] font-bold tracking-wider text-red-950">
+                <span class="hc-house rounded border border-amber-900/30 bg-amber-950/10 px-2.5 py-0.5 font-display text-[11px] font-bold tracking-wider text-red-950">
                   RÓD ${c.house.toUpperCase()}
                 </span>
-                <span class="${c.player ? 'rounded border border-red-900/60 bg-red-900 px-2 py-0.5 text-amber-50' : 'text-stone-700'} font-display text-[11px] font-bold tracking-wider">
+                <span class="${c.player ? 'hc-player rounded border border-red-900/60 bg-red-900 px-2 py-0.5 text-amber-50' : 'text-stone-700'} font-display text-[11px] font-bold tracking-wider">
                   ${c.type.toUpperCase()}
                 </span>
               </div>
 
               <div>
-                <h2 class="font-display text-xl font-bold text-stone-900 group-hover:text-red-900">
+                <h2 class="hc-name font-display text-xl font-bold text-stone-900 group-hover:text-red-900">
                   ${c.name}
                 </h2>
                 <p class="font-serif text-sm italic text-stone-700">
@@ -5276,7 +5436,7 @@
               </p>
             </div>
 
-            <div class="mt-5 flex items-center justify-between border-t border-amber-900/20 pt-3 font-display text-xs font-bold tracking-wider text-red-950">
+            <div class="hc-accent hc-line mt-5 flex items-center justify-between border-t border-amber-900/20 pt-3 font-display text-xs font-bold tracking-wider text-red-950">
               <span>STATUS: ${c.status}</span>
               <span>KARTA →</span>
             </div>
@@ -5291,9 +5451,15 @@
       if (!char) return;
 
       const content = document.getElementById('char-modal-content');
+      const panel = document.getElementById('char-modal-panel');
+      if (panel) {
+        panel.className = panel.className.replace(/\s*house-theme-\S+/g, '');
+        const themeCls = houseThemeClass(char.house);
+        if (themeCls) panel.classList.add(themeCls);
+      }
       content.innerHTML = `
-        <div class="border-b border-amber-900/25 pb-3 pr-20">
-          <div class="font-display text-xs font-bold tracking-[0.2em] text-red-900">
+        <div class="hc-line border-b border-amber-900/25 pb-3 pr-20">
+          <div class="hc-accent font-display text-xs font-bold tracking-[0.2em] text-red-900">
             RÓD ${char.house.toUpperCase()} • ${char.type.toUpperCase()}
           </div>
           <h2 class="mt-1 font-display text-2xl font-bold text-stone-950 sm:text-3xl">
@@ -5307,13 +5473,13 @@
 
         ${(char.sections || []).map((sec) => `
         <div>
-          <h3 class="mb-1 font-display text-xs font-bold tracking-[0.18em] text-red-950">${sec.title.toUpperCase()}</h3>
+          <h3 class="hc-accent mb-1 font-display text-xs font-bold tracking-[0.18em] text-red-950">${sec.title.toUpperCase()}</h3>
           <p class="text-base leading-relaxed text-stone-800">${sec.text}</p>
         </div>`).join('')}
 
         ${char.equipment && char.equipment.length ? `
         <div>
-          <h3 class="mb-2 font-display text-xs font-bold tracking-[0.18em] text-red-950">EKWIPUNEK</h3>
+          <h3 class="hc-accent mb-2 font-display text-xs font-bold tracking-[0.18em] text-red-950">EKWIPUNEK</h3>
           <ul class="list-disc space-y-1 pl-5 text-base text-stone-800">
             ${char.equipment.map((item) => `<li>${item}</li>`).join('')}
           </ul>
@@ -11722,11 +11888,11 @@
       const house = HOUSES.find((h) => h.name === selectedHouseName) || HOUSES[0];
       const relatedChars = CHARACTERS.filter((c) => c.house === house.name);
       const hasPoints = Array.isArray(house.chroniclePoints) && house.chroniclePoints.length > 0;
-      const bodyText = (house.history || house.description) + (house.family ? `<br><br><strong class="font-display text-xs uppercase tracking-wider text-red-950">Rodzina:</strong> ${house.family}` : '');
+      const bodyText = (house.history || house.description) + (house.family ? `<br><br><strong class="font-display text-xs uppercase tracking-wider text-red-950 hc-accent">Rodzina:</strong> ${house.family}` : '');
 
       const pointsBox = hasPoints
         ? `<div class="rounded border border-amber-900/25 bg-amber-50/50 p-5 lg:col-span-7">
-             <h3 class="mb-2.5 font-display text-xs font-bold tracking-[0.18em] text-red-950">
+             <h3 class="mb-2.5 font-display text-xs font-bold tracking-[0.18em] text-red-950 hc-accent">
                KLUCZOWE WYDARZENIA W DZIEJACH RODU
              </h3>
              <ul class="list-disc space-y-2 pl-5 text-base text-stone-800">
@@ -11765,12 +11931,12 @@
         </div>`;
 
       container.innerHTML = `
-        <article class="parchment-card relative rounded-lg p-6 sm:p-8 lg:p-10">
+        <article class="parchment-card relative rounded-lg p-6 sm:p-8 lg:p-10 ${houseThemeClass(house.name)}">
           <div class="pointer-events-none absolute inset-3 rounded border border-amber-900/20"></div>
           <div class="relative z-10 space-y-5">
             <div class="flex flex-col justify-between gap-3 border-b border-amber-900/25 pb-4 md:flex-row md:items-center">
               <div>
-                <div class="font-display text-xs font-bold tracking-[0.2em] text-red-900">
+                <div class="font-display text-xs font-bold tracking-[0.2em] text-red-900 hc-accent">
                   KRONIKA RODU${house.player ? ' • RÓD GRACZY' : ''} • ${house.region.toUpperCase()} • ZNACZENIE: ${house.size.toUpperCase()}
                 </div>
                 <h2 class="mt-1 font-display text-2xl font-bold text-stone-950 sm:text-3xl">
@@ -11778,7 +11944,7 @@
                 </h2>
                 ${
                   house.words
-                    ? `<p class="font-serif text-lg italic font-semibold text-red-950">„${house.words}”</p>`
+                    ? `<p class="font-serif text-lg italic font-semibold text-red-950 hc-accent">„${house.words}”</p>`
                     : ''
                 }
               </div>
@@ -11821,21 +11987,22 @@
     function houseCardHtml(h) {
       const isSelected = h.name === selectedHouseName;
       const idx = HOUSES.indexOf(h);
+      const themeCls = houseThemeClass(h.name);
       const ring = isSelected ? 'ring-2 ring-red-900/65' : (h.player ? 'ring-2 ring-amber-500/80' : '');
       return `
           <article
             onclick="selectHouseByIndex(${idx})"
-            class="parchment-card relative flex cursor-pointer flex-col justify-between rounded-lg p-6 transition hover:-translate-y-1 ${ring}"
+            class="parchment-card relative flex cursor-pointer flex-col justify-between rounded-lg p-6 transition hover:-translate-y-1 ${ring} ${themeCls}"
             ${h.player ? 'style="box-shadow:0 0 0 2px rgba(245,158,11,.75), 0 10px 28px rgba(0,0,0,.45)"' : ''}
           >
             <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2 border-b border-amber-900/20 pb-2">
-                <span class="font-display text-xs font-bold tracking-[0.18em] text-red-900">
+              <div class="hc-line flex items-center justify-between gap-2 border-b border-amber-900/20 pb-2">
+                <span class="hc-accent font-display text-xs font-bold tracking-[0.18em] text-red-900">
                   ${h.region.toUpperCase()}
                 </span>
                 <span class="flex items-center gap-1.5">
-                  ${h.player ? '<span class="rounded border border-red-900/60 bg-red-900 px-2 py-0.5 font-display text-[11px] font-bold tracking-wider text-amber-50">RÓD GRACZY</span>' : ''}
-                  <span class="rounded border border-amber-900/30 bg-amber-950/10 px-2 py-0.5 font-display text-[11px] font-bold tracking-wider text-stone-800">
+                  ${h.player ? '<span class="hc-player rounded border border-red-900/60 bg-red-900 px-2 py-0.5 font-display text-[11px] font-bold tracking-wider text-amber-50">RÓD GRACZY</span>' : ''}
+                  <span class="hc-house rounded border border-amber-900/30 bg-amber-950/10 px-2 py-0.5 font-display text-[11px] font-bold tracking-wider text-stone-800">
                     ${h.size.toUpperCase()}
                   </span>
                 </span>
@@ -11843,7 +12010,7 @@
 
               <h2 class="font-display text-2xl font-bold text-stone-950">Ród ${h.name}</h2>
 
-              ${h.words ? `<p class="font-serif text-base italic font-semibold text-red-950">„${h.words}”</p>` : ''}
+              ${h.words ? `<p class="hc-accent font-serif text-base italic font-semibold text-red-950">„${h.words}”</p>` : ''}
 
               <div class="space-y-0.5 text-sm text-stone-700">
                 ${h.seat ? `<p><strong class="font-display text-xs uppercase tracking-wider text-stone-900">Siedziba:</strong> ${h.seat}</p>` : ''}
@@ -11854,7 +12021,7 @@
               <p class="line-clamp-4 text-base leading-relaxed text-stone-800">${h.description}</p>
             </div>
 
-            <div class="mt-5 flex items-center justify-between border-t border-amber-900/20 pt-3 font-display text-xs font-bold tracking-wider text-red-950">
+            <div class="hc-accent hc-line mt-5 flex items-center justify-between border-t border-amber-900/20 pt-3 font-display text-xs font-bold tracking-wider text-red-950">
               <span>${isSelected ? 'WYBRANY W KRONICE' : 'ZOBACZ KRONIKĘ RODU'}</span>
               <span>↑</span>
             </div>
